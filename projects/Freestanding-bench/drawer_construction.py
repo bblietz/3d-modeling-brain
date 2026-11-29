@@ -46,6 +46,9 @@ def f(mm):
     return inch(mm)
 
 
+dt_ = f
+
+
 def section_polys(solid, plane, to2d):
     """the solid cut by a plane, as shapely polygons in the drawing's 2D coordinates"""
     sk = section(solid, section_by=plane)
@@ -141,11 +144,10 @@ def section_view():
     for a in (ax,):
         a.plot([-PULL_STAND, yb + 3], [pz, pz], color="#555", lw=2.2, zorder=7)
         label(a, (yb - 2, pz), "pull screw through the panel and the box front", (yb + 40, pz - 15))
-    # box-front screws as built: 2 in from the box front's top and bottom edges, into the panel field
-    for zz in (BOX_Z0 + 2 * IN - FRONT_Z0, BOX_Z0 + BOX_H - 2 * IN - FRONT_Z0):
-        x1 = yb + 4
-        ax.plot([x1, x1 - 7 / 8 * IN], [zz, zz], color="#1d5fa8", lw=2.4, zorder=7)
-    label(ax, (yb - 5, BOX_Z0 + BOX_H - 2 * IN - FRONT_Z0), "#8 x 7/8 from inside the box\n(4 per drawer, into the panel)",
+    # the front is glued on and brad-nailed from inside the box into the frame: here, into the top rail
+    zz = (BOX_Z0 + BOX_H + FRONT_Z0 + FRONT_H - STILE_W) / 2 - FRONT_Z0
+    ax.plot([yb, yb - BRAD_L], [zz, zz], color="#1d5fa8", lw=1.6, zorder=7)
+    label(ax, (yb - 5, zz), f"glued on, plus {dt_(BRAD_L)} in brads from inside the box\ninto the top rail and stiles only",
           (yb + 40, H + 25))
     label(ax, (-PULL_STAND - 6, pz), "PULL", (-PULL_STAND - 50, pz + 30), ha="right")
     label(ax, (FACE_T / 2, H - 10), "TOP RAIL", (-60, H + 30), ha="right")

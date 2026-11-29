@@ -92,7 +92,9 @@ STEPS = [
      f"the frame (groove every piece first, then cut the tongues and tenons to fit). Prime and paint the fronts and "
      f"the ends white. Hang the fronts between the front posts: {inch(GAP)} to each post, {inch(GAP)} between them, "
      f"{inch(GAP)} under the top, bottoms flush with the case underside, faces {inch(FRONT_SETBACK)} behind the post "
-     "faces, screwed from inside the box through oversize holes. Center the pulls."),
+     f"faces. With the box on its runners, set each front with {inch(GAP)} spacers, clamp, then glue it to the box front "
+     f"and drive {BRAD_N} 18 ga {inch(BRAD_L)} in brads from inside the box into the top rail and stiles only (never the "
+     "panel: a brad that long comes through its face). Glue leaves no adjustment, so dry-fit the reveals first. Center the pulls."),
     ("step-09", "Top",
      ("top",),
      f"Set the {inch(TOP_W)} x {inch(TOP_D)} top overhanging the posts {inch(END_OVERHANG)} at each end, {inch(OVERHANG)} "

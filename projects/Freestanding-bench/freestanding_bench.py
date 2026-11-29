@@ -104,7 +104,7 @@ UM_WIDTH_LOSS = 42.0        # inside drawer width = opening - 42
 UM_BOTTOM_CLEAR = 14.0      # opening bottom to drawer side bottom edge
 UM_TOP_CLEAR = 7.0          # drawer side top edge to opening top (Blum 2022/2025: opening - 21)
 UM_RECESS = 13.0            # drawer side bottom edge to underside of the bottom
-UM_FRONT_GAP = 1.5          # box front behind the fronts' back faces
+UM_FRONT_GAP = 0.0          # box front against the fronts' back faces: the front is glued on (Brian 2026-11-29); was 1.5 mm of air
 UM_MIN_DEPTH = 481.0        # inside depth from the fronts' back faces to the back's inner face, frameless side (557 for 21 in)
 UM_BRACKET_MIN, UM_BRACKET_MAX = 6.0, 48.0   # runner rear end to the back's inner face, rear-bracket side
 UM_SCREW_Y = (7.0, 34.0)    # runner front screw holes behind the runner front, into the post's inner face
@@ -390,6 +390,9 @@ BACK_SCREW_U = [END_LEN * f for f in (1 / 8, 3 / 8, 5 / 8, 7 / 8)]   # from the 
 BACK_SCREW_UP = UM_RECESS + T12 / 2                                  # above the back's bottom edge
 BITE_TOP = (BOX_Z0 + BOX_H) - (FRONT_Z0 + FRONT_H - STILE_W)   # box front overlap on the top rail
 BITE_BOT = (FRONT_Z0 + STILE_W) - BOX_Z0                       # and on the bottom rail
+BITE_SIDE = (FRONT_X0[0] + STILE_W) - (POST_IN_L + OPEN_W / 2 - BOX_W / 2 + T12 - RABBET_D)   # box front over each stile
+BRAD_L = 1.0 * IN           # 18 ga brads from inside the box: through the 1/2 box front into the poplar frame only
+BRAD_N = 8                  # per drawer: 2 into the top rail, 3 into each stile
 
 
 def make_drawer(bay_x0, sfx):
@@ -428,8 +431,9 @@ add("drawer_side", _dl[0], 4, BB12,
     inst=[("dside_ll", _dl[0]), ("dside_lr", _dl[1]), ("dside_rl", _dr[0]), ("dside_rr", _dr[1])])
 add("drawer_front", _dl[2], 2, BB12,
     f"box front, sits in the side rabbets; {inch(RABBET_D)} deep bottom groove to match the sides; "
-    "the front screws to it from inside through 4 oversize holes: #8 x 7/8 in, pre-drilled, so the bite stays short of the "
-    f"face; the box front overlaps the top rail by {inch(BITE_TOP)} (best bite) and the panel field, but the bottom rail by only {inch(BITE_BOT)}",
+    f"the drawer front glues to its outside face (full contact) and is brad-nailed from inside the box, {BRAD_N} x 18 ga "
+    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail by {inch(BITE_TOP)} and each "
+    f"stile by {inch(BITE_SIDE)}; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
     inst=[("dfront_l", _dl[2]), ("dfront_r", _dr[2])])
 add("drawer_back", _dl[3], 2, BB12,
     f"box back, sits in the side rabbets; no bottom groove (a groove would break into the hook bores), the bottom butts "
@@ -562,6 +566,9 @@ butts(strip_l, post_fl, "y", YF0)
 butts(strip_l, post_rl, "y", YB0 + POST)
 butts(strip_l, bottom, "z", BOT_Z1)
 assert BOX_Y0 > CLEAT_Y1 and BOX_Y0 > BACK_Y1, "box hits the cleat or back"
+assert abs(BOX_Y1 - FACE_Y0) < 1e-6, "box front not against the drawer front's back face (it is glued on)"
+assert BITE_SIDE >= 0.75 * IN and BITE_TOP >= 0.75 * IN, "too little frame behind the box front for the brads"
+assert BRAD_L - T12 <= FACE_T - 0.125 * IN and BRAD_L - T12 > PANEL_T, "brad length: short of the frame's face, too long for the panel"
 for _dr_ in (_dl, _dr):                       # back-to-bottom screws: in the bottom's edge, clear of the bores and notches
     _bb = _dr_[3].bounding_box()
     for _u in BACK_SCREW_U:
@@ -647,8 +654,8 @@ if os.environ.get("EXPORT"):
          "notes": f"drawer backs into the bottoms' rear edges ({len(BACK_SCREW_U)} a drawer), countersunk, pre-drilled 3/32"},
         {"part": "Wood screws #8 x 1-1/2", "qty": 2 * len(STRIP_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "spacer strips to the end panels from inside, countersunk, pre-drilled; glued too"},
-        {"part": "Wood screws #8 x 7/8", "qty": 8, "unit": "ea", "material": "hardware",
-         "notes": "drawer fronts to the box fronts from inside, through oversize holes, pre-drilled"},
+        {"part": f"Brads, 18 ga x {inch(BRAD_L)} in", "qty": 2 * BRAD_N, "unit": "ea", "material": "hardware",
+         "notes": "drawer fronts to the box fronts with glue, nailed from inside the box into the top rail and the stiles only"},
         {"part": "Wood screws #8 x 2", "qty": len(PART_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "up through the bottom into the partition's edge, countersunk, pre-drilled"},
         {"part": "Iron-on maple edge banding, 13/16", "qty": 1, "unit": "roll", "material": "hardware",

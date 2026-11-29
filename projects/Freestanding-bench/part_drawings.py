@@ -1045,18 +1045,11 @@ def drawer_front():
     P = Face(solid, "+x", "+z")            # inside face, looking toward the room
     v = View(L, BOX_H, "A  INSIDE face (toward the inside of the box); bottom edge down")
     v.groove(*P.rect(gf))
-    hx, hz = 3 * IN, 2 * IN
-    for u in (hx, L - hx):
-        for w in (hz, BOX_H - hz):
-            v.bore(u, w, 3 / 16 * IN / 2)
     v.callout(L * 0.5, UM_RECESS + T12 / 2, f"bottom groove, runs out both ends: {P12} tall x {dt(RABBET_D)} deep, underside {dt(UM_RECESS)} up from the bottom edge")
-    v.callout(hx, BOX_H - hz, "4 oversize holes, 3/16 dia, through, for the #8 x 7/8 screws into the front", ha="left")
-    v.dim_h(0, hx, -v.o(22))
-    v.dim_h(L - hx, L, -v.o(22))
+    v.callout(L * 0.5, BOX_H * 0.62, f"no holes: the drawer front glues to the outside face and is brad-nailed from this side, "
+              f"{BRAD_N} x {dt(BRAD_L)} in brads into its top rail and stiles only", ha="center")
     v.dim_v(0, UM_RECESS, -v.o(22))
     v.dim_v(UM_RECESS, UM_RECESS + T12, -v.o(50), P12)
-    v.dim_v(0, hz, L + v.o(22))
-    v.dim_v(BOX_H - hz, BOX_H, L + v.o(22))
     v.dim_v(0, BOX_H, L + v.o(50))
     v.dim_h(0, L, v.top_y())
     v.edge("bottom", "bottom edge")
@@ -1068,7 +1061,7 @@ def drawer_front():
     s.dim_v(UM_RECESS, UM_RECESS + T12, -8, P12)
     s.edge("right", "inside face")
     sheet(name, head(name, f"{P12}, {dt(BOX_H)} tall x {dt(L)} long (box front, behind the front)"), [v, s],
-          "Both ends sit in the sides' end rabbets. The holes are not in the model: drill them after the groove. "
+          "Both ends sit in the sides' end rabbets. The drawer front is glued to this part's outside face and brad-nailed from inside. "
           "Datums: the blank's own ends and bottom edge.")
     pr = cut_probes(*gf, "+y")
     pr += [wood(*gf, "-z"), wood(*gf, "+z"), runout(*gf, "-x"), runout(*gf, "+x")]

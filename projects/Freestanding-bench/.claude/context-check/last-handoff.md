@@ -32,7 +32,7 @@ State: Version 3 of the post design (2026-11-01). Brian asked for the baseboard 
 - Posts 2-1/4 in, three 3/4 layers of 1x6, board faces not planed; chamfer the three outside edges, inside corner square (Brian 2026-11-29).
 - Runner spacer strips (Brian: "Add a spacer strip"): 1-1/32 x 2-1/2 x 17-3/4 maple on each end panel, flush with the posts' inner faces; post-side runners frameless; no Blum rear brackets. End pockets at 4 and 5-3/4 in.
 - Shop page Version 9; lumber 5 maple boards, 1 poplar board, 1 sheet 3/4 birch ply, 1 sheet 1/2 Baltic birch.
-- Open: front-to-box screws land in the panel; offer to move them into the stiles.
+- Drawer fronts glued to the box fronts and brad-nailed from inside, 8 x 18 ga 1 in per drawer into the top rail and stiles only; box front against the drawer front (UM_FRONT_GAP 0). Shop page Version 10.
 
 ## Next
 

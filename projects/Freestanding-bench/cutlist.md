@@ -7,7 +7,7 @@ project: Freestanding bench 65-1/2 x 24-3/4 on 2-1/4 in posts (two drawers, 5 in
 
 | Qty | Part | T x W x L (in) | Material | Notes |
 |---|---|---|---|---|
-| 2 | drawer_front | 15/32 x 6-1/2 x 27-1/2 | 1/2 Baltic birch | box front, sits in the side rabbets; 1/4 deep bottom groove to match the sides; the front screws to it from inside through 4 oversize holes: #8 x 7/8 in, pre-drilled, so the bite stays short of the face; the box front overlaps the top rail by 1-1/8 (best bite) and the panel field, but the bottom rail by only 1/4 ; not a plain rectangular blank (96% of bounding box); needs a drawing or template |
+| 2 | drawer_front | 15/32 x 6-1/2 x 27-1/2 | 1/2 Baltic birch | box front, sits in the side rabbets; 1/4 deep bottom groove to match the sides; the drawer front glues to its outside face (full contact) and is brad-nailed from inside the box, 8 x 18 ga 1 in brads into the poplar frame only: the box front overlaps the top rail by 1-1/8 and each stile by 1-1/16; never into the panel field, where a 1 in brad would come through the painted face ; not a plain rectangular blank (96% of bounding box); needs a drawing or template |
 | 2 | drawer_back | 15/32 x 6-1/2 x 27-1/2 | 1/2 Baltic birch | box back, sits in the side rabbets; no bottom groove (a groove would break into the hook bores), the bottom butts its front face, glued, and 4 #6 x 1 screws through this part into the bottom's edge, countersunk in the rear face, 3/4 above the bottom edge at 3-7/16, 10-5/16, 17-3/16, 24-1/16 from the left end (3/32 pilot into the edge); Blum notch 1-3/8 in from each side's inner face x 1/2 tall at both bottom corners; hook bores 1/4 dia x 13/32 deep into the rear face, centered 9/32 in from each side's inner face and 15/16 above the bottom edge (Blum 563H sheet) |
 | 2 | drawer_bottom | 15/32 x 17-9/32 x 27-7/16 | 1/2 Baltic birch | plain rectangle: 1/4 into the side and front grooves, butted to the back, glued and screwed through it (4 #6 x 1 into this edge); the Blum locking devices sit flush under it at the front corners (their screws go into the box front) |
 | 4 | drawer_side | 15/32 x 6-1/2 x 18 | 1/2 Baltic birch | 1/4 deep x 1/2 BB (measure) rabbet across both ends on the inside face; 1/4 deep x 1/2 BB (measure) bottom groove, underside 1/2 up from the bottom edge, through ; not a plain rectangular blank (94% of bounding box); needs a drawing or template |
@@ -45,7 +45,7 @@ Inches rounded to the nearest 1/32.
 - 4 ea Wood screws #8 x 1: hardware. cleat to the back from inside, countersunk
 - 8 ea Wood screws #6 x 1: hardware. drawer backs into the bottoms' rear edges (4 a drawer), countersunk, pre-drilled 3/32
 - 6 ea Wood screws #8 x 1-1/2: hardware. spacer strips to the end panels from inside, countersunk, pre-drilled; glued too
-- 8 ea Wood screws #8 x 7/8: hardware. drawer fronts to the box fronts from inside, through oversize holes, pre-drilled
+- 16 ea Brads, 18 ga x 1 in: hardware. drawer fronts to the box fronts with glue, nailed from inside the box into the top rail and the stiles only
 - 3 ea Wood screws #8 x 2: hardware. up through the bottom into the partition's edge, countersunk, pre-drilled
 - 1 roll Iron-on maple edge banding, 13/16: hardware. the ends' bottom edges (about 35-1/2 in all), painted with them
 - 1 ea Bench cushion: soft goods. about 65 x 24-3/4 x 3, boxed
