@@ -25,6 +25,15 @@ State: Version 3 of the post design (2026-11-01). Brian asked for the baseboard 
 - WALL_GAP 1/4, SIDE_AIR 1/4, FRONT_SETBACK 1/4, SETBACK 1/2, GROOVE_D 3/8, NOTCH_H 1-1/2, GROOVE_CLR 3/4; 1/2 maple ply back kept.
 - Ends banded and painted; no plinth, strips or wall screws.
 
+## Decisions locked 2026-11-21 to 2026-11-29
+
+- Drawer bottoms glued and screwed through the drawer back, 4 #6 x 1 each, 3/4 in up (Brian: "add the screws").
+- Pull centered on each front (Brian: "handle goes in the middle"); drawer construction page https://claude.ai/artifact/GEM7sy49VzVuLez3qadP4h.
+- Posts 2-1/4 in, three 3/4 layers of 1x6, board faces not planed; chamfer the three outside edges, inside corner square (Brian 2026-11-29).
+- Runner spacer strips (Brian: "Add a spacer strip"): 1-1/32 x 2-1/2 x 17-3/4 maple on each end panel, flush with the posts' inner faces; post-side runners frameless; no Blum rear brackets. End pockets at 4 and 5-3/4 in.
+- Shop page Version 9; lumber 5 maple boards, 1 poplar board, 1 sheet 3/4 birch ply, 1 sheet 1/2 Baltic birch.
+- Open: front-to-box screws land in the panel; offer to move them into the stiles.
+
 ## Next
 
 1. Site measurements (opening at every height, baseboard and shoe projection on all three walls, receptacle), the Blum hook-bore scrap test.

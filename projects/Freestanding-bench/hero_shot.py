@@ -40,7 +40,7 @@ PAINT_WHITE = "#fbfbf8"
 # instance name -> registry part (names are built as <part stem>_<l|r|...>, the posts by exact name)
 STEM = {
     "post_fl": "post_front", "post_fr": "post_front", "post_rl": "post_rear", "post_rr": "post_rear",
-    "end": "end", "bottom": "bottom", "partition": "partition", "cleat": "cleat", "back": "back", "top": "top",
+    "end": "end", "strip": "runner_strip", "bottom": "bottom", "partition": "partition", "cleat": "cleat", "back": "back", "top": "top",
     "stile": "front_stile", "rail": "front_rail", "panel": "front_panel",
     "dside": "drawer_side", "dfront": "drawer_front", "dback": "drawer_back", "dbot": "drawer_bottom",
 }

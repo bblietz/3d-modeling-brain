@@ -5,24 +5,25 @@ drawer bench (projects/Drawer-bench) is built, with CLEAR (5 in) of open floor u
 robot vacuum. The client asked for a freestanding bench with room for the Roomba on 2026-10-26; the built-in design
 stays untouched in projects/Built-in-bench in case they go back.
 
-Posts (Brian's pick A from the leg options, 2026-10-26): 2-1/2 in square soft maple, floor to the underside of the
-top, 3/8 in chamfer on all four vertical edges full length, straight to the floor. Every case joint is glue and Kreg
+Posts (Brian's pick A from the leg options, 2026-10-26; 2-1/4 in since 2026-11-29): 2-1/4 in square soft maple, three
+3/4 layers, floor to the underside of the top, 3/8 in chamfer on the three outside vertical edges full length (the
+inside corner square), straight to the floor. Every case joint is glue and Kreg
 pocket screws (Brian 2026-11-20: "i have a kreg, switch all the case joints"; it replaced the drawer bench's stopped
 grooves and notched panel corners, the bottom's rabbets and the partition dado): the painted 3/4 ply ends and the 3/4
 ply back butt the posts 1/2 in behind the post faces, pocket-screwed from their inside faces; the bottom butts the
 ends and the back, pocket-screwed from its underside, notched around the posts; the partition stands on the bottom,
 screwed up through it, and is pocket-screwed to the back. The drawer fronts run between the front posts 1/4 in behind
 their faces with 1/8 reveals. The drawer
-runners mount the drawer bench's way on the post side (front screws into the post's inner face, Blum rear bracket on
-the back) and the frameless way on the partition side.
+runners mount the frameless way on both sides: on the partition, and on the post side on a spacer strip glued to the
+end panel flush with the posts' inner faces (Brian 2026-11-29), the runner's first front screw in the post.
 
 Room: the top is 65-1/2 x 24-3/4, 1/4 in off the back wall and off each side wall, front edge 3 in back from the
 pilaster faces as before. The posts stand inside it: the rear posts 2 in off the back wall, clear of the alcove's
 baseboard and shoe (about 1-1/4 in, unmeasured) with no notch, so the top overhangs them 1-3/4 at the back, 1-1/2 at
 the ends and 3/4 at the front (Brian 2026-11-01: no notch, the top 1/4 in from the walls all round). Standing the
 posts off the baseboard costs the case 1-3/4 in of depth, so the drawers run on 18 in Blum 563H (Brian's pick over
-pulling the case forward or the baseboard out): inside depth 516 mm against Blum's 481 for the 18 in class, and the
-rear-bracket gap on the post side is what sets the 2 in (471 mm runner body plus the 48 mm bracket range).
+pulling the case forward or the baseboard out): inside depth 510 mm against Blum's 481 for the 18 in class. The
+Blum rear-bracket gap first set the 2 in; the spacer strips retired the brackets in 2026-11-29 and the 2 in stays.
 
 What carried over unchanged (Brian's locked picks): wood top at 14 in (seat 17 in), 1-1/2 in maple frames around 1/2
 in paint-grade panels inset 1/4 in on the T&G bit set, all painted white, 8 in brass bar pulls, 3/4 in front overhang
@@ -69,7 +70,7 @@ CUSHION_H = 3 * IN
 CLEAR = 5 * IN              # floor to the underside of everything but the posts: the robot vacuum (tallest Roomba 3.9 in)
 SIDE_AIR = 0.25 * IN        # top end to each side wall (Brian 2026-11-01: 1/4 in to the walls all round)
 WALL_GAP = 0.25 * IN        # top rear edge to the back wall
-BB_CLEAR = 0.75 * IN        # rear posts clear of the baseboard-and-shoe estimate; the Blum rear bracket caps it (see checks)
+BB_CLEAR = 0.75 * IN        # rear posts clear of the baseboard-and-shoe estimate
 OVERHANG = 0.75 * IN        # top past the posts at the front
 END_OVERHANG = 1.5 * IN     # top past the posts at the ends (the posts stayed put when the top grew to the walls)
 GAP = 0.125 * IN            # reveals: fronts to posts, between the fronts, under the top
@@ -82,8 +83,8 @@ TS = 0.75 * IN              # solid maple: top, cleat
 FACE_T = T18                # the fronts are milled to the ply thickness
 
 # ---------------------------------------------------------------- posts (the drawer bench's construction)
-POST = 2.5 * IN             # square; soft maple, four 3/4 layers of 1x6 glued and planed (Brian 2026-11-20: no 12/4 to be had)
-CHAMFER = 0.375 * IN        # the four vertical edges, full length
+POST = 2.25 * IN            # square; soft maple, three 3/4 layers of 1x6 glued, no face planing (Brian 2026-11-29: 2-1/4 legs, 3 layers)
+CHAMFER = 0.375 * IN        # the three outside vertical edges, full length; the inside corner stays square (Brian 2026-11-29)
 SETBACK = 0.5 * IN          # panel outer face behind the post face (set it with a 1/2 in spacer block when screwing)
 FRONT_SETBACK = 0.25 * IN   # drawer fronts behind the post faces
 
@@ -204,19 +205,24 @@ BB12 = "1/2 Baltic birch"
 def make_post(x, y, front):
     """the low-X post; outer face at min X; front posts have their outer face at max Y, rear posts at min Y"""
     p = _box(x, y, 0, POST, POST, TOP_Z0)
-    return chamfer(p.edges().filter_by(Axis.Z), CHAMFER)
+    yi = y if front else y + POST                  # the inside corner: toward the drawers and toward the other post
+    outside = [e for e in p.edges().filter_by(Axis.Z)
+               if not (abs(e.center().X - (x + POST)) < 1e-6 and abs(e.center().Y - yi) < 1e-6)]
+    assert len(outside) == 3
+    return chamfer(outside, CHAMFER)
 
 
 post_fl = make_post(X0, YF0, True)
 post_rl = make_post(X0, YB0, False)
 post_fr = mirror(post_fl, Plane.YZ.offset(XC))
 post_rr = mirror(post_rl, Plane.YZ.offset(XC))
-_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up four 3/4 layers cut from the 1x6 boards, each 2-5/8 x 14-1/4, then joint and plane to size: 1/8 off each outer layer, the glue lines show on two opposite faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on all "
-              f"four vertical edges, full length; no grooves: the end panel butts the face toward the other post of that end, "
+_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, with the edges kept flush; the board faces need no planing, three layers make the 2-1/4; joint and plane only the two edge-grain faces to 2-1/4 and cut to length; the glue lines show on those two faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on the "
+              f"three outside vertical edges, full length; the inside corner (hidden in the case) stays square; no grooves: the end panel butts the face toward the other post of that end, "
               f"{inch(SETBACK)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
 add("post_front", post_fl, 2, SOFT_MAPLE,
-    _POST_NOTE + f"; the Blum runner front screws into the inner face, holes {inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} and "
-    f"{inch(UM_SCREW_Y[1] + RUNNER_SETBACK)} behind the front face, #6 x 5/8",
+    _POST_NOTE + f"; the Blum runner's first front hole lands on the inner face {inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} "
+    f"behind the front face (#6 x 5/8); its second hole ({inch(UM_SCREW_Y[1] + RUNNER_SETBACK)}) falls on the post / "
+    "spacer strip joint, leave it empty; the rest of the runner screws into the strip",
     inst=[("post_fl", post_fl), ("post_fr", post_fr)])
 add("post_rear", post_rl, 2, SOFT_MAPLE,
     _POST_NOTE + f"; the back butts its inner face {inch(SETBACK)} in from the rear face, pocket-screwed into it; no "
@@ -224,14 +230,14 @@ add("post_rear", post_rl, 2, SOFT_MAPLE,
     inst=[("post_rl", post_rl), ("post_rr", post_rr)])
 
 # the post is the box minus four chamfer prisms; the panels land on the flat between the chamfers
-_post_box = POST ** 2 * TOP_Z0 - 4 * 0.5 * CHAMFER ** 2 * TOP_Z0
+_post_box = POST ** 2 * TOP_Z0 - 3 * 0.5 * CHAMFER ** 2 * TOP_Z0
 assert abs(post_fl.volume - _post_box) < 1e-2 and abs(post_rl.volume - _post_box) < 1e-2, post_fl.volume
 assert CHAMFER < SETBACK, "a panel edge would land on the chamfer"
 
 # ================================================================ panels: ends and back (3/4), butted and pocket-screwed
 # Kreg pockets on the inside faces along both vertical edges, at heights clear of the bottom (which butts the lowest
 # 3/4 in), the top's own attachment pockets (end) and the Blum brackets and cleat (back): see the pocket checks.
-END_PH_Z = [PANEL_Z0 + 1.5 * IN, PANEL_Z0 + 5.5 * IN]
+END_PH_Z = [PANEL_Z0 + 4 * IN, PANEL_Z0 + 5.75 * IN]   # above the runner strip
 BACK_PH_Z = [PANEL_Z0 + 3 * IN, PANEL_Z0 + 5.25 * IN]
 end_l = _box(END_X0, END_Y0, PANEL_Z0, T18, END_Y1 - END_Y0, TOP_Z0 - PANEL_Z0)
 end_r = mirror(end_l, Plane.YZ.offset(XC))
@@ -246,10 +252,16 @@ back = _box(BACK_X0, BACK_Y0, PANEL_Z0, BACK_X1 - BACK_X0, T18, TOP_Z0 - PANEL_Z
 add("back", back, 1, PLY18,
     f"plain rectangle, face grain vertical; butts the rear posts' inner faces with its outer face {inch(SETBACK)} behind "
     f"their rear faces, top edge flush with the post tops; glue and 2 Kreg pockets on the INSIDE face at each end, "
-    f"{inch(BACK_PH_Z[0] - PANEL_Z0)} and {inch(BACK_PH_Z[1] - PANEL_Z0)} up from the bottom edge (above the Blum rear "
-    f"brackets, below the cleat), {inch(PH_SCREW)} fine-thread screws into the posts; with no wall screws it is what "
-    "keeps the case square; the Blum rear brackets screw to its inside face with #6 x 1/2")
+    f"{inch(BACK_PH_Z[0] - PANEL_Z0)} and {inch(BACK_PH_Z[1] - PANEL_Z0)} up from the bottom edge (above the runner "
+    f"height, below the cleat), {inch(PH_SCREW)} fine-thread screws into the posts; with no wall screws it is what "
+    "keeps the case square")
 
+# ================================================================ runner spacer strips (Brian 2026-11-29: "Add a spacer strip")
+# The 2-1/4 in front post is too shallow for the Blum runner's second front hole, so a strip glued to each end's inside
+# face, flush with the posts' inner faces, carries the post-side runner the frameless way, full length; no rear brackets.
+STRIP_T = POST - SETBACK - T18
+STRIP_H = 2.5 * IN           # two layers side by side fit a 1x6, so they come out of the maple boards' offcuts
+STRIP_X1 = END_IN_L + STRIP_T
 # ================================================================ case bottom, partition, cleat
 BOT_X0 = END_IN_L                         # butts the ends' inner faces ...
 BOT_X1 = END_IN_R
@@ -272,6 +284,17 @@ add("bottom", bottom, 1, PLY18,
     f"pockets on the UNDERSIDE, {inch(PH_SCREW)} coarse-thread screws: {len(BOT_PH_Y)} along each end edge into the "
     f"ends, {len(BOT_PH_X)} along the rear edge into the back; 3 countersunk #8 x 2 screws up into the partition on its "
     "center line; front edge covered by the drawer fronts")
+
+strip_l = _box(END_IN_L, END_Y0, BOT_Z1, STRIP_T, END_Y1 - END_Y0, STRIP_H)
+strip_r = mirror(strip_l, Plane.YZ.offset(XC))
+STRIP_SCREW_Z = BOT_Z1 + 2.125 * IN
+STRIP_SCREW_Y = [END_Y0 + (END_Y1 - END_Y0) * f for f in (0.15, 0.5, 0.85)]
+add("runner_strip", strip_l, 2, SOFT_MAPLE,
+    f"two 3/4 maple layers (offcuts of the post boards) glued face to face, then planed to {inch(STRIP_T)} so its face lands flush with the posts' "
+    f"inner faces (plane to fit); stands on the case bottom between the posts, glued to the end's inside face with "
+    f"{len(STRIP_SCREW_Y)} countersunk #8 x 1-1/2 screws, {inch(STRIP_SCREW_Z - BOT_Z1)} up (above the runner); the "
+    "post-side Blum runner screws to it (#6 x 5/8) the frameless way, no rear bracket; mirror pair",
+    inst=[("strip_l", strip_l), ("strip_r", strip_r)])
 
 PART_Z0 = BOT_Z1                           # stands on the bottom
 PART_PH_Z = [PART_Z0 + 2.5 * IN, PART_Z0 + 4.25 * IN]
@@ -507,7 +530,7 @@ housed(part("cleat"), part("partition"), _box(PART_X0 + 0.5, CLEAT_Y0 + 0.5, CLE
 # pocket holes: each recess (PH_REACH in from the edge, a bore radius around it) clear of what shares that face
 assert END_PH_Z[0] - PH_R >= BOT_Z1 + 0.25 * IN, "end pocket in the bottom's joint"
 assert END_PH_Z[1] + PH_R <= TOP_Z0 - PH_REACH - 0.25 * IN, "end pocket in the top's attachment pockets"
-assert BACK_PH_Z[0] - PH_R >= BOT_Z1 + UM_RUNNER_H, "back pocket behind the Blum rear bracket"
+assert BACK_PH_Z[0] - PH_R >= BOT_Z1 + UM_RUNNER_H, "back pocket at runner height"
 assert BACK_PH_Z[1] + PH_R <= CLEAT_Z0, "back pocket under the cleat"
 assert PART_PH_Z[0] - PH_R >= PART_Z0 + UM_RUNNER_H, "partition pocket behind a runner"
 assert PART_PH_Z[1] + PH_R <= CLEAT_Z0, "partition pocket in the cleat notch"
@@ -529,8 +552,15 @@ assert TOP_Z0 - (BOX_Z0 + BOX_H) >= UM_TOP_CLEAR, "box too tall for the opening"
 assert abs(BOX_D - SLIDE_LEN) < 1e-6
 assert CASE_D - BACK_Y1 >= UM_MIN_DEPTH, f"case too shallow for the {inch(SLIDE_LEN)} in runner on the partition side: {CASE_D - BACK_Y1:.1f} < {UM_MIN_DEPTH}"
 _runner_rear = YF1 - RUNNER_SETBACK - RUNNER_LEN
-assert UM_BRACKET_MIN <= _runner_rear - BACK_Y1 <= UM_BRACKET_MAX, f"rear bracket range on the post side: {_runner_rear - BACK_Y1:.1f} mm"
-assert UM_SCREW_Y[1] + RUNNER_SETBACK < POST, "runner front screws run past the post"
+assert _runner_rear >= END_Y0 + 0.25 * IN, "post-side runner tail runs past the spacer strip"
+assert UM_SCREW_Y[0] + RUNNER_SETBACK < POST - 0.25 * IN, "runner's first front screw misses the post"
+assert abs(STRIP_X1 - POST_IN_L) < 1e-6 and STRIP_T > 0.75 * IN, "strip not flush with the post's inner face"
+assert BOT_Z1 + UM_RUNNER_H + 0.25 * IN <= STRIP_SCREW_Z <= BOT_Z1 + STRIP_H - 0.25 * IN, "strip screw behind the runner"
+assert END_PH_Z[0] - PH_R >= BOT_Z1 + STRIP_H + 0.25 * IN, "end pocket under the runner strip"
+butts(strip_l, end_l, "x", END_IN_L)
+butts(strip_l, post_fl, "y", YF0)
+butts(strip_l, post_rl, "y", YB0 + POST)
+butts(strip_l, bottom, "z", BOT_Z1)
 assert BOX_Y0 > CLEAT_Y1 and BOX_Y0 > BACK_Y1, "box hits the cleat or back"
 for _dr_ in (_dl, _dr):                       # back-to-bottom screws: in the bottom's edge, clear of the bores and notches
     _bb = _dr_[3].bounding_box()
@@ -600,9 +630,6 @@ if os.environ.get("EXPORT"):
     HARDWARE_LINES = [
         {"part": "Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B)", "qty": 2, "unit": "pair",
          "material": "hardware", "notes": "one pair per drawer; 90 lb dynamic; runner fronts 3/32 behind the fronts' back faces"},
-        {"part": "Blum rear mounting brackets 295.3750.02", "qty": 2, "unit": "ea", "material": "hardware",
-         "notes": "post-side runners: the runner front screws into the post's inner face (#6 x 5/8), the rear sits on a "
-                  "bracket screwed to the 3/4 back with #6 x 1/2; the partition-side runners mount to the partition as in a frameless case"},
         {"part": "Blum locking devices T51.1901 R and L", "qty": 2, "unit": "pair", "material": "hardware",
          "notes": "front corners under the drawer bottom, screwed into the 1/2 box front: use #6 x 1/2 so the points stay inside it"},
         {"part": "Brass bar pull, 8 in", "qty": 2, "unit": "ea", "material": "hardware",
@@ -618,6 +645,10 @@ if os.environ.get("EXPORT"):
          "notes": "cleat to the back from inside, countersunk"},
         {"part": "Wood screws #6 x 1", "qty": 2 * len(BACK_SCREW_U), "unit": "ea", "material": "hardware",
          "notes": f"drawer backs into the bottoms' rear edges ({len(BACK_SCREW_U)} a drawer), countersunk, pre-drilled 3/32"},
+        {"part": "Wood screws #8 x 1-1/2", "qty": 2 * len(STRIP_SCREW_Y), "unit": "ea", "material": "hardware",
+         "notes": "spacer strips to the end panels from inside, countersunk, pre-drilled; glued too"},
+        {"part": "Wood screws #8 x 7/8", "qty": 8, "unit": "ea", "material": "hardware",
+         "notes": "drawer fronts to the box fronts from inside, through oversize holes, pre-drilled"},
         {"part": "Wood screws #8 x 2", "qty": len(PART_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "up through the bottom into the partition's edge, countersunk, pre-drilled"},
         {"part": "Iron-on maple edge banding, 13/16", "qty": 1, "unit": "roll", "material": "hardware",
@@ -642,4 +673,4 @@ print(f"top {inch(TOP_W)} x {inch(TOP_D)} at {inch(SEAT_Z)}  posts {inch(POST)} 
       f"clear floor {inch(CLEAR)}  fronts {inch(FRONT_W)} x {inch(FRONT_H)}  opening {inch(OPEN_W)} x {inch(OPEN_H)}  "
       f"box {inch(BOX_W)} x {inch(BOX_H)} x {inch(BOX_D)} (inside height {inch(BOX_H - UM_RECESS - T12)})  "
       f"rear posts {inch(YB0)} off the wall, top past them {inch(REAR_OVERHANG)}  "
-      f"inside depth {CASE_D - BACK_Y1:.1f} mm (Blum {UM_MIN_DEPTH:.0f})  bracket gap {YF1 - RUNNER_SETBACK - RUNNER_LEN - BACK_Y1:.1f} mm")
+      f"inside depth {CASE_D - BACK_Y1:.1f} mm (Blum {UM_MIN_DEPTH:.0f})  runner tail {YF1 - RUNNER_SETBACK - RUNNER_LEN - END_Y0:.1f} mm in front of the rear post")

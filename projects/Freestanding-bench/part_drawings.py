@@ -368,18 +368,24 @@ def plain(name, right, up, title, note, sheet_note=None, edges=None):
     return P, v
 
 
-def _post_plan(P):
-    """plan outline of a post seen from its top end: the square less the four chamfers"""
+def _post_plan(P, front):
+    """plan outline of a post seen from its top end (FRONT face along the bottom, OUTER face at right): the square
+    less the three outside chamfers; the inside corner (inner face, toward the other post) stays square"""
     c, w, h = CHAMFER, P.w, P.h
-    return sg.Polygon([(c, 0), (w - c, 0), (w, c), (w, h - c), (w - c, h), (c, h), (0, h - c), (0, c)])
+    if front:      # inside corner: inner face (left) x rear face (top)
+        return sg.Polygon([(c, 0), (w - c, 0), (w, c), (w, h - c), (w - c, h), (0, h), (0, c)])
+    return sg.Polygon([(0, 0), (w - c, 0), (w, c), (w, h - c), (w - c, h), (c, h), (0, h - c)])
 
 
-def _chamfer_probes(x, y, z0, z1):
-    """all four chamfers between z0 and z1: a 2 mm box hugging each corner edge is air, a 1 mm box just past the
-    chamfer face is wood"""
+def _chamfer_probes(x, y, z0, z1, inside):
+    """the three outside chamfers between z0 and z1: a 2 mm box hugging each corner edge is air, a 1 mm box just
+    past the chamfer face is wood; the inside corner `inside` (cx, cy) is square: wood right up to the edge"""
     pr = []
     for cx, sx in ((x, 1), (x + POST, -1)):
         for cy, sy in ((y, 1), (y + POST, -1)):
+            if (cx, cy) == inside:
+                pr.append((_box(cx if sx > 0 else cx - 2, cy if sy > 0 else cy - 2, z0 + 1, 2, 2, z1 - z0 - 2), "solid"))
+                continue
             pr.append((_box(cx if sx > 0 else cx - 2, cy if sy > 0 else cy - 2, z0 + 1, 2, 2, z1 - z0 - 2), "empty"))
             d = CHAMFER + 1.5
             pr.append((_box(cx + d if sx > 0 else cx - d - 1, cy + 0.5 if sy > 0 else cy - 1.5, z0 + 1, 1, 1, z1 - z0 - 2), "solid"))
@@ -416,17 +422,13 @@ def post_front():
 
     P = Face(solid, "+z", "-y")            # the INNER face, lying down: bottom end left, top end right, FRONT face along the bottom
     a = View(H, POST, "A  INNER face (toward the drawers), lying down: bottom end at left, top end at right, FRONT face along the bottom")
-    for vv in (CHAMFER, POST - CHAMFER):
-        a.mark(0, vv, H, vv)
-    hs = [P.pt(x + POST, hy, hz) for hy, hz in holes]
-    for u, vv in hs:
-        a.bore(u, vv, 1.6, hidden=True)
-    a.callout(hs[1][0], hs[1][1], "dashed: the Blum runner's two front screw holes, #6 x 5/8, not in the model (see the note)", ha="center")
-    a.callout(H * 0.25, CHAMFER, f"dashed lines: the {dt(CHAMFER)} chamfers, all four vertical edges, full length", ha="left")
+    a.mark(0, CHAMFER, H, CHAMFER)                # the front edge's chamfer; the rear edge (inside corner) is square
+    hs = [P.pt(x + POST, holes[0][0], holes[0][1])]
+    a.bore(hs[0][0], hs[0][1], 1.6, hidden=True)
+    a.callout(hs[0][0], hs[0][1], "dashed: the Blum runner's first front screw hole, #6 x 5/8, not in the model (see the note)", ha="center")
+    a.callout(H * 0.25, CHAMFER, f"dashed line: the {dt(CHAMFER)} chamfer on the front edge; the rear edge of this face is the square inside corner", ha="left")
     a.dim_h(0, hs[0][0], -a.o(20))
-    a.dim_h(0, hs[1][0], -a.o(44))
     a.dim_v(0, hs[0][1], H + a.o(22))
-    a.dim_v(0, hs[1][1], H + a.o(46))
     a.dim_v(0, POST, H + a.o(72))
     a.dim_h(0, H, a.top_y())
     a.edge("left", "bottom end (on the floor)")
@@ -436,8 +438,7 @@ def post_front():
 
     R = Face(solid, "+z", "-x")            # the REAR face (toward the rear post), lying down: outer face along the top
     b = View(H, POST, "B  REAR face (toward the rear post), lying down: bottom end at left, top end at right, OUTER face along the top")
-    for vv in (CHAMFER, POST - CHAMFER):
-        b.mark(0, vv, H, vv)
+    b.mark(0, POST - CHAMFER, H, POST - CHAMFER)  # the outer edge's chamfer; the inner edge is the square corner
     gu, gv, gw, gh = R.rect(land)
     b.hidden(gu, gv, gw, gh)
     b.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the end panel butts, no groove; its outer face {dt(SETBACK)} in from the OUTER face, "
@@ -452,19 +453,19 @@ def post_front():
     b.edge("bottom", "INNER face")
 
     T = Face(solid, "-x", "-y")            # top end from above: front face along the bottom, outer face at the right
-    c = View(POST, POST, "C  top end from above\n(FRONT face along the bottom, OUTER face at right)", shape=_post_plan(T), size="small")
+    c = View(POST, POST, "C  top end from above\n(FRONT face along the bottom, OUTER face at right)", shape=_post_plan(T, True), size="small")
     c.dim_h(0, CHAMFER, -8, dt(CHAMFER))
     c.dim_h(0, POST, -20)
     c.edge("bottom", "FRONT face")
     c.edge("right", "OUTER face")
+    c.edge("left", "INNER face")
 
-    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long (four 3/4 layers of 1x6 glued up and planed); left and right are mirror images"),
+    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long (three 3/4 layers of 1x6 glued, faces not planed); left and right are mirror images"),
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other front post is its mirror image (holes on the "
-                     "opposite face). A plain chamfered post: no grooves. Set the end panel with a 1/2 in spacer clamped to the post's outer "
-                     f"face. Runner holes (Blum 563H sheet, drilled with the runner in hand): {dt(RUNNER_SETBACK + UM_SCREW_Y[0])} "
-                     f"and {dt(RUNNER_SETBACK + UM_SCREW_Y[1])} behind the FRONT face, {dt(UM_SCREW_Z[0])} and {dt(UM_SCREW_Z[1])} above the case "
-                     f"bottom's top face ({dt(BOT_Z1)} up). Bare under Osmo like the top.", stack=True)
-    pr = _chamfer_probes(x, y, 0, H)
+                     "opposite face). Chamfer the three outside edges only; the inside corner stays square. No grooves; set the end panel with a "
+                     f"1/2 in spacer. Runner hole (drill with the runner in hand): {dt(RUNNER_SETBACK + UM_SCREW_Y[0])} behind the FRONT face, "
+                     f"{dt(UM_SCREW_Z[0])} above the case bottom; the runner's second hole falls on the post / strip joint, leave it empty. Bare under Osmo.", stack=True)
+    pr = _chamfer_probes(x, y, 0, H, (x + POST, y))
     pr.append(_face_wood(x + SETBACK + 1, y + 0.5, PANEL_Z0 + 1, T18 - 2, 9.0, H - PANEL_Z0 - 2))   # no groove where the end lands
     return check(name, solid, pr)
 
@@ -479,13 +480,12 @@ def post_rear():
 
     P = Face(solid, "+z", "-y")            # the INNER face, lying down: front face along the bottom, rear face along the top
     a = View(H, POST, "A  INNER face (toward the drawers), lying down: bottom end at left, top end at right, FRONT face along the bottom")
-    for vv in (CHAMFER, POST - CHAMFER):
-        a.mark(0, vv, H, vv)
+    a.mark(0, POST - CHAMFER, H, POST - CHAMFER)  # the rear edge's chamfer; the front edge is the square inside corner
     gu, gv, gw, gh = P.rect(land_b)
     a.hidden(gu, gv, gw, gh)
     a.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the back butts, no groove; its outer face {dt(SETBACK)} in from the REAR face, "
               f"from {dt(PANEL_Z0)} up; glued, pocket-screwed from the back's inside", ha="center")
-    a.callout(H * 0.25, CHAMFER, f"dashed lines: the {dt(CHAMFER)} chamfers, all four vertical edges, full length", ha="left")
+    a.callout(H * 0.25, POST - CHAMFER, f"dashed line: the {dt(CHAMFER)} chamfer on the rear edge; the front edge of this face is the square inside corner", ha="left")
     a.dim_h(0, gu, -a.o(20))
     a.dim_v(gv + gh, POST, H + a.o(22), dt(SETBACK))
     a.dim_v(gv, gv + gh, H + a.o(46), P18)
@@ -498,8 +498,7 @@ def post_rear():
 
     F = Face(solid, "+z", "+x")            # the FRONT face (toward the front post), lying down: outer face along the bottom
     b = View(H, POST, "B  FRONT face (toward the front post), lying down: bottom end at left, top end at right, OUTER face along the bottom")
-    for vv in (CHAMFER, POST - CHAMFER):
-        b.mark(0, vv, H, vv)
+    b.mark(0, CHAMFER, H, CHAMFER)                # the outer edge's chamfer; the inner edge is the square corner
     eu, ev, ew, eh = F.rect(land_e)
     b.hidden(eu, ev, ew, eh)
     b.callout(eu + ew * 0.6, ev + eh / 2, f"dashed: where the end panel butts, no groove; its outer face {dt(SETBACK)} in from the OUTER face",
@@ -514,19 +513,19 @@ def post_rear():
     b.edge("top", "INNER face", at=0.85)
 
     T = Face(solid, "-x", "-y")            # top end from above: front face along the bottom, outer face at the right
-    c = View(POST, POST, "C  top end from above\n(FRONT face along the bottom, OUTER face at right)", shape=_post_plan(T), size="small")
+    c = View(POST, POST, "C  top end from above\n(FRONT face along the bottom, OUTER face at right)", shape=_post_plan(T, False), size="small")
     c.dim_h(0, CHAMFER, -8, dt(CHAMFER))
     c.dim_h(0, POST, -20)
     c.edge("bottom", "FRONT face")
     c.edge("right", "OUTER face")
     c.edge("left", "INNER face")
 
-    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long; same blank and chamfer as post_front; left and right are mirror images"),
-          [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other rear post is its mirror image. A plain "
-                     "chamfered post: no grooves; the end panel and the 3/4 back butt it, set with a 1/2 in spacer and pocket-screwed from "
+    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long; same blank as post_front; left and right are mirror images"),
+          [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other rear post is its mirror image. Chamfer the "
+                     "three outside vertical edges only; the inside corner (inner face x front face) stays square. No grooves; the end panel and the 3/4 back butt it, set with a 1/2 in spacer and pocket-screwed from "
                      f"their inside faces. No notch: the post runs square to the floor and stands {dt(YB0)} off the back wall, clear of the "
                      "baseboard and shoe. Bare under Osmo.", stack=True)
-    pr = _chamfer_probes(x, y, 0, H)
+    pr = _chamfer_probes(x, y, 0, H, (x + POST, y + POST))
     pr.append(_face_wood(x + SETBACK + 1, y + POST - 9.5, PANEL_Z0 + 1, T18 - 2, 9.0, H - PANEL_Z0 - 2))   # front face plain
     pr.append(_face_wood(x + POST - 9.5, y + SETBACK + 1, PANEL_Z0 + 1, 9.0, T18 - 2, H - PANEL_Z0 - 2))   # inner face plain
     return check(name, solid, pr)
@@ -551,6 +550,8 @@ def end_panel():
     _, bz = P.pt(0, 0, BOT_Z1)
     v.mark(0, bz, L, bz)
     v.callout(L * 0.5, bz, f"dashed: top of the case bottom, which butts this face (its pockets are on its own underside)", ha="center")
+    v.hidden(*P.rect((END_IN_L, END_Y0, BOT_Z1, 1, END_Y1 - END_Y0, STRIP_H)))
+    v.callout(L * 0.7, bz + STRIP_H / 2, "dashed: the runner spacer strip, glued and screwed to this face", ha="center", row=1)
     v.dim_v(0, END_PH_Z[0] - PANEL_Z0, -v.o(22))
     v.dim_v(0, END_PH_Z[1] - PANEL_Z0, -v.o(46))
     v.dim_h(0, PH_REACH, -v.o(20))
@@ -563,7 +564,8 @@ def end_panel():
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical, show face OUT; mirror pair (the other end is the mirror image)"),
           [v], f"A plain rectangle: no grooves, notches or rabbet. It butts the posts with its outer face {dt(SETBACK)} behind the post "
                f"faces (clamp a {dt(SETBACK)} spacer to each post) and its top edge flush with the post tops; glue and pocket-screw from this "
-               "INSIDE face, so drill the pockets on the face that will be the inside of each end (a left and a right). The top's own "
+               "INSIDE face, so drill the pockets on the face that will be the inside of each end (a left and a right). The pockets sit "
+               "above the runner spacer strip, which glues to this face on top of the case bottom. The top's own "
                "attachment pockets go along the top edge near the front. Iron-on maple band on the BOTTOM edge, then paint white. "
                "Datums: the rear edge and the bottom edge.")
     return 0
@@ -757,12 +759,9 @@ def back_panel():
     L = BACK_X1 - BACK_X0
     check_blank(name, BACK_X0, BACK_Y0, PANEL_Z0, L, T18, H)
     assert_plain(name)
-    brackets = [(POST_IN_L, BACK_Y1 - 1, BOT_Z1, 37.0, 1, UM_RUNNER_H), (POST_IN_R - 37.0, BACK_Y1 - 1, BOT_Z1, 37.0, 1, UM_RUNNER_H)]
 
     P = Face(solid, "-x", "+z")            # the inside face, seen from the room: the low-X end (your right) at the right
     v = View(L, H, "A  INSIDE face (toward the drawers), seen from the room; bottom edge down")
-    for b in brackets:
-        v.hidden(*P.rect(b))
     v.hidden(*P.rect((POST_IN_L, BACK_Y1, CLEAT_Z0, L, 1, CLEAT_H)))
     _, bz = P.pt(0, 0, BOT_Z1)
     v.mark(0, bz, L, bz)
@@ -780,14 +779,10 @@ def back_panel():
     WD = 130.0
     D = Face(solid, "-x", "+z", win=(L - WD, L, 0, H))     # detail: the right-hand end of view A (both ends are the same)
     d = View(D.w, D.h, "B  detail, the right-hand end of A\n(the other end is its mirror image)", size="small")
-    for b in brackets:
-        d.hidden(*D.rect(b))
     d.hidden(*D.rect((POST_IN_L, BACK_Y1, CLEAT_Z0, L, 1, CLEAT_H)))
     d.mark(0, bz, WD, bz)
     pk = [_pocket(d, D, (BACK_X0, BACK_Y1, z), (1, 0, 0)) for z in BACK_PH_Z]
-    du = D.rect(brackets[0])
     d.callout((pk[1][0][0] + pk[1][1][0]) / 2, pk[1][0][1], f"2 Kreg pockets, {dt(PH_SCREW)} fine-thread into the rear post", ha="right", row=0)
-    d.callout(du[0] + du[2] / 2, du[1] + du[3] / 2, "dashed: Blum rear bracket (set from the runner)", ha="right", row=1)
     d.dim_v(0, BACK_PH_Z[0] - PANEL_Z0, WD + 10)
     d.dim_v(0, BACK_PH_Z[1] - PANEL_Z0, WD + 28)
     d.dim_v(H - CLEAT_H, H, -10, dt(CLEAT_H))
@@ -797,9 +792,8 @@ def back_panel():
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical"), [v, d],
           f"A plain rectangle: no grooves, notches or rabbet. It butts the rear posts' inner faces with its outer face {dt(SETBACK)} behind "
           "their rear faces (1/2 in spacer) and its top edge flush with the post tops. Glue and pocket-screw it all round: with no wall "
-          "screws it is what keeps the case square. The pockets sit above the Blum rear brackets and below the cleat. The cleat glues to "
-          "this face along the top edge between the posts. The two rear brackets go on this face at the rear of each post-side runner, "
-          "located from the runner itself (not pre-drilled), #6 x 1/2. Datums: either end and the bottom edge.")
+          "screws it is what keeps the case square. The pockets sit above runner height and below the cleat. The cleat glues to "
+          "this face along the top edge between the posts. Datums: either end and the bottom edge.")
     return 0
 
 
@@ -1153,6 +1147,37 @@ def drawer_back():
     return check(name, solid, pr)
 
 
+def runner_strip():
+    name = "runner_strip"
+    solid = part(name)
+    L = END_Y1 - END_Y0
+    check_blank(name, END_IN_L, END_Y0, BOT_Z1, STRIP_T, L, STRIP_H)
+    assert_plain(name)
+    P = Face(solid, "+y", "+z")            # the face toward the drawers: rear end left, front end right
+    v = View(L, STRIP_H, "A  face toward the drawers (the runner side); REAR end at left, FRONT end at right")
+    for yy in STRIP_SCREW_Y:
+        u, w = P.pt(STRIP_X1, yy, STRIP_SCREW_Z)
+        v.bore(u, w, 0.17 * IN / 2)
+    u0, w0 = P.pt(STRIP_X1, STRIP_SCREW_Y[0], STRIP_SCREW_Z)
+    v.callout(u0, w0, f"{len(STRIP_SCREW_Y)} holes, countersunk this face: #8 x 1-1/2 into the end panel", ha="left")
+    v.hidden(*P.rect((STRIP_X1, YF1 - RUNNER_SETBACK - RUNNER_LEN, BOT_Z1, 1, RUNNER_LEN - (YF1 - RUNNER_SETBACK - END_Y1), UM_RUNNER_H)))
+    v.callout(L * 0.6, UM_RUNNER_H / 2, "dashed: the Blum runner, screwed to this face (#6 x 5/8)", ha="center", row=1)
+    for i, yy in enumerate(STRIP_SCREW_Y):
+        v.dim_h(0, P.pt(STRIP_X1, yy, 0)[0], -v.o(20 + 16 * i))
+    v.dim_v(0, STRIP_SCREW_Z - BOT_Z1, L + v.o(22))
+    v.dim_v(0, STRIP_H, L + v.o(46))
+    v.dim_h(0, L, v.top_y())
+    v.edge("bottom", "bottom edge (on the case bottom)")
+    v.edge("left", "REAR end (butts the rear post)")
+    v.edge("right", "FRONT end (butts the front post)")
+    sheet(name, head(name, f"soft maple {dt(STRIP_T)} thick x {dt(STRIP_H)} tall x {dt(L)} long; mirror pair"), [v],
+          f"Glue two 3/4 maple layers (post-board offcuts) face to face and plane to {dt(STRIP_T)}: plane to fit, so this face sits flush with the posts' inner "
+          "faces (the runner needs a flat run from the post onto the strip). Stand it on the case bottom between the posts, glue and "
+          "screw it to the end panel's inside face before the runners go in. The runner's second front hole falls on the post / strip "
+          "joint: leave it empty and use the runner's holes along the strip. Datums: the rear end and the bottom edge.")
+    return 0
+
+
 def drawer_bottom():
     name = "drawer_bottom"
     P, v = plain(name, "-x", "-y", "plan view from above; FRONT edge along the bottom",
@@ -1172,6 +1197,7 @@ if __name__ == "__main__":
     n += partition()
     n += cleat()
     n += back_panel()
+    n += runner_strip()
     n += top_slab()
     n += front_stile()
     n += front_rail()

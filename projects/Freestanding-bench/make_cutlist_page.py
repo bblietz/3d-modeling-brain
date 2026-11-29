@@ -32,7 +32,7 @@ OPTIONS_URL = "https://claude.ai/artifact/QLCHadrNJZDeDjqka9yond"   # the base o
 CASE_ORDER = ["soft maple", "poplar", "3/4 birch ply"]
 DRAWER_ORDER = ["poplar", "1/2 paint-grade ply", "1/2 Baltic birch"]
 CASE_LABEL = {
-    "soft maple": "Soft maple: posts and the top (bare, Osmo Natural)",
+    "soft maple": "Soft maple: posts and the top (bare, Osmo Natural), and the two hidden runner spacer strips",
     "poplar": "Poplar: the rear cleat (hidden)",
     "3/4 birch ply": "3/4 in birch plywood, paint grade (measure the sheet): ends (show faces, painted white, bottom edges banded), back, bottom, partition",
 }
@@ -52,27 +52,21 @@ def fi(mm):
     return inch_frac(mm, 32)
 
 
-HARDWARE = [
-    ("2 pair", "Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B)",
-     f"one pair per drawer; 90 lb dynamic; runner fronts {fi(M.UM_FRONT_GAP)} behind the fronts' back faces"),
-    ("2", "Blum rear mounting brackets 295.3750.02",
-     "post-side runners: the runner front screws into the post's inner face (#6 x 5/8), the rear sits on a bracket "
-     "screwed to the 1/2 back with #6 x 1/2; the partition-side runners mount to the partition as in a frameless case"),
-    ("2 pair", "Blum locking devices T51.1901 R and L",
-     "front corners under the drawer bottom, screwed into the 1/2 box front with #6 x 1/2 so the points stay inside it"),
-    ("2", "Brass bar pull, 8 in",
-     "centered on each front; break-away machine screws through the 1/2 panel plus the 1/2 box front"),
-    ("4", "Figure-8 tabletop fasteners", "cleat to top; recess centered 1/4 in from the front face so it opens through"),
-    ("6", "Pocket screws #8 x 1-1/4 fine", "ends and partition to the top, near the front"),
-    ("6", "Wood screws #8 x 1", "cleat to the back from inside, countersunk; bottom to the partition from below"),
-    ("8", "Wood screws #8 x 7/8", "fronts to the box fronts, through oversize holes, pre-drilled"),
-    ("1 roll", "Iron-on maple edge banding, 13/16",
-     f"the ends' bottom edges, about {fi(2 * (M.END_Y1 - M.END_Y0))} in all, painted with them"),
-    ("1", "Bench cushion", f"about {fi(M.TOP_W - 0.5 * M.IN)} x {fi(M.TOP_D)} x {fi(M.CUSHION_H)}, boxed, the full depth of the top"),
-]
+PAIRS = ("Blum TANDEM", "Blum locking devices")   # the cut list counts these in pairs
+
+
+def hardware_rows():
+    """the hardware and soft goods straight from the model's cut list, so the page cannot drift from it"""
+    with open(f"{PROJ}/cutlist.csv", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if not r["thickness_mm"]]
+    return [(f"{r['qty']} pair" if r["part"].startswith(PAIRS) else
+             (f"{r['qty']} roll" if "banding" in r["part"] else r["qty"]), r["part"], r["notes"]) for r in rows]
+
+
 # the numbers that moved from the built-in design, read from the model so they cannot drift from the cut list
 MOVED = [
-    ("Posts", f"{fi(M.POST)} x {fi(M.POST)} x {fi(M.TOP_Z0)} in soft maple, {fi(M.CHAMFER)} in chamfers, outer faces "
+    ("Posts", f"{fi(M.POST)} x {fi(M.POST)} x {fi(M.TOP_Z0)} in soft maple, three 3/4 layers of 1x6 (Brian 2026-11-29, were "
+              f"2-1/2), {fi(M.CHAMFER)} in chamfers on the three outside edges, the inside corner square, outer faces "
               f"{fi(M.X1 - M.X0)} in apart; no notch, the rear posts stand {fi(M.YB0)} in off the back wall, "
               f"{fi(M.BB_CLEAR)} in clear of the baseboard and shoe"),
     ("Case joints", "glue and Kreg pocket screws throughout (Brian 2026-11-20): the ends and the back butt the posts, "
@@ -86,16 +80,16 @@ MOVED = [
     ("Drawer fronts", f"{fi(M.FRONT_W)} x {fi(M.FRONT_H)} in between the front posts (were 31-3/32 x 10-1/8)"),
     ("Drawer box", f"{fi(M.BOX_W)} x {fi(M.BOX_H)} x {fi(M.BOX_D)} in, {fi(M.BOX_H - M.UM_RECESS - M.T12)} in inside (was 8-1/2 in tall)"),
     ("Runner depth", f"{M.CASE_D - M.BACK_Y1:.1f} mm from the fronts' back faces to the back's inside face against Blum's "
-                     f"{M.UM_MIN_DEPTH:.0f} for the {fi(M.SLIDE_LEN)} in runner; on the post side the runner tail sits "
-                     f"{M.YF1 - M.RUNNER_SETBACK - M.RUNNER_LEN - M.BACK_Y1:.1f} mm in front of the back for the rear bracket "
-                     f"(Blum allows {M.UM_BRACKET_MIN:.0f} to {M.UM_BRACKET_MAX:.0f}; {M.RUNNER_LEN:.0f} mm runner body, measured on the drawer bench)"),
+                     f"{M.UM_MIN_DEPTH:.0f} for the {fi(M.SLIDE_LEN)} in runner; on the post side the runner screws to a "
+                     f"{fi(M.STRIP_T)} in maple spacer strip on the end panel, flush with the posts' inner faces (Brian "
+                     "2026-11-29), so no Blum rear brackets"),
     ("Overall", f"{fi(M.TOP_W)} x {fi(M.TOP_D)} x {fi(M.SEAT_Z + M.CUSHION_H)} in with the cushion; wood top at {fi(M.SEAT_Z)} in, "
                 f"seat {fi(M.SEAT_Z + M.CUSHION_H)} in, unchanged"),
 ]
 ASSEMBLY_DIR = "images/assembly"
 EXPLODED = f"{ASSEMBLY_DIR}/exploded.png"
 SUBS = {
-    "step-02": ("end-exploded.png", "one end, pulled apart: the front and rear posts and the plain end panel that butts them, pocket-screwed from inside"),
+    "step-02": ("end-exploded.png", "one end, pulled apart: the front and rear posts and the plain end panel that butts them, pocket-screwed from inside, and the runner spacer strip that glues to its inside face"),
     "step-07": ("drawer-exploded.png", "one drawer box, pulled apart: sides, front, back and bottom, all 1/2 Baltic birch"),
     "step-08": ("front-exploded.png", "one drawer front, pulled apart: poplar stiles and rails around the inset panel, all painted white"),
 }
@@ -206,7 +200,7 @@ def build():
     total_pieces = sum(r["qty"] for r in rows)
     hw = "".join(
         f'<li><span class="hqty mono">{html.escape(q)}</span><div><b>{html.escape(what)}</b><span class="hnote">{html.escape(note)}</span></div></li>'
-        for q, what, note in HARDWARE)
+        for q, what, note in hardware_rows())
     moved = "".join(f'<li><b>{html.escape(k)}</b> {html.escape(v)}</li>' for k, v in MOVED)
     lumber = "".join(
         f'<li><span class="hqty mono">{html.escape(q)}</span><div><b>{html.escape(stock)}</b><span class="hnote">{html.escape(what)}</span>'
@@ -374,7 +368,7 @@ PAGE = """<title>Freestanding Bench Cut List</title>
     <p class="eyebrow">Freestanding bench &middot; {top_w} x {top_d} in &middot; {clear} in clear floor</p>
     <h1>Freestanding Bench Cut List</h1>
     <p>The client's change of 2026-10-26: the bench is now a freestanding piece with {clear} in of clear floor under it for the robot vacuum. The alcove's baseboard stays: the top slides in {air} in off each side wall and {wall_gap} in off the back wall, and the posts stand inside it, the rear pair {post_wall} in off the back wall, clear of the baseboard with no notch (Brian, 2026-11-01). Kept from the built-in: all-white frame-and-panel fronts with brass pulls, the solid maple top at {seat} in (seat {seat_c} in with the cushion), two drawers on Blum 563H undermounts (18 in now: standing the posts off the baseboard is what the case depth paid for), 1/2 in Baltic birch boxes, Osmo Natural on the bare maple.</p>
-    <p>The base is decided: on 2026-10-26 Brian picked A of five leg options drawn from the drawer bench's legs. It is built the way that bench is: four proud {post} in square soft maple corner posts, floor to the underside of the top, {chamfer} in chamfers on all four vertical edges, the painted ends and the back butted to the posts {setback} in behind the post faces and pocket-screwed from inside (Brian swapped the drawer bench's stopped grooves for Kreg pocket screws on 2026-11-20), the drawer fronts running between the front posts {front_setback} in behind their faces. The earlier version on short legs under a box is superseded; the {options} records the pick. Drawers are {box_h} in tall instead of 8-1/2 (the {clear} in of floor come out of the drawers); no plinth, no scribe strips, no wall screws. The built-in design stays on <a href="{built_in}">its own shop page</a> in case the client goes back.</p>
+    <p>The base is decided: on 2026-10-26 Brian picked A of five leg options drawn from the drawer bench's legs. It is built the way that bench is: four proud {post} in square soft maple corner posts, floor to the underside of the top, {chamfer} in chamfers on the three outside vertical edges, the painted ends and the back butted to the posts {setback} in behind the post faces and pocket-screwed from inside (Brian swapped the drawer bench's stopped grooves for Kreg pocket screws on 2026-11-20), the drawer fronts running between the front posts {front_setback} in behind their faces. The earlier version on short legs under a box is superseded; the {options} records the pick. Drawers are {box_h} in tall instead of 8-1/2 (the {clear} in of floor come out of the drawers); no plinth, no scribe strips, no wall screws. The built-in design stays on <a href="{built_in}">its own shop page</a> in case the client goes back.</p>
     <p>{total} pieces: the case first, then the drawers, each grouped by material in cutting order. Inches to the nearest 1/32. Every part has a shop drawing with its pocket holes, grooves, rabbets, notches and bores located from the blank's own edges.<span class="screen-only"> Tap a drawing to zoom. Tap a row to tick it off; ticks stay on this phone only.</span></p>
     <div class="status"><span class="count" id="count"></span><button class="reset" id="reset" type="button">Clear ticks</button></div>
   </header>
@@ -387,7 +381,7 @@ PAGE = """<title>Freestanding Bench Cut List</title>
   <div class="big">
     <h2>Lumber to buy<small>1x6 x 8 ft maple boards and full 4 x 8 sheets</small></h2>
     <ul class="hw">{lumber}</ul>
-    <p class="foot">Packed from the cut list by the page builder (<span class="mono">lumber_list.py</span>): longest pieces first, a 1/8 in kerf between them, solid parts along the board's grain, the top as five strips a hair over 5 in wide and an inch over length for the glue-up, each post as four layers 2-5/8 wide and 14-1/4 long that glue up to 3 in and plane to 2-1/2 square (no 12/4 stock needed). A shelf layout wastes a little against a careful one, so these counts are safe rather than minimal; the share of each board or sheet the parts take is in brackets.</p>
+    <p class="foot">Packed from the cut list by the page builder (<span class="mono">lumber_list.py</span>): longest pieces first, a 1/8 in kerf between them, solid parts along the board's grain, the top as five strips a hair over 5 in wide and an inch over length for the glue-up, each post as three layers 2-3/8 wide and 14-1/4 long that glue up to 2-1/4 thick (the board faces need no planing; only the width is jointed and planed), the spacer strips as two maple layers planed to fit, out of the post boards' offcuts. A shelf layout wastes a little against a careful one, so these counts are safe rather than minimal; the share of each board or sheet the parts take is in brackets.</p>
   </div>
 
   <div class="big">

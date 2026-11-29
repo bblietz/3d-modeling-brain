@@ -33,12 +33,13 @@ SETTLE = float(os.environ.get("SETTLE", "2.5"))
 STEPS = [
     ("step-01", "Posts",
      ("post_",),
-     f"Four {inch(POST)} square soft maple posts, {inch(TOP_Z0)} long, each glued up from four 3/4 layers of 1x6 "
-     f"(2-5/8 x 14-1/4 blanks) and planed square, glue lines on the side faces (front and back show face grain). Chamfer "
-     f"the four vertical edges {inch(CHAMFER)}, full length; no grooves, the panels butt the posts. "
+     f"Four {inch(POST)} square soft maple posts, {inch(TOP_Z0)} long, each glued up from three 3/4 layers of 1x6 "
+     f"(2-3/8 x 14-1/4 blanks) with the edges flush; the board faces need no planing, joint and plane only the two "
+     f"edge-grain faces, glue lines on the side faces (front and back show face grain). Chamfer the three outside "
+     f"vertical edges {inch(CHAMFER)}, full length; the inside corner stays square; no grooves, the panels butt the posts. "
      f"No notch: the rear posts stand {inch(YB0)} off the back wall, {inch(BB_CLEAR)} clear of the baseboard and shoe. "
-     f"Drill the front posts' Blum runner screw holes on the inner face, "
-     f"{inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} and {inch(UM_SCREW_Y[1] + RUNNER_SETBACK)} behind the front face. "
+     f"Drill the front posts' Blum runner screw hole on the inner face, "
+     f"{inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} behind the front face. "
      f"Before any glue-up, drill every Kreg pocket for 3/4 stock: ends {inch(END_PH_Z[0] - PANEL_Z0)} and "
      f"{inch(END_PH_Z[1] - PANEL_Z0)} up at both vertical edges, back {inch(BACK_PH_Z[0] - PANEL_Z0)} and "
      f"{inch(BACK_PH_Z[1] - PANEL_Z0)} up at both ends, partition {inch(PART_PH_Z[0] - PART_Z0)} and "
@@ -46,15 +47,18 @@ STEPS = [
      "edge, all on the inside or underside faces; plus the top-attachment pockets along the top edges of the ends and "
      "partition near the front."),
     ("step-02", "End assemblies",
-     ("end_",),
+     ("end_", "strip_"),
      f"Clamp a {inch(SETBACK)} spacer to each post face so the end panel's outer face lands {inch(SETBACK)} behind it, "
      f"then glue and pocket-screw each end to its front and rear post ({inch(PH_SCREW)} fine-thread screws), top edge "
      f"flush with the post tops, show face out, pockets inside. Check that each end is square and both posts stand "
-     f"plumb before the glue sets."),
+     f"plumb before the glue sets. Then glue the {inch(STRIP_T)} maple spacer strip to the end's inside face between "
+     f"the posts, its bottom edge {inch(BOT_Z1 - PANEL_Z0)} above the panel's bottom edge (where the case bottom's top "
+     f"face will be) and its face flush with the posts' inner faces, and drive {len(STRIP_SCREW_Y)} #8 x 1-1/2 screws "
+     f"through it into the end."),
     ("step-03", "Back and cleat",
      ("back", "cleat"),
      f"Join the two end assemblies with the 3/4 back between the rear posts' inner faces, the same {inch(SETBACK)} spacer "
-     f"behind it, top edge flush, glued and pocket-screwed from inside (pockets above the Blum rear-bracket line): with "
+     f"behind it, top edge flush, glued and pocket-screwed from inside (pockets above runner height): with "
      f"no wall screws it is what keeps the case square. Glue the cleat inside along the back's top edge between the rear "
      f"posts, over nothing (the back's pockets stop below it), and screw it from the inside (#8 x 1, countersunk, "
      f"nothing through the back)."),
@@ -70,11 +74,12 @@ STEPS = [
      f"rear around the cleat and its front edge on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the "
      f"post faces. Glue it, pocket-screw it to the back, then turn the case over again and drive {len(PART_SCREW_Y)} #8 x 2 "
      f"countersunk screws up through the bottom into its edge (pre-drill on the center line)."),
-    ("step-06", "Slides and brackets",
+    ("step-06", "Runners",
      ("slide_",),
-     f"Post-side runners: front screws into the posts' inner faces (#6 x 5/8), rears on Blum brackets screwed to the back "
-     f"with #6 x 1/2. Partition-side runners: screwed to the partition the frameless way. All four level on the case "
-     f"bottom, fronts {inch(UM_FRONT_GAP)} behind the fronts' back-face line."),
+     f"All four runners mount the frameless way, #6 x 5/8: on the post side the first front screw goes into the post's "
+     f"inner face and the rest into the spacer strip (the second front hole falls on the post / strip joint, leave it "
+     f"empty); on the partition side into the partition. All four level on the case bottom, fronts "
+     f"{inch(UM_FRONT_GAP)} behind the fronts' back-face line. No rear brackets."),
     ("step-07", "Drawer boxes",
      ("dside_", "dfront_", "dback_", "dbot_"),
      f"Glue each 1/2 Baltic birch box up around its bottom, {inch(BOX_H)} in tall: front and back in the side rabbets, bottom in "
@@ -102,7 +107,7 @@ STEPS = [
 # exploded offsets (mm) by instance name or prefix
 EXPLODE = {
     "cushion": (0, 0, 480), "top": (0, 0, 300), "cleat": (0, 0, 140), "partition": (0, 0, 160),
-    "back": (0, -180, 0), "end_l": (-160, 0, 0), "end_r": (160, 0, 0),
+    "back": (0, -180, 0), "end_l": (-160, 0, 0), "end_r": (160, 0, 0), "strip_l": (-60, 0, 0), "strip_r": (60, 0, 0),
     "post_fl": (-180, 0, 0), "post_rl": (-180, 0, 0), "post_fr": (180, 0, 0), "post_rr": (180, 0, 0),
     "stile_": (0, 500, 0), "rail_": (0, 500, 0), "panel_": (0, 500, 0), "pull_": (0, 580, 0),
     "dside_": (0, 220, 0), "dfront_": (0, 220, 0), "dback_": (0, 220, 0), "dbot_": (0, 220, 0),
@@ -118,7 +123,7 @@ PAINT_WHITE = "#fbfbf8"
 DONE = "#dedad2"      # already in place
 STEM = {   # instance name (exact, or <stem>_...) -> registry part
     "post_fl": "post_front", "post_fr": "post_front", "post_rl": "post_rear", "post_rr": "post_rear",
-    "end": "end", "bottom": "bottom", "partition": "partition", "cleat": "cleat", "back": "back", "top": "top",
+    "end": "end", "strip": "runner_strip", "bottom": "bottom", "partition": "partition", "cleat": "cleat", "back": "back", "top": "top",
     "stile": "front_stile", "rail": "front_rail", "panel": "front_panel",
     "dside": "drawer_side", "dfront": "drawer_front", "dback": "drawer_back", "dbot": "drawer_bottom",
 }
@@ -196,7 +201,7 @@ def exploded():
 def sub_assemblies():
     D = dict(ALL)
     # one end: its two posts spread along Y so the stopped grooves face the viewer, the panel in place
-    off = {"post_fl": (0, 120, 0), "post_rl": (0, -120, 0), "end_l": (0, 0, 0)}
+    off = {"post_fl": (0, 120, 0), "post_rl": (0, -120, 0), "end_l": (0, 0, 0), "strip_l": (40, 0, -150)}
     items = [(n, Pos(*o) * D[n] if any(o) else D[n]) for n, o in off.items()]
     c = D["end_l"].bounding_box().center()
     t = (c.X, c.Y, c.Z - 40)

@@ -5,7 +5,7 @@ lumber I need to buy; assume 8 ft maple boards 1x6, full 4x8 sheets of plywood, 
 Stock: 1x6 x 8 ft S4S soft maple (3/4 x 5-1/2 x 96 actual) for every solid part (Brian 2026-11-20: "no hard maple,
 all soft", and "i can't source 12/4 maple, so the legs will be made from 1x6") and 4 x 8 sheets for the ply. Parts
 thicker than a board (the posts) become face-glued layers, each a planing allowance wider and an inch longer than
-the part: four 3/4 layers make 3 in, planed to 2-1/2 square. Parts wider than a board (the top) become a glue-up
+the part: three 3/4 layers make the 2-1/4 posts, only the width planed. Parts wider than a board (the top) become a glue-up
 of strips, each a jointing allowance wider than its share and an inch longer for squaring the ends. Pieces are
 shelf-packed onto each unit of stock, longest first, with a saw kerf between them: a shelf runs across the width
 of the board or sheet and is as long as its longest piece; within a shelf, shorter pieces go end to end in a
@@ -36,7 +36,7 @@ LAM_EXTRA = 0.125 * IN           # extra width on each post layer, planed off af
 # material -> (kind, stock name, note); kind "board" packs onto 1x6 boards, "sheet" onto 4 x 8 sheets;
 # a material may point at another's stock to share it
 STOCK = {
-    "soft maple": ("board", "Soft maple 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the top glue-up and the posts as four glued layers each"),
+    "soft maple": ("board", "Soft maple 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the top glue-up, the posts as three glued layers each, and the two runner spacer strips"),
     "poplar": ("board", "Poplar 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the drawer-front frames, painted white, and the rear cleat"),
     "3/4 birch ply": ("sheet", "3/4 birch plywood, paint grade, 4 x 8", "ends, back, bottom, partition"),
     "1/2 paint-grade ply": "1/2 Baltic birch",
@@ -62,7 +62,7 @@ def pieces_for(parts):
         mat = stock if isinstance(stock, str) else p["material"]
         kind = STOCK[mat][0]
         if kind == "board" and t > BOARD_T + 0.5:
-            n = math.ceil(t / BOARD_T)
+            n = math.ceil(t / BOARD_T - 1e-6)   # three 3/4 layers make 2-1/4 exactly
             for i in range(p["qty"] * n):
                 out.append((mat, f"{p['name']} layer", w + LAM_EXTRA, l + TRIM, False))
             continue
