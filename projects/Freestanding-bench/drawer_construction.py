@@ -97,7 +97,7 @@ def elevation():
     fig, ax = plt.subplots(figsize=(14, 5.6))
     for n in ("stile_ll", "stile_lr", "rail_lt", "rail_lb"):
         fill(ax, section_polys(D[n], pl, to2d), C[n])
-    pf = Plane(origin=(0, FACE_Y0 + 1, 0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))     # the panel's field sits 1/4 deeper
+    pf = Plane(origin=(0, PANEL_Y0 + 1, 0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))     # the panel's field sits 1/4 deeper
     fill(ax, [p for p in section_polys(D["panel_l"], pf, to2d)], C["panel_l"], z=1)
     for n in ("panel_l", "rail_lt", "rail_lb"):              # the panel's tongues and the rails' tenons, hidden
         for p in section_polys(D[n], pt, to2d):
@@ -169,7 +169,7 @@ def section_view():
     z0 = H - STILE_W - 11
     bx.set_xlim(-8, FACE_T + 26)
     bx.set_ylim(z0, H + 8)
-    gb = FACE_T - PANEL_T                                     # groove front wall
+    gb = GROOVE_WALL                                     # groove front wall
     label(bx, (FACE_T / 2, H - 6), "TOP RAIL", (FACE_T + 4, H + 3))
     label(bx, (gb + TONGUE_T / 2, H - STILE_W + TONGUE_L / 2), "the panel's TOP TONGUE\nfills the rail's groove (glued)",
           (FACE_T + 4, H - STILE_W + TONGUE_L + 6))
@@ -180,7 +180,7 @@ def section_view():
     dim(bx, (gb, H - STILE_W - 3.2), (gb + TONGUE_T, H - STILE_W - 3.2), f(TONGUE_T))
     dim(bx, (-4, H - STILE_W), (-4, H - STILE_W + TONGUE_L), f(TONGUE_L), vertical=True)
     dim(bx, (0, H - STILE_W - 7), (gb, H - STILE_W - 7), f(gb))
-    dim(bx, (gb + TONGUE_T, H - STILE_W - 7), (FACE_T, H - STILE_W - 7), f(PANEL_T - TONGUE_T))
+    dim(bx, (gb + TONGUE_T, H - STILE_W - 7), (FACE_T, H - STILE_W - 7), f(FACE_T - gb - TONGUE_T))
     bx.set_title("B  The top joint, enlarged: the panel's top edge is what goes in the top rail",
                  loc="left", fontsize=12, color=INK)
     for a in (ax, bx):
@@ -202,7 +202,7 @@ def machining():
     to2d = lambda v: (FACE_Y1 - v.Y, v.Z - FRONT_Z0)          # noqa: E731
     a = axs[0]
     fill(a, section_polys(D["rail_lb"], pl, to2d), C["rail_lb"], lw=1.5)
-    gb = FACE_T - PANEL_T
+    gb = GROOVE_WALL
     label(a, (gb + TONGUE_T / 2, STILE_W - TONGUE_L / 2), "groove 1/4 wide x 3/8 deep,\nwhole length, inner edge",
           (FACE_T + 6, STILE_W + 4))
     dim(a, (0, -3), (FACE_T, -3), f(FACE_T))
@@ -234,7 +234,7 @@ def machining():
     zt = FRONT_H - STILE_W + TONGUE_L                          # top of the panel
     c.set_xlim(gb - 8, FACE_T + 40)
     c.set_ylim(zt - 30, zt + 6)
-    label(c, (FACE_T - 1, zt - TONGUE_L - 1), "rabbet the BACK, all four edges:\n7/32 deep x 3/8 wide",
+    label(c, (FACE_T - 1, zt - TONGUE_L - 1), "rabbet the BACK, all four edges:\n3/8 wide, as deep as leaves the tongue",
           (FACE_T + 5, zt - TONGUE_L - 8))
     label(c, (gb + TONGUE_T / 2, zt - 3), "1/4 tongue left, flush\nwith the painted face", (FACE_T + 5, zt - 1))
     dim(c, (gb, zt + 3), (gb + TONGUE_T, zt + 3), f(TONGUE_T))

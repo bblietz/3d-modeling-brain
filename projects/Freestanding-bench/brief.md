@@ -57,3 +57,15 @@ Roomba heights: j7 and Combo j7+ 3.4 in, i7 and the 600/900 series 3.6 in, the 2
 - Site: the opening must be at least 66 in at every height for the 65-1/2 in top (1/4 in a side; narrow the top if not); the back wall's baseboard and shoe must stand under 2 in off the wall (3/4 in to spare on the 1-1/4 estimate) and the side walls' under 1-3/4 in; the low receptacle on the back wall is behind the case; scrap-test the Blum hook bore in 1/2 Baltic birch.
 - The room picture (`images/bench-in-nook-dogs.png`) still shows Version 1 (notched posts, 64 in top); rerun the picture chain (about $0.50) before the client sees the page if the wider top matters to them.
 - Brian's look at the 1-1/2 in frame width (STILE_W) and the client's look at the picture.
+
+## 2026-11-29: round dimensions (Brian: "no 32nd-ths and try to stay away from 16ths ... Keep the top the same size but change the rest of the design where needed")
+
+Shop page Version 11, drawer page Version 6. Every cut is on the 1/8 in; the model and part_drawings.py assert it.
+
+- Front frames are 3/4 poplar as bought (were planed to the ply thickness); groove and tenon centered, 1/4 wall each side; panel face 1/4 below the frame, panel back a hair shy of the frame back.
+- Fronts 28-3/4 x 8-1/8: reveals 1/8 at the posts and under the top, 1/4 between the two fronts (was 1/8). Rails and panel 26-1/2.
+- Ends and back: INSIDE face 1-1/4 from the post outer or rear face (combination square). Outer-face setback falls out at about 1/2 (17/32), never measured. Spacer strip 1 in thick.
+- Case bottom 60 x 20, corner notches 1 across x 1-1/4 front and 1 rear. Partition 7-1/2 x 20, stops 1/32 under the top by design.
+- Drawer box: front and back 27-1/2 (27 inside, 0.2 mm off the Blum rule), bottom 17-1/4 x 27-3/8 (1/8 side play).
+- Pocket, screw and figure-8 positions moved to round numbers. Hook bores are marked from the runner hook, not dimensioned.
+- Sheet thickness prints as the stock (3/4 ply, 1/2 ply), not 23/32 or 15/32.

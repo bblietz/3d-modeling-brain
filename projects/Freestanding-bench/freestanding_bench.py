@@ -73,24 +73,28 @@ WALL_GAP = 0.25 * IN        # top rear edge to the back wall
 BB_CLEAR = 0.75 * IN        # rear posts clear of the baseboard-and-shoe estimate
 OVERHANG = 0.75 * IN        # top past the posts at the front
 END_OVERHANG = 1.5 * IN     # top past the posts at the ends (the posts stayed put when the top grew to the walls)
-GAP = 0.125 * IN            # reveals: fronts to posts, between the fronts, under the top
+GAP = 0.125 * IN            # reveals: fronts to posts, under the top
+GAP_MID = 0.25 * IN         # between the two fronts: 1/4, so each front is a round 28-3/4 (Brian 2026-11-29: no 32nds, few 16ths)
 ROUND = 0.125 * IN          # eased arrises of the top: front and both ends
 
 # ---------------------------------------------------------------- stock (actual, MEASURE)
 T18 = 18.0                  # 3/4 birch ply: ends, back, bottom, partition
 T12 = 12.0                  # 1/2 Baltic birch (drawer boxes), 1/2 paint-grade ply panels
 TS = 0.75 * IN              # solid maple: top, cleat
-FACE_T = T18                # the fronts are milled to the ply thickness
+FACE_T = 0.75 * IN          # the front frames are 3/4 poplar as bought, no planing to the ply thickness (2026-11-29)
 
 # ---------------------------------------------------------------- posts (the drawer bench's construction)
 POST = 2.25 * IN            # square; soft maple, three 3/4 layers of 1x6 glued, no face planing (Brian 2026-11-29: 2-1/4 legs, 3 layers)
 CHAMFER = 0.375 * IN        # the three outside vertical edges, full length; the inside corner stays square (Brian 2026-11-29)
-SETBACK = 0.5 * IN          # panel outer face behind the post face (set it with a 1/2 in spacer block when screwing)
+PANEL_IN = 1.0 * IN         # the ends' and the back's INNER faces stand 1 in outboard of the posts' inner faces, so the
+                            # bottom is a round 60 x 20 and the spacer strip a round 1 in (Brian 2026-11-29: no 32nds)
+PANEL_FACE = POST - PANEL_IN      # 1-1/4: a panel's INSIDE face from the post's outer face, the number to set a square to
+SETBACK = POST - PANEL_IN - T18   # what is left in front of the panel: about 1/2 (17/32 with 18 mm ply), never measured
 FRONT_SETBACK = 0.25 * IN   # drawer fronts behind the post faces
 
 # ---------------------------------------------------------------- joinery
 RABBET_D = 0.25 * IN        # drawer boxes: the ends in the sides, the bottom in its groove
-PLAY = 1.6                  # 1/16 in total play on housed panels (drawer bottoms)
+PLAY = 0.125 * IN           # total side play of the drawer bottom in its grooves: 1/16 a side, so the bottom is a round 27-3/8
 TONGUE_T = 0.25 * IN        # front frames: tongue-and-groove bit set
 TONGUE_L = 0.375 * IN
 PANEL_T = T12                # 1/2 paint-grade ply panel (measures 12 mm): back flush with the frame, face inset FACE_T - PANEL_T
@@ -158,10 +162,10 @@ OPEN_H = TOP_Z0 - BOT_Z1
 PANEL_Z0 = CLEAR                          # ends and back: bottom edge, flush with the bottom's underside
 PART_X0 = XC - T18 / 2
 OPEN_W = PART_X0 - POST_IN_L              # one bay: post inner face to the partition
-FRONT_W = (POST_IN_R - POST_IN_L - 3 * GAP) / 2
+FRONT_W = (POST_IN_R - POST_IN_L - 2 * GAP - GAP_MID) / 2
 FRONT_Z0 = CLEAR                          # fronts flush with the case underside
 FRONT_H = TOP_Z0 - GAP - FRONT_Z0
-FRONT_X0 = [POST_IN_L + GAP, POST_IN_L + 2 * GAP + FRONT_W]
+FRONT_X0 = [POST_IN_L + GAP, POST_IN_L + GAP + FRONT_W + GAP_MID]
 CLEAT_Y0 = BACK_Y1
 CLEAT_Y1 = CLEAT_Y0 + TS
 CLEAT_Z0 = TOP_Z0 - CLEAT_H
@@ -218,14 +222,13 @@ post_fr = mirror(post_fl, Plane.YZ.offset(XC))
 post_rr = mirror(post_rl, Plane.YZ.offset(XC))
 _POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, with the edges kept flush; the board faces need no planing, three layers make the 2-1/4; joint and plane only the two edge-grain faces to 2-1/4 and cut to length; the glue lines show on those two faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on the "
               f"three outside vertical edges, full length; the inside corner (hidden in the case) stays square; no grooves: the end panel butts the face toward the other post of that end, "
-              f"{inch(SETBACK)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
+              f"its inside face {inch(PANEL_FACE)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
 add("post_front", post_fl, 2, SOFT_MAPLE,
-    _POST_NOTE + f"; the Blum runner's first front hole lands on the inner face {inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} "
-    f"behind the front face (#6 x 5/8); its second hole ({inch(UM_SCREW_Y[1] + RUNNER_SETBACK)}) falls on the post / "
-    "spacer strip joint, leave it empty; the rest of the runner screws into the strip",
+    _POST_NOTE + "; the Blum runner's first front hole lands on the inner face (#6 x 5/8, drilled through the runner); "
+    "its second hole falls on the post / spacer strip joint, leave it empty; the rest of the runner screws into the strip",
     inst=[("post_fl", post_fl), ("post_fr", post_fr)])
 add("post_rear", post_rl, 2, SOFT_MAPLE,
-    _POST_NOTE + f"; the back butts its inner face {inch(SETBACK)} in from the rear face, pocket-screwed into it; no "
+    _POST_NOTE + f"; the back butts its inner face, inside face {inch(PANEL_FACE)} in from the rear face, pocket-screwed into it; no "
     f"notch, the post stands {inch(BB_CLEAR)} clear of the baseboard",
     inst=[("post_rl", post_rl), ("post_rr", post_rr)])
 
@@ -243,15 +246,15 @@ end_l = _box(END_X0, END_Y0, PANEL_Z0, T18, END_Y1 - END_Y0, TOP_Z0 - PANEL_Z0)
 end_r = mirror(end_l, Plane.YZ.offset(XC))
 add("end", end_l, 2, PLY18,
     f"plain rectangle; show face out, face grain vertical, painted white (bottom edge banded); butts the posts with its "
-    f"outer face {inch(SETBACK)} behind the post faces (clamp a {inch(SETBACK)} spacer to the post face), top edge flush "
+    f"INSIDE face {inch(PANEL_FACE)} in from the posts' outer faces (set a combination square to {inch(PANEL_FACE)}): that puts the {inch(PANEL_IN)} spacer strip flush with the posts' inner faces and leaves the outer face about 1/2 back; top edge flush "
     f"with the post tops; glue and 2 Kreg pockets on the INSIDE face at each vertical edge, "
     f"{inch(END_PH_Z[0] - PANEL_Z0)} and {inch(END_PH_Z[1] - PANEL_Z0)} up from the bottom edge, "
     f"{inch(PH_SCREW)} fine-thread screws into the posts; mirror pair", inst=[("end_l", end_l), ("end_r", end_r)])
 
 back = _box(BACK_X0, BACK_Y0, PANEL_Z0, BACK_X1 - BACK_X0, T18, TOP_Z0 - PANEL_Z0)
 add("back", back, 1, PLY18,
-    f"plain rectangle, face grain vertical; butts the rear posts' inner faces with its outer face {inch(SETBACK)} behind "
-    f"their rear faces, top edge flush with the post tops; glue and 2 Kreg pockets on the INSIDE face at each end, "
+    f"plain rectangle, face grain vertical; butts the rear posts' inner faces with its INSIDE face {inch(PANEL_FACE)} in from their rear faces (set a combination square to {inch(PANEL_FACE)}; "
+    f"the outer face lands about 1/2 in), top edge flush with the post tops; glue and 2 Kreg pockets on the INSIDE face at each end, "
     f"{inch(BACK_PH_Z[0] - PANEL_Z0)} and {inch(BACK_PH_Z[1] - PANEL_Z0)} up from the bottom edge (above the runner "
     f"height, below the cleat), {inch(PH_SCREW)} fine-thread screws into the posts; with no wall screws it is what "
     "keeps the case square")
@@ -259,7 +262,7 @@ add("back", back, 1, PLY18,
 # ================================================================ runner spacer strips (Brian 2026-11-29: "Add a spacer strip")
 # The 2-1/4 in front post is too shallow for the Blum runner's second front hole, so a strip glued to each end's inside
 # face, flush with the posts' inner faces, carries the post-side runner the frameless way, full length; no rear brackets.
-STRIP_T = POST - SETBACK - T18
+STRIP_T = PANEL_IN
 STRIP_H = 2.5 * IN           # two layers side by side fit a 1x6, so they come out of the maple boards' offcuts
 STRIP_X1 = END_IN_L + STRIP_T
 # ================================================================ case bottom, partition, cleat
@@ -273,8 +276,8 @@ for _x0, _x1 in ((BOT_X0 - 1, POST_IN_L), (POST_IN_R, BOT_X1 + 1)):       # notc
 # Kreg pockets on the underside (seen only from the floor): along both end edges into the ends, along the rear edge
 # into the back, kept clear of the corner notches and of the partition screws at the middle
 _side_y0, _side_y1 = YB0 + POST, YF0               # the end edge between the notches
-BOT_PH_Y = [_side_y0 + (_side_y1 - _side_y0) * f for f in (0.2, 0.5, 0.8)]
-_rx = [POST_IN_L + (POST_IN_R - POST_IN_L) * f for f in (0.08, 0.24, 0.40, 0.60, 0.76, 0.92)]
+BOT_PH_Y = [BOT_Y0 + u * IN for u in (4.5, 9.875, 15.25)]      # from the blank's rear edge
+_rx = [BOT_X0 + u * IN for u in (5.5, 15, 24.5, 35.5, 45, 54.5)]   # from the blank's end
 BOT_PH_X = _rx
 PART_SCREW_Y = [BACK_Y1 + (CASE_D - BACK_Y1) * f for f in (0.15, 0.5, 0.85)]
 add("bottom", bottom, 1, PLY18,
@@ -288,27 +291,31 @@ add("bottom", bottom, 1, PLY18,
 strip_l = _box(END_IN_L, END_Y0, BOT_Z1, STRIP_T, END_Y1 - END_Y0, STRIP_H)
 strip_r = mirror(strip_l, Plane.YZ.offset(XC))
 STRIP_SCREW_Z = BOT_Z1 + 2.125 * IN
-STRIP_SCREW_Y = [END_Y0 + (END_Y1 - END_Y0) * f for f in (0.15, 0.5, 0.85)]
+STRIP_SCREW_Y = [END_Y0 + u * IN for u in (2.5, 8.875, 15.25)]
 add("runner_strip", strip_l, 2, SOFT_MAPLE,
-    f"two 3/4 maple layers (offcuts of the post boards) glued face to face, then planed to {inch(STRIP_T)} so its face lands flush with the posts' "
-    f"inner faces (plane to fit); stands on the case bottom between the posts, glued to the end's inside face with "
+    f"two 3/4 maple layers (offcuts of the post boards) glued face to face, then planed to {inch(STRIP_T)}; its face lands flush with the posts' "
+    f"inner faces and so sets where the end panel sits; stands on the case bottom between the posts (set its height on the end with an offcut of the bottom's plywood), glued to the end's inside face with "
     f"{len(STRIP_SCREW_Y)} countersunk #8 x 1-1/2 screws, {inch(STRIP_SCREW_Z - BOT_Z1)} up (above the runner); the "
     "post-side Blum runner screws to it (#6 x 5/8) the frameless way, no rear bracket; mirror pair",
     inst=[("strip_l", strip_l), ("strip_r", strip_r)])
 
 PART_Z0 = BOT_Z1                           # stands on the bottom
 PART_PH_Z = [PART_Z0 + 2.5 * IN, PART_Z0 + 4.25 * IN]
-partition = _box(PART_X0, BACK_Y1, PART_Z0, T18, CASE_D - BACK_Y1, TOP_Z0 - PART_Z0)
-partition -= _box(PART_X0 - 1, CLEAT_Y0 - 1, CLEAT_Z0, T18 + 2, TS + 1, CLEAT_H + 1)
+PART_H = 7.5 * IN                          # round; it stops short of the top by what the ply is under 3/4 (1/32)
+PART_Z1 = PART_Z0 + PART_H
+PART_SHY = TOP_Z0 - PART_Z1
+assert 0 <= PART_SHY <= 1.5, PART_SHY
+partition = _box(PART_X0, BACK_Y1, PART_Z0, T18, CASE_D - BACK_Y1, PART_H)
+partition -= _box(PART_X0 - 1, CLEAT_Y0 - 1, PART_Z1 - CLEAT_H, T18 + 2, TS + 1, CLEAT_H + 1)   # notch measured from its own top edge
 add("partition", partition, 1, PLY18,
     f"face grain vertical; stands on the bottom (3 #8 x 2 screws up through the bottom into its edge) and butts the "
     f"back; glue and 2 Kreg pockets on one face at the rear edge, {inch(PART_PH_Z[0] - PART_Z0)} and "
     f"{inch(PART_PH_Z[1] - PART_Z0)} up (above the runners, below the cleat notch), {inch(PH_SCREW)} coarse-thread "
     f"screws into the back; front edge on the fronts' back faces (the partition-side runners mount to it the frameless "
-    f"way); notch the top rear corner {inch(TS)} deep x {inch(CLEAT_H)} tall for the cleat")
+    f"way); notch the top rear corner {inch(TS)} deep x {inch(CLEAT_H)} tall for the cleat; at {inch(PART_H)} it stops a hair (1/32) under the top, and its two pocket screws draw the top down onto it")
 
 cleat = _box(POST_IN_L, CLEAT_Y0, CLEAT_Z0, POST_IN_R - POST_IN_L, TS, CLEAT_H)
-FIG8_XS = [POST_IN_L + (POST_IN_R - POST_IN_L) * f for f in (0.15, 0.37, 0.63, 0.85)]
+FIG8_XS = [POST_IN_L + u * IN for u in (8.75, 21.5, 36.5, 49.25)]
 FIG8_Y = CLEAT_Y1 - FIG8_OFFSET
 for xc in FIG8_XS:
     cleat -= Pos(xc, FIG8_Y, TOP_Z0 - FIG8_DEPTH) * Cylinder(FIG8_DIA / 2, FIG8_DEPTH + 1,
@@ -332,7 +339,10 @@ add("top", top, 1, MAPLE,
 # ================================================================ drawer fronts: maple frame, inset panel, T&G, all painted white
 RL = FRONT_W - 2 * STILE_W + 2 * TONGUE_L     # rail length with stub tenons
 PW, PH = RL, FRONT_H - 2 * STILE_W + 2 * TONGUE_L
-GY0 = FACE_Y0 + PANEL_T - TONGUE_T            # groove / tongue plane: the groove front wall lands on the panel face
+GROOVE_WALL = 0.25 * IN                       # groove centered in the 3/4 frame: 1/4 wall, 1/4 groove, 1/4 wall
+GY0 = FACE_Y1 - GROOVE_WALL - TONGUE_T        # groove / tongue plane; the panel face sits GROOVE_WALL below the frame face
+PANEL_Y0 = GY0 + TONGUE_T - PANEL_T           # the panel's back: a hair (1/32) shy of the frame's back, falls out of the ply
+assert abs(GY0 - FACE_Y0 - GROOVE_WALL) < 1e-6 and 0 <= PANEL_Y0 - FACE_Y0 < 1.5
 
 
 def front_parts(x0):
@@ -347,23 +357,23 @@ def front_parts(x0):
         rail -= _box(xe, GY0 + TONGUE_T, z0 - 1, TONGUE_L, FACE_Y1 - GY0 - TONGUE_T + 1, STILE_W + 2)
     rail_top = mirror(rail, Plane.XY.offset(z0 + FRONT_H / 2))
     panel = _box(x0 + STILE_W - TONGUE_L, GY0, z0 + STILE_W - TONGUE_L, PW, TONGUE_T, PH)
-    panel += _box(x0 + STILE_W, FACE_Y0, z0 + STILE_W, PW - 2 * TONGUE_L, PANEL_T, PH - 2 * TONGUE_L)
+    panel += _box(x0 + STILE_W, PANEL_Y0, z0 + STILE_W, PW - 2 * TONGUE_L, PANEL_T, PH - 2 * TONGUE_L)
     return stile, stile_r, rail, rail_top, panel
 
 
 _fl = front_parts(FRONT_X0[0])
 _fr = front_parts(FRONT_X0[1])
 add("front_stile", _fl[0], 4, POPLAR,
-    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove on the inner edge, through, front wall {inch(FACE_T - PANEL_T)} thick (set the fence from the panel ply); the rail tenons show on both ends (the top one is the visible one); painted white",
+    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove centered on the inner edge, through ({inch(GROOVE_WALL)} wall each side); the rail tenons show on both ends (the top one is the visible one); painted white",
     inst=[("stile_ll", _fl[0]), ("stile_lr", _fl[1]), ("stile_rl", _fr[0]), ("stile_rr", _fr[1])])
 add("front_rail", _fl[2], 4, POPLAR,
-    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove on the inner edge, through; {inch(TONGUE_T)} x {inch(TONGUE_L)} "
-    f"stub tenon on both ends (same bit); length includes both tenons; painted white",
+    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove centered on the inner edge, through; {inch(TONGUE_T)} x {inch(TONGUE_L)} "
+    f"centered stub tenon on both ends (same bit); length includes both tenons; painted white",
     inst=[("rail_lb", _fl[2]), ("rail_lt", _fl[3]), ("rail_rb", _fr[2]), ("rail_rt", _fr[3])])
 add("front_panel", _fl[4], 2, PAINT_PANEL,
-    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} tongue on all four edges, flush with the show face (rabbet the BACK edges "
-    f"{inch(PANEL_T - TONGUE_T)} deep); grain horizontal; size includes the tongues; back flush with the frame back, "
-    f"face {inch(FACE_T - PANEL_T)} below the maple; glue in (plywood, no movement)",
+    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} tongue on all four edges, flush with the show face (rabbet the BACK edges until "
+    f"a {inch(TONGUE_T)} tongue is left, fitted to the groove); grain horizontal; size includes the tongues; "
+    f"face {inch(GROOVE_WALL)} below the frame's face; glue in (plywood, no movement)",
     inst=[("panel_l", _fl[4]), ("panel_r", _fr[4])])
 
 front_l = _fl[0] + _fl[1] + _fl[2] + _fl[3] + _fl[4]
@@ -371,22 +381,26 @@ assert len(front_l.solids()) == 1, "front frame and panel do not close up"
 _bb = front_l.bounding_box()
 assert abs(_bb.size.X - FRONT_W) < 1e-6 and abs(_bb.size.Z - FRONT_H) < 1e-6 and abs(_bb.size.Y - FACE_T) < 1e-6
 _pb = _fl[4].bounding_box()
-assert abs(_pb.min.Y - FACE_Y0) < 1e-6 and abs((FACE_Y1 - _pb.max.Y) - (FACE_T - PANEL_T)) < 1e-6, "panel is not inset"
+assert abs(_pb.min.Y - PANEL_Y0) < 1e-6 and abs((FACE_Y1 - _pb.max.Y) - GROOVE_WALL) < 1e-6, "panel is not inset"
 assert abs(_pb.max.Y - (GY0 + TONGUE_T)) < 1e-6, "tongue is not flush with the panel face"
 
 # ================================================================ drawer boxes: Blum 563H
-BOX_W = OPEN_W - UM_WIDTH_LOSS + 2 * T12
-BOX_IN_W = OPEN_W - UM_WIDTH_LOSS
+END_LEN = 27.5 * IN                         # box front and back: a round cut; Blum wants inside width = opening - 42 mm
+BOX_IN_W = END_LEN - 2 * RABBET_D           # 27 in
+BOX_W = BOX_IN_W + 2 * T12
+assert abs(BOX_IN_W - (OPEN_W - UM_WIDTH_LOSS)) < 0.5, BOX_IN_W - (OPEN_W - UM_WIDTH_LOSS)
 BOX_H = 6.5 * IN            # the opening is 7-17/32; Blum allows opening minus 21 mm
 BOX_D = SLIDE_LEN
 BOX_Z0 = BOT_Z1 + UM_BOTTOM_CLEAR
 BOX_Y1 = CASE_D - UM_FRONT_GAP
 BOX_Y0 = BOX_Y1 - BOX_D
-END_LEN = BOX_W - 2 * (T12 - RABBET_D)      # drawer front and back length (1/2 Baltic birch, in the side rabbets)
-BOTTOM_D = BOX_D - 2 * T12 + RABBET_D        # bottom: 1/4 into the front groove, butted to the back (no back groove)
+assert abs(END_LEN - (BOX_W - 2 * (T12 - RABBET_D))) < 1e-6
+BOTTOM_D = 17.25 * IN                        # bottom: a round cut; butted to the back, the rest reaches into the front groove
+BOTTOM_REACH = BOTTOM_D - (BOX_D - 2 * T12)  # how far it enters the 1/4 front groove (about 3/16)
+assert 0.125 * IN <= BOTTOM_REACH <= RABBET_D, BOTTOM_REACH
 # the bottom butts the back (no groove, the hook bores are in the way), so it is glued and screwed through the back
 # (Brian 2026-11-21: "add the screws"): #6 x 1, pre-drilled, countersunk, on the bottom's center line
-BACK_SCREW_U = [END_LEN * f for f in (1 / 8, 3 / 8, 5 / 8, 7 / 8)]   # from the back blank's end
+BACK_SCREW_U = [u * IN for u in (3.5, 10.25, 17.25, 24)]            # from the back blank's end
 BACK_SCREW_UP = UM_RECESS + T12 / 2                                  # above the back's bottom edge
 BITE_TOP = (BOX_Z0 + BOX_H) - (FRONT_Z0 + FRONT_H - STILE_W)   # box front overlap on the top rail
 BITE_BOT = (FRONT_Z0 + STILE_W) - BOX_Z0                       # and on the bottom rail
@@ -419,7 +433,7 @@ def make_drawer(bay_x0, sfx):
                                                                         align=(Align.CENTER, Align.CENTER, Align.MIN))
     bx0 = x0 + T12 - RABBET_D + PLAY / 2
     by0 = y0 + T12
-    bot = _box(bx0, by0, gz, BOX_W - 2 * (T12 - RABBET_D) - PLAY, BOTTOM_D - PLAY / 2, T12)
+    bot = _box(bx0, by0, gz, END_LEN - PLAY, BOTTOM_D, T12)
     return side, side_r, front, backp, bot
 
 
@@ -432,16 +446,16 @@ add("drawer_side", _dl[0], 4, BB12,
 add("drawer_front", _dl[2], 2, BB12,
     f"box front, sits in the side rabbets; {inch(RABBET_D)} deep bottom groove to match the sides; "
     f"the drawer front glues to its outside face (full contact) and is brad-nailed from inside the box, {BRAD_N} x 18 ga "
-    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail by {inch(BITE_TOP)} and each "
-    f"stile by {inch(BITE_SIDE)}; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
+    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail and each "
+    f"stile by a good 1 in, so nail 1/2 in in from the box front's top edge and ends; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
     inst=[("dfront_l", _dl[2]), ("dfront_r", _dr[2])])
 add("drawer_back", _dl[3], 2, BB12,
     f"box back, sits in the side rabbets; no bottom groove (a groove would break into the hook bores), the bottom butts "
     f"its front face, glued, and {len(BACK_SCREW_U)} #6 x 1 screws through this part into the bottom's edge, "
     f"countersunk in the rear face, {inch(BACK_SCREW_UP)} above the bottom edge at {', '.join(inch(u) for u in BACK_SCREW_U)} "
     f"from the left end (3/32 pilot into the edge); Blum notch {inch(UM_HOOK_NOTCH_W)} in from each side's inner face x {inch(UM_HOOK_NOTCH_H)} tall at both bottom corners; hook bores "
-    f"{inch(UM_HOOK_BORE[0])} dia x {inch(UM_HOOK_BORE[1])} deep into the rear face, centered "
-    f"{inch(UM_HOOK_BORE[2])} in from each side's inner face and {inch(UM_HOOK_BORE[3])} above the bottom edge (Blum 563H sheet)",
+    "1/4 dia x 3/8 deep into the rear face, one at each end: mark them from the runner's rear hooks with the box sitting "
+    "on its runners, or use Blum's drilling template (they land a strong 1/4 in from each side's inner face and just under 1 in up)",
     inst=[("dback_l", _dl[3]), ("dback_r", _dr[3])])
 add("drawer_bottom", _dl[4], 2, BB12,
     f"plain rectangle: {inch(RABBET_D)} into the side and front grooves, butted to the back, glued and screwed through it ({len(BACK_SCREW_U)} #6 x 1 into this edge); the Blum locking devices sit flush under it at the front corners (their screws go into the box front)",
@@ -476,7 +490,7 @@ for nh, h in HW:
 # layout
 assert abs(TOP_Y1 - (ALCOVE_D - 3 * IN)) < 1e-9
 assert abs(FRONT_X0[0] - POST_IN_L - GAP) < 1e-9 and abs(POST_IN_R - (FRONT_X0[1] + FRONT_W) - GAP) < 1e-9
-assert abs(FRONT_X0[1] - (FRONT_X0[0] + FRONT_W) - GAP) < 1e-9
+assert abs(FRONT_X0[1] - (FRONT_X0[0] + FRONT_W) - GAP_MID) < 1e-9
 assert abs(TOP_Z0 - (FRONT_Z0 + FRONT_H) - GAP) < 1e-9 and abs(FRONT_Z0 - BOT_Z0) < 1e-9
 assert abs(FACE_Y1 - (YF1 - FRONT_SETBACK)) < 1e-9
 _all = Compound(children=[s for _, s in INST])
@@ -550,7 +564,6 @@ for pn in ("post_fl", "post_rl"):
 assert abs((bottom & _box(POST_IN_L - 1, YF0 + 1, BOT_Z0, 2, 5, T18)).volume - 1 * 5 * T18) < 1e-3, "bottom short of the post's inner face"
 
 # Blum
-assert abs(BOX_IN_W - (OPEN_W - UM_WIDTH_LOSS)) < 1e-6
 assert abs(BOX_Z0 - BOT_Z1 - UM_BOTTOM_CLEAR) < 1e-6
 assert TOP_Z0 - (BOX_Z0 + BOX_H) >= UM_TOP_CLEAR, "box too tall for the opening"
 assert abs(BOX_D - SLIDE_LEN) < 1e-6
@@ -568,7 +581,7 @@ butts(strip_l, bottom, "z", BOT_Z1)
 assert BOX_Y0 > CLEAT_Y1 and BOX_Y0 > BACK_Y1, "box hits the cleat or back"
 assert abs(BOX_Y1 - FACE_Y0) < 1e-6, "box front not against the drawer front's back face (it is glued on)"
 assert BITE_SIDE >= 0.75 * IN and BITE_TOP >= 0.75 * IN, "too little frame behind the box front for the brads"
-assert BRAD_L - T12 <= FACE_T - 0.125 * IN and BRAD_L - T12 > PANEL_T, "brad length: short of the frame's face, too long for the panel"
+assert BRAD_L - T12 <= FACE_T - 0.125 * IN and BRAD_L - T12 > PANEL_T + (PANEL_Y0 - FACE_Y0), "brad length: short of the frame's face, too long for the panel"
 for _dr_ in (_dl, _dr):                       # back-to-bottom screws: in the bottom's edge, clear of the bores and notches
     _bb = _dr_[3].bounding_box()
     for _u in BACK_SCREW_U:
@@ -604,16 +617,22 @@ housed(part("drawer_bottom"), part("drawer_side"),
        _box(_dl[0].bounding_box().max.X - RABBET_D + PLAY / 2 + 0.3, BOX_Y0 + BOX_D / 2, BOX_Z0 + UM_RECESS + 0.5,
             RABBET_D - PLAY / 2 - 0.6, 10, T12 - 1))
 housed(part("drawer_bottom"), part("drawer_front"),
-       _box(XC / 2, BOX_Y1 - T12 + 0.3, BOX_Z0 + UM_RECESS + 0.5, 10, RABBET_D - PLAY / 2 - 0.6, T12 - 1))
+       _box(XC / 2, BOX_Y1 - T12 + 0.3, BOX_Z0 + UM_RECESS + 0.5, 10, BOTTOM_REACH - 0.6, T12 - 1))
 _bb_b, _bb_k = _dl[4].bounding_box(), _dl[3].bounding_box()
 assert abs(_bb_b.min.Y - _bb_k.max.Y) < 1e-6, "bottom does not butt the back"
 
 # volumes against analytic values
 assert abs(part("front_stile").volume - (STILE_W * FACE_T * FRONT_H - TONGUE_L * TONGUE_T * FRONT_H)) < 1e-3
 assert abs(part("front_panel").volume - (PW * PH * TONGUE_T + (PW - 2 * TONGUE_L) * (PH - 2 * TONGUE_L) * (PANEL_T - TONGUE_T))) < 1e-3
-assert abs(part("drawer_bottom").volume - (BOX_W - 2 * (T12 - RABBET_D) - PLAY) * (BOTTOM_D - PLAY / 2) * T12) < 1e-3
+assert abs(part("drawer_bottom").volume - (END_LEN - PLAY) * BOTTOM_D * T12) < 1e-3
 assert abs(part("end").volume - T18 * (END_Y1 - END_Y0) * (TOP_Z0 - PANEL_Z0)) < 1e-3, part("end").volume
 assert abs(part("back").volume - T18 * (BACK_X1 - BACK_X0) * (TOP_Z0 - PANEL_Z0)) < 1e-3, part("back").volume
+
+# Brian 2026-11-29: no 32nds, no 16ths: every blank's size sits on the 1/8 in (sheet thickness is the stock, not a cut)
+for _p in PARTS:
+    _sz = sorted(_p["solid"].bounding_box().size)
+    for _d in (_sz[1:] if _p["material"] in (PLY18, BB12, PAINT_PANEL) else _sz):
+        assert abs(_d / IN * 8 - round(_d / IN * 8)) < 1e-4, (_p["name"], _d / IN)
 
 assembly = Compound(children=[s for _, s in INST] + [s for _, s in HW])
 
@@ -636,7 +655,7 @@ if TMP:
 if os.environ.get("EXPORT"):
     HARDWARE_LINES = [
         {"part": "Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B)", "qty": 2, "unit": "pair",
-         "material": "hardware", "notes": "one pair per drawer; 90 lb dynamic; runner fronts 3/32 behind the fronts' back faces"},
+         "material": "hardware", "notes": "one pair per drawer; 90 lb dynamic; runner fronts at the line of the fronts' back faces (check Blum's sheet for the setback)"},
         {"part": "Blum locking devices T51.1901 R and L", "qty": 2, "unit": "pair", "material": "hardware",
          "notes": "front corners under the drawer bottom, screwed into the 1/2 box front: use #6 x 1/2 so the points stay inside it"},
         {"part": "Brass bar pull, 8 in", "qty": 2, "unit": "ea", "material": "hardware",
@@ -658,7 +677,7 @@ if os.environ.get("EXPORT"):
          "notes": "drawer fronts to the box fronts with glue, nailed from inside the box into the top rail and the stiles only"},
         {"part": "Wood screws #8 x 2", "qty": len(PART_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "up through the bottom into the partition's edge, countersunk, pre-drilled"},
-        {"part": "Iron-on maple edge banding, 13/16", "qty": 1, "unit": "roll", "material": "hardware",
+        {"part": "Iron-on maple edge banding, 7/8", "qty": 1, "unit": "roll", "material": "hardware",
          "notes": f"the ends' bottom edges (about {inch(2 * (END_Y1 - END_Y0))} in all), painted with them"},
         {"part": "Bench cushion", "qty": 1, "unit": "ea", "material": "soft goods",
          "notes": f"about {inch(TOP_W - 0.5 * IN)} x {inch(TOP_D)} x {inch(CUSHION_H)}, boxed"},
@@ -666,6 +685,11 @@ if os.environ.get("EXPORT"):
     write_cut_list(PARTS, f"{PROJ}/cutlist.md", csv_path=f"{PROJ}/cutlist.csv",
                    title=f"Freestanding bench {inch(TOP_W)} x {inch(TOP_D)} on {inch(POST)} in posts (two drawers, {inch(CLEAR)} in clear floor)",
                    units="in", denom=32, extra_lines=HARDWARE_LINES)
+    # sheet goods are bought, not cut, to thickness: show the stock name, not 23/32 or 15/32 (Brian 2026-11-29: no 32nds)
+    _md = open(f"{PROJ}/cutlist.md").read()
+    _md = _md.replace(f"| {inch(T18)} x ", "| 3/4 ply x ").replace(f"| {inch(T12)} x ", "| 1/2 ply x ")
+    _md = _md.replace("Inches rounded to the nearest 1/32.", "Every cut is on the 1/8 in. Sheet thickness is the stock as bought (3/4 ply runs about 1/32 under).")
+    open(f"{PROJ}/cutlist.md", "w").write(_md)
     export_step(assembly, f"{PROJ}/freestanding_bench.step")
     print("exported cutlist + step")
 

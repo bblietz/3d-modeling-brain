@@ -12,7 +12,7 @@ Views are true projections of the blank: each names the world axis that
 runs to the right and the one that runs up, and the blank's own bounding
 box sets the zero, so every dimension reads from that part's edges.
 
-Inches only, to the nearest 1/32 (Brian 2026-09-28). A width sized to a
+Inches only; every dimension sits on the 1/8 in (Brian 2026-11-29: no 32nds, no 16ths). A width sized to a
 sheet's thickness reads "3/4 ply (measure)" and is cut to the measured sheet.
 
 Usage: .venv/bin/python projects/Freestanding-bench/part_drawings.py
@@ -44,11 +44,15 @@ os.makedirs(OUT, exist_ok=True)
 INK, PAPER, WOOD, CUT, HIDDEN, DIM = "#3b2f22", "#f6f1e8", "#efdcb8", "#d4bb8e", "#8a7d63", "#7a4a1a"
 ROW = 16   # mm between callout rows above a blank (scaled with the view)
 WRITTEN = []
+OFFGRID = []
 
 
 def dt(mm):
-    """Dimension text: inches to the nearest 1/32."""
-    return inch(mm)
+    """Dimension text: inches. Every dimension on a sheet must sit on the 1/8 in (Brian 2026-11-29); OFFGRID collects any that do not."""
+    t = inch(mm)
+    if t.endswith(("/16", "/32")):
+        OFFGRID.append(t)
+    return t
 
 
 P18, P12, P12M = "3/4 ply (measure)", "1/2 BB (measure)", "1/2 ply (measure)"
@@ -427,8 +431,6 @@ def post_front():
     a.bore(hs[0][0], hs[0][1], 1.6, hidden=True)
     a.callout(hs[0][0], hs[0][1], "dashed: the Blum runner's first front screw hole, #6 x 5/8, not in the model (see the note)", ha="center")
     a.callout(H * 0.25, CHAMFER, f"dashed line: the {dt(CHAMFER)} chamfer on the front edge; the rear edge of this face is the square inside corner", ha="left")
-    a.dim_h(0, hs[0][0], -a.o(20))
-    a.dim_v(0, hs[0][1], H + a.o(22))
     a.dim_v(0, POST, H + a.o(72))
     a.dim_h(0, H, a.top_y())
     a.edge("left", "bottom end (on the floor)")
@@ -441,10 +443,10 @@ def post_front():
     b.mark(0, POST - CHAMFER, H, POST - CHAMFER)  # the outer edge's chamfer; the inner edge is the square corner
     gu, gv, gw, gh = R.rect(land)
     b.hidden(gu, gv, gw, gh)
-    b.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the end panel butts, no groove; its outer face {dt(SETBACK)} in from the OUTER face, "
+    b.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the end panel butts, no groove; its inner face {dt(PANEL_IN)} in from the INNER face, "
               f"from {dt(PANEL_Z0)} up to the top end; glued, pocket-screwed from the panel's inside", ha="center")
     b.dim_h(0, gu, -b.o(20))
-    b.dim_v(gv + gh, POST, H + b.o(22), dt(SETBACK))
+    b.dim_v(0, gv, H + b.o(22), dt(PANEL_IN))
     b.dim_v(gv, gv + gh, H + b.o(46), P18)
     b.dim_v(0, POST, H + b.o(72))
     b.dim_h(0, H, b.top_y())
@@ -462,9 +464,9 @@ def post_front():
 
     sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long (three 3/4 layers of 1x6 glued, faces not planed); left and right are mirror images"),
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other front post is its mirror image (holes on the "
-                     "opposite face). Chamfer the three outside edges only; the inside corner stays square. No grooves; set the end panel with a "
-                     f"1/2 in spacer. Runner hole (drill with the runner in hand): {dt(RUNNER_SETBACK + UM_SCREW_Y[0])} behind the FRONT face, "
-                     f"{dt(UM_SCREW_Z[0])} above the case bottom; the runner's second hole falls on the post / strip joint, leave it empty. Bare under Osmo.", stack=True)
+                     "opposite face). Chamfer the three outside edges only; the inside corner stays square. No grooves; set the end panel's INSIDE face "
+                     f"{dt(PANEL_FACE)} in from this post's outer face (combination square): its {dt(PANEL_IN)} spacer strip then sits flush with the inner face. "
+                     f"Runner hole: drill it through the runner with the runner in place; the runner's second hole falls on the post / strip joint, leave it empty. Bare under Osmo.", stack=True)
     pr = _chamfer_probes(x, y, 0, H, (x + POST, y))
     pr.append(_face_wood(x + SETBACK + 1, y + 0.5, PANEL_Z0 + 1, T18 - 2, 9.0, H - PANEL_Z0 - 2))   # no groove where the end lands
     return check(name, solid, pr)
@@ -483,11 +485,11 @@ def post_rear():
     a.mark(0, POST - CHAMFER, H, POST - CHAMFER)  # the rear edge's chamfer; the front edge is the square inside corner
     gu, gv, gw, gh = P.rect(land_b)
     a.hidden(gu, gv, gw, gh)
-    a.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the back butts, no groove; its outer face {dt(SETBACK)} in from the REAR face, "
+    a.callout(gu + gw * 0.6, gv + gh / 2, f"dashed: where the back butts, no groove; its inner face {dt(PANEL_IN)} behind the FRONT face, "
               f"from {dt(PANEL_Z0)} up; glued, pocket-screwed from the back's inside", ha="center")
     a.callout(H * 0.25, POST - CHAMFER, f"dashed line: the {dt(CHAMFER)} chamfer on the rear edge; the front edge of this face is the square inside corner", ha="left")
     a.dim_h(0, gu, -a.o(20))
-    a.dim_v(gv + gh, POST, H + a.o(22), dt(SETBACK))
+    a.dim_v(0, gv, H + a.o(22), dt(PANEL_IN))
     a.dim_v(gv, gv + gh, H + a.o(46), P18)
     a.dim_v(0, POST, H + a.o(72))
     a.dim_h(0, H, a.top_y())
@@ -501,10 +503,10 @@ def post_rear():
     b.mark(0, CHAMFER, H, CHAMFER)                # the outer edge's chamfer; the inner edge is the square corner
     eu, ev, ew, eh = F.rect(land_e)
     b.hidden(eu, ev, ew, eh)
-    b.callout(eu + ew * 0.6, ev + eh / 2, f"dashed: where the end panel butts, no groove; its outer face {dt(SETBACK)} in from the OUTER face",
+    b.callout(eu + ew * 0.6, ev + eh / 2, f"dashed: where the end panel butts, no groove; its inner face {dt(PANEL_IN)} in from the INNER face",
               ha="center")
     b.dim_h(0, eu, -b.o(20))
-    b.dim_v(0, ev, H + b.o(22), dt(SETBACK))
+    b.dim_v(ev + eh, POST, H + b.o(22), dt(PANEL_IN))
     b.dim_v(ev, ev + eh, H + b.o(46), P18)
     b.dim_v(0, POST, H + b.o(72))
     b.dim_h(0, H, b.top_y())
@@ -522,7 +524,7 @@ def post_rear():
 
     sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long; same blank as post_front; left and right are mirror images"),
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other rear post is its mirror image. Chamfer the "
-                     "three outside vertical edges only; the inside corner (inner face x front face) stays square. No grooves; the end panel and the 3/4 back butt it, set with a 1/2 in spacer and pocket-screwed from "
+                     "three outside vertical edges only; the inside corner (inner face x front face) stays square. No grooves; the end panel and the 3/4 back butt it, each with its INSIDE face 1-1/4 in from this post's outer (or rear) face, set with a combination square, pocket-screwed from "
                      f"their inside faces. No notch: the post runs square to the floor and stands {dt(YB0)} off the back wall, clear of the "
                      "baseboard and shoe. Bare under Osmo.", stack=True)
     pr = _chamfer_probes(x, y, 0, H, (x + POST, y + POST))
@@ -562,8 +564,8 @@ def end_panel():
     v.edge("bottom", "bottom edge (banded)")
 
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical, show face OUT; mirror pair (the other end is the mirror image)"),
-          [v], f"A plain rectangle: no grooves, notches or rabbet. It butts the posts with its outer face {dt(SETBACK)} behind the post "
-               f"faces (clamp a {dt(SETBACK)} spacer to each post) and its top edge flush with the post tops; glue and pocket-screw from this "
+          [v], f"A plain rectangle: no grooves, notches or rabbet. It butts the posts with this INSIDE face {dt(PANEL_FACE)} in from the posts' outer faces (set a combination square to {dt(PANEL_FACE)}; the outer "
+               f"face lands about 1/2 in back), its top edge flush with the post tops; glue and pocket-screw from this "
                "INSIDE face, so drill the pockets on the face that will be the inside of each end (a left and a right). The pockets sit "
                "above the runner spacer strip, which glues to this face on top of the case bottom. The top's own "
                "attachment pockets go along the top edge near the front. Iron-on maple band on the BOTTOM edge, then paint white. "
@@ -659,9 +661,9 @@ def bottom_panel():
 def partition():
     name = "partition"
     solid = part(name)
-    L, H = CASE_D - BACK_Y1, TOP_Z0 - PART_Z0
+    L, H = CASE_D - BACK_Y1, PART_H
     check_blank(name, PART_X0, BACK_Y1, PART_Z0, T18, L, H)
-    nt = (PART_X0, BACK_Y1, CLEAT_Z0, T18, TS, CLEAT_H)
+    nt = (PART_X0, BACK_Y1, PART_Z1 - CLEAT_H, T18, TS, CLEAT_H)
     P = Face(solid, "+y", "+z")
     v = View(L, H, "side face (pockets on ONE face only); REAR edge at left, FRONT edge at right")
     v.notch(*P.rect(nt))
@@ -682,7 +684,8 @@ def partition():
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} deep, face grain vertical"), [v],
           f"No dado: the bottom edge stands on the case bottom's top face and takes 3 countersunk #8 x 2 screws driven up through the bottom "
           "(pre-drill into the ply edge); the rear edge butts the back, glued and pocket-screwed. The partition-side Blum runners mount to "
-          "its faces the frameless way, fronts 3/32 behind its front edge, low on the face, below the pockets. Datums: the REAR edge and the "
+          "its faces the frameless way, fronts at its front edge (check Blum's sheet), low on the face, below the pockets. Cut to "
+          f"{dt(H)} it stops a hair (1/32) under the top: the top's pocket screws draw down onto it. Datums: the REAR edge and the "
           "bottom edge.")
     pr = cut_probes(*nt, "+y")
     pr += [wood(*nt, "-z"), runout(*nt, "-y"), runout(*nt, "+z")]
@@ -790,8 +793,8 @@ def back_panel():
     d.edge("right", "end")
 
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical"), [v, d],
-          f"A plain rectangle: no grooves, notches or rabbet. It butts the rear posts' inner faces with its outer face {dt(SETBACK)} behind "
-          "their rear faces (1/2 in spacer) and its top edge flush with the post tops. Glue and pocket-screw it all round: with no wall "
+          f"A plain rectangle: no grooves, notches or rabbet. It butts the rear posts' inner faces with its INSIDE face {dt(PANEL_FACE)} in from their rear faces (set a combination square "
+          f"to {dt(PANEL_FACE)}; the outer face lands about 1/2 in), its top edge flush with the post tops. Glue and pocket-screw it all round: with no wall "
           "screws it is what keeps the case square. The pockets sit above runner height and below the cleat. The cleat glues to "
           "this face along the top edge between the posts. Datums: either end and the bottom edge.")
     return 0
@@ -860,7 +863,7 @@ def front_stile():
     e = View(FACE_T, FRONT_H, "B  INNER edge\nfront face at right", size="small")
     e.groove(*E.rect(g))
     e.callout(FACE_T / 2, FRONT_H * 0.5, f"groove, through both ends: {dt(TONGUE_T)} wide x {dt(TONGUE_L)} deep", ha="left")
-    e.dim_h(E.rect(g)[0] + E.rect(g)[2], FACE_T, -8, dt(FACE_T - PANEL_T))
+    e.dim_h(E.rect(g)[0] + E.rect(g)[2], FACE_T, -8, dt(GROOVE_WALL))
     e.dim_v(0, FRONT_H, FACE_T + 26)
     e.edge("right", "FRONT face")
 
@@ -870,12 +873,12 @@ def front_stile():
     s.notch(gu, gv, gw, gh)
     s.dim_h(0, TONGUE_L, FACE_T + 8, dt(TONGUE_L))
     s.dim_v(gv, gv + gh, -8, dt(TONGUE_T))
-    s.dim_v(0, gv, -8, dt(FACE_T - PANEL_T))
-    s.dim_v(0, FACE_T, STILE_W + 8, P18)
+    s.dim_v(0, gv, -8, dt(GROOVE_WALL))
+    s.dim_v(0, FACE_T, STILE_W + 8, dt(FACE_T))
     s.edge("bottom", "FRONT face")
 
-    sheet(name, head(name, f"poplar, {dt(STILE_W)} x {dt(FRONT_H)}, thickness: {P18}"),
-          [f, e, s], "All four the same; mill to the 3/4 birch ply's thickness so the fronts sit flush with the case ends' edges. Set the groove from the 1/2 panel stock: the groove's front wall is the panel's inset, so test-cut on scrap and measure. The rail tenon shows on the top end; Brian is fine with that. Painted white.")
+    sheet(name, head(name, f"poplar, {dt(STILE_W)} x {dt(FRONT_H)}, {dt(FACE_T)} thick as bought (no planing)"),
+          [f, e, s], "All four the same. The groove is centered in the 3/4 stock: 1/4 wall, 1/4 groove, 1/4 wall, so the bit set runs at one height for every stile and rail and either face can be the front. Test-cut on scrap. The rail tenon shows on the top end; Brian is fine with that. Painted white.")
     pr = cut_probes(*g, "-x")
     pr += [wood(*g, "-y"), wood(*g, "+y"), runout(*g, "-z"), runout(*g, "+z")]
     return check(name, solid, pr)
@@ -916,10 +919,10 @@ def front_rail():
     e.callout(FACE_T / 2, (H - TONGUE_L) / 2, "tenon", ha="center")
     gu = E.rect(g)[0]
     e.dim_h(gu, gu + TONGUE_T, -8, dt(TONGUE_T))
-    e.dim_h(0, gu, -8, dt(FACE_T - PANEL_T))
+    e.dim_h(0, gu, -8, dt(GROOVE_WALL))
     e.dim_v(H - TONGUE_L, H, FACE_T + 8, dt(TONGUE_L))
     e.dim_v(0, H, FACE_T + 22)
-    e.dim_h(0, FACE_T, -24, P18)
+    e.dim_h(0, FACE_T, -24, dt(FACE_T))
     e.edge("left", "FRONT face")
 
     C = Face(solid, "-x", "+z", win=(0, 60, 0, H))
@@ -932,8 +935,8 @@ def front_rail():
     c.dim_v(H - TONGUE_L, H, -8, dt(TONGUE_L))
     c.dim_v(0, H, 60 + 8)
 
-    sheet(name, head(name, f"poplar, {dt(H)} x {dt(L)} including tenons, thickness: {P18}; all four the same"),
-          [v, e, c], "Hatched: cut back to the tenon. The rail's tenon fills the stile groove; its own groove takes the panel tongue.")
+    sheet(name, head(name, f"poplar, {dt(H)} x {dt(L)} including tenons, {dt(FACE_T)} thick as bought; all four the same"),
+          [v, e, c], "Hatched: cut back to the tenon. Groove and tenon are centered in the thickness. The rail's tenon fills the stile groove; its own groove takes the panel tongue.")
     pr = cut_probes(*g, "-z")
     mid = (xr0 + TONGUE_L, GY0, g[2], RL - 2 * TONGUE_L, TONGUE_T, TONGUE_L)
     pr += [wood(*mid, "-y"), wood(*mid, "+y"), runout(*g, "-x"), runout(*g, "+x")]
@@ -950,15 +953,15 @@ def front_panel():
     name = "front_panel"
     solid = part(name)
     px0, pz0 = FRONT_X0[0] + STILE_W - TONGUE_L, FRONT_Z0 + STILE_W - TONGUE_L
-    check_blank(name, px0, FACE_Y0, pz0, PW, PANEL_T, PH)
+    check_blank(name, px0, PANEL_Y0, pz0, PW, PANEL_T, PH)
     TL = TONGUE_L
     bands = [(px0, pz0, PW, TL), (px0, pz0 + PH - TL, PW, TL), (px0, pz0, TL, PH), (px0 + PW - TL, pz0, TL, PH)]
     P = Face(solid, "+x", "+z")            # looking at the BACK face
     v = View(PW, PH, "A  BACK face; grain horizontal")
     for bx, bz, bw, bh in bands:
-        v.groove(*P.rect((bx, FACE_Y0, bz, bw, GY0 - FACE_Y0, bh)))
+        v.groove(*P.rect((bx, PANEL_Y0, bz, bw, GY0 - PANEL_Y0, bh)))
     v.callout(PW * 0.5, PH * 0.5, "full-thickness field; the show face is the other side; grain horizontal")
-    v.callout(TL / 2, PH * 0.75, f"hatched: rabbet the BACK edges {dt(PANEL_T - TONGUE_T)} deep x {dt(TL)} wide, leaving a {dt(TONGUE_T)} tongue flush with the show face")
+    v.callout(TL / 2, PH * 0.75, f"hatched: rabbet the BACK edges {dt(TL)} wide, as deep as it takes to leave a {dt(TONGUE_T)} tongue flush with the show face (fit it to the groove)")
     v.dim_h(TL, PW - TL, -v.o(20), f"{dt(PW - 2 * TL)} field")
     v.dim_v(TL, PH - TL, -v.o(22), f"{dt(PH - 2 * TL)} field")
     v.dim_h(0, PW, v.top_y(), f"{dt(PW)} overall, includes tongues")
@@ -967,7 +970,7 @@ def front_panel():
 
     S = Face(solid, "-y", "+z", win=(0, PANEL_T, 0, 30))
     s = View(S.w, S.h, "B  section, bottom edge\n(front face at left)", size="small")
-    s.notch(*S.rect((px0 + PW / 2, FACE_Y0, pz0, 1, GY0 - FACE_Y0, TL)))
+    s.notch(*S.rect((px0 + PW / 2, PANEL_Y0, pz0, 1, GY0 - PANEL_Y0, TL)))
     gu = S.rect((0, GY0, 0, 1, TONGUE_T, 1))[0]
     s.dim_h(gu, gu + TONGUE_T, -8, dt(TONGUE_T))
     s.dim_v(0, TL, PANEL_T + 8, dt(TL))
@@ -976,13 +979,13 @@ def front_panel():
 
     sheet(name, head(name, f"1/2 paint-grade birch ply, {dt(PH)} x {dt(PW)} including tongues, painted white with the frame"), [v, s],
           "Rabbet the back edges with a straight bit or the bit set's tongue cutter so the tongue stays flush with the show face. "
-          "The back goes in flush with the back of the frame. Glue in all round (plywood does not move).")
+          "The show face sits 1/4 below the frame's face; the back lands a hair shy of the frame's back. Glue in all round (plywood does not move).")
     pr = []
     for bx, bz, bw, bh in bands:
-        pr += cut_probes(bx, FACE_Y0, bz, bw, GY0 - FACE_Y0, bh, "+y")
+        pr += cut_probes(bx, PANEL_Y0, bz, bw, GY0 - PANEL_Y0, bh, "+y")
     fx, fz, fw, fh = px0 + TL, pz0 + TL, PW - 2 * TL, PH - 2 * TL            # field shoulders
-    pr += [wood(fx, FACE_Y0, pz0, fw, PANEL_T, TL, "+z"), wood(fx, FACE_Y0, pz0 + PH - TL, fw, PANEL_T, TL, "-z"),
-           wood(px0, FACE_Y0, fz, TL, PANEL_T, fh, "+x"), wood(px0 + PW - TL, FACE_Y0, fz, TL, PANEL_T, fh, "-x")]
+    pr += [wood(fx, PANEL_Y0, pz0, fw, PANEL_T, TL, "+z"), wood(fx, PANEL_Y0, pz0 + PH - TL, fw, PANEL_T, TL, "-z"),
+           wood(px0, PANEL_Y0, fz, TL, PANEL_T, fh, "+x"), wood(px0 + PW - TL, PANEL_Y0, fz, TL, PANEL_T, fh, "-x")]
     return check(name, solid, pr)
 
 
@@ -1090,7 +1093,7 @@ def drawer_back():
         bu.append(u)
         v.bore(u, w, dia / 2)
     v.callout(nw / 2, nh / 2, f"Blum notch, both bottom corners, through: {dt(nw)} from the blank's end x {dt(nh)} tall", ha="left")
-    v.callout(bu[1], up, f"Blum hook bore, both ends: {dt(dia)} dia x {dt(depth)} deep into this face", ha="right")
+    v.callout(bu[1], up, f"Blum hook bore, both ends: {dt(dia)} dia x 3/8 deep into this face; mark it from the runner's hook", ha="right")
     for u in BACK_SCREW_U:
         v.bore(u, BACK_SCREW_UP, 9 / 64 * IN / 2)
     v.callout(BACK_SCREW_U[1], BACK_SCREW_UP, f"{len(BACK_SCREW_U)} screw holes, 9/64 through, countersunk this face, "
@@ -1107,24 +1110,22 @@ def drawer_back():
     c.notch(*C.rect(notches[0]))
     c.bore(bu[0], up, dia / 2)
     c.dim_h(0, nw, -8)
-    c.dim_h(0, bu[0], -22)
     c.dim_v(0, nh, -8)
-    c.dim_v(0, up, -22)
+    c.callout(bu[0], up, "hook hole: mark from the runner's rear hook\n(about 1/2 from the end, just under 1 up)", ha="left")
     c.edge("left", "end")
 
     S = Face(solid, "+y", "+z", win=(0, T12, 0, 45))
     s = View(S.w, S.h, "B  section through a hook bore\n(rear face at left)", size="small")
     s.notch(0, 0, T12, nh)
     s.notch(*S.rect((bxs[0] - dia / 2, BOX_Y0, BOX_Z0 + up - dia / 2, dia, depth, dia)))
-    s.dim_h(0, depth, 45 + 8, dt(depth))
-    s.dim_h(depth, T12, -8, dt(T12 - depth))
+    s.dim_h(0, depth, 45 + 8, "3/8")
     s.dim_v(0, nh, -8)
     s.edge("left", "REAR face")
 
     sheet(name, head(name, f"{P12}, {dt(BOX_H)} tall x {dt(L)} long (box back)"), [v, c, s],
           f"No bottom groove: the bottom butts this part's front face, glued, and the 4 screws pull it tight (drill the 3/32 pilots into its edge "
           "through these holes at glue-up, square to the face). "
-          f"Each hook bore leaves only a {dt(T12 - depth)} skin of wood behind it, "
+          "Hook bores: set the box on its runners and mark each hole from the runner's rear hook (or use Blum's drilling template), then drill 1/4 x 3/8 deep with a depth stop. Only a thin skin of wood is left behind the bore, "
           "so test-drill scrap first. Both ends sit in the sides' rabbets. Datums: the blank's own ends and bottom edge.")
     pr = []
     for n, toward in zip(notches, ("+x", "-x")):
@@ -1177,7 +1178,7 @@ def drawer_bottom():
                  f"plain rectangle; the rear edge butts the back's front face (glued), the other three edges sit {dt(RABBET_D)} deep in the front and side grooves")
     v.edge("bottom", "FRONT edge")
     sheet(name, head(name, f"1/2 Baltic birch, {dt(P.h)} front to back x {dt(P.w)} wide"), [v],
-          f"Sizes already take off {dt(PLAY)} total play each way (the front-to-back size takes half, the rear edge butts the back). The Blum locking devices go under it at the front corners.")
+          f"Sized with {dt(PLAY)} total side play in the grooves; front to back it butts the back and reaches most of the way into the 1/4 front groove. The Blum locking devices go under it at the front corners.")
     return 0
 
 
@@ -1204,3 +1205,4 @@ if __name__ == "__main__":
     for p in WRITTEN:
         print("wrote", os.path.relpath(p, VAULT))
     print(f"{len(WRITTEN)} sheets; {n} probes against the solids: OK")
+    assert not OFFGRID, f"dimensions off the 1/8 in grid: {sorted(set(OFFGRID))}"

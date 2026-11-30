@@ -38,8 +38,6 @@ STEPS = [
      f"edge-grain faces, glue lines on the side faces (front and back show face grain). Chamfer the three outside "
      f"vertical edges {inch(CHAMFER)}, full length; the inside corner stays square; no grooves, the panels butt the posts. "
      f"No notch: the rear posts stand {inch(YB0)} off the back wall, {inch(BB_CLEAR)} clear of the baseboard and shoe. "
-     f"Drill the front posts' Blum runner screw hole on the inner face, "
-     f"{inch(UM_SCREW_Y[0] + RUNNER_SETBACK)} behind the front face. "
      f"Before any glue-up, drill every Kreg pocket for 3/4 stock: ends {inch(END_PH_Z[0] - PANEL_Z0)} and "
      f"{inch(END_PH_Z[1] - PANEL_Z0)} up at both vertical edges, back {inch(BACK_PH_Z[0] - PANEL_Z0)} and "
      f"{inch(BACK_PH_Z[1] - PANEL_Z0)} up at both ends, partition {inch(PART_PH_Z[0] - PART_Z0)} and "
@@ -48,17 +46,18 @@ STEPS = [
      "partition near the front."),
     ("step-02", "End assemblies",
      ("end_", "strip_"),
-     f"Clamp a {inch(SETBACK)} spacer to each post face so the end panel's outer face lands {inch(SETBACK)} behind it, "
+     f"Set a combination square to {inch(PANEL_FACE)} and stand each end panel with its INSIDE face {inch(PANEL_FACE)} in from the "
+     f"posts' outer faces (its outer face lands about 1/2 back; do not measure that), "
      f"then glue and pocket-screw each end to its front and rear post ({inch(PH_SCREW)} fine-thread screws), top edge "
      f"flush with the post tops, show face out, pockets inside. Check that each end is square and both posts stand "
      f"plumb before the glue sets. Then glue the {inch(STRIP_T)} maple spacer strip to the end's inside face between "
-     f"the posts, its bottom edge {inch(BOT_Z1 - PANEL_Z0)} above the panel's bottom edge (where the case bottom's top "
-     f"face will be) and its face flush with the posts' inner faces, and drive {len(STRIP_SCREW_Y)} #8 x 1-1/2 screws "
+     f"the posts, its bottom edge one thickness of the bottom's plywood above the panel's bottom edge (set it on an offcut "
+     f"of that plywood) and its face flush with the posts' inner faces, and drive {len(STRIP_SCREW_Y)} #8 x 1-1/2 screws "
      f"through it into the end."),
     ("step-03", "Back and cleat",
      ("back", "cleat"),
-     f"Join the two end assemblies with the 3/4 back between the rear posts' inner faces, the same {inch(SETBACK)} spacer "
-     f"behind it, top edge flush, glued and pocket-screwed from inside (pockets above runner height): with "
+     f"Join the two end assemblies with the 3/4 back between the rear posts' inner faces, its INSIDE face {inch(PANEL_FACE)} in from "
+     f"the posts' rear faces (the same square setting), top edge flush, glued and pocket-screwed from inside (pockets above runner height): with "
      f"no wall screws it is what keeps the case square. Glue the cleat inside along the back's top edge between the rear "
      f"posts, over nothing (the back's pockets stop below it), and screw it from the inside (#8 x 1, countersunk, "
      f"nothing through the back)."),
@@ -79,7 +78,7 @@ STEPS = [
      f"All four runners mount the frameless way, #6 x 5/8: on the post side the first front screw goes into the post's "
      f"inner face and the rest into the spacer strip (the second front hole falls on the post / strip joint, leave it "
      f"empty); on the partition side into the partition. All four level on the case bottom, fronts "
-     f"{inch(UM_FRONT_GAP)} behind the fronts' back-face line. No rear brackets."),
+     f"on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the post faces (check Blum's sheet for the setback). No rear brackets."),
     ("step-07", "Drawer boxes",
      ("dside_", "dfront_", "dback_", "dbot_"),
      f"Glue each 1/2 Baltic birch box up around its bottom, {inch(BOX_H)} in tall: front and back in the side rabbets, bottom in "
@@ -88,11 +87,11 @@ STEPS = [
      "locking devices under the bottom at the front corners with #6 x 1/2 screws and set the boxes on the runners."),
     ("step-08", "Fronts and pulls",
      ("stile_", "rail_", "panel_", "pull_"),
-     f"Glue up each 1/2 plywood panel in its poplar frame, back faces flush so the panel sits {inch(FACE_T - PANEL_T)} below "
-     f"the frame (groove every piece first, then cut the tongues and tenons to fit). Prime and paint the fronts and "
-     f"the ends white. Hang the fronts between the front posts: {inch(GAP)} to each post, {inch(GAP)} between them, "
+     f"Glue up each 1/2 plywood panel in its poplar frame, the panel's face {inch(GROOVE_WALL)} below "
+     f"the frame's (the groove is centered in the 3/4 poplar; groove every piece first, then cut the tongues and tenons to fit). Prime and paint the fronts and "
+     f"the ends white. Hang the fronts between the front posts: {inch(GAP)} to each post, {inch(GAP_MID)} between them, "
      f"{inch(GAP)} under the top, bottoms flush with the case underside, faces {inch(FRONT_SETBACK)} behind the post "
-     f"faces. With the box on its runners, set each front with {inch(GAP)} spacers, clamp, then glue it to the box front "
+     f"faces. With the box on its runners, set each front with {inch(GAP)} spacers at the post and under the top, clamp, then glue it to the box front "
      f"and drive {BRAD_N} 18 ga {inch(BRAD_L)} in brads from inside the box into the top rail and stiles only (never the "
      "panel: a brad that long comes through its face). Glue leaves no adjustment, so dry-fit the reveals first. Center the pulls."),
     ("step-09", "Top",

@@ -7,7 +7,7 @@ part PNGs and images/hero.png. The page starts with a full image of the
 bench from the CAD viewer (Brian, 2026-09-28: always), then a case section
 and a drawer section, each grouped by material in cutting order, then the
 hardware and the build notes; every row
-shows inches to the nearest 1/32 (no metric: Brian, 2026-09-28), the
+shows inches, every cut on the 1/8 in (Brian 2026-11-29: no 32nds, no 16ths; no metric: Brian, 2026-09-28), the
 machining notes, its shop drawing (tap to zoom), and a tick box (per
 device, localStorage). Missing images (hero, nook picture, assembly
 captures) are warnings, not errors, so the page can be built before the
@@ -70,17 +70,17 @@ MOVED = [
               f"{fi(M.X1 - M.X0)} in apart; no notch, the rear posts stand {fi(M.YB0)} in off the back wall, "
               f"{fi(M.BB_CLEAR)} in clear of the baseboard and shoe"),
     ("Case joints", "glue and Kreg pocket screws throughout (Brian 2026-11-20): the ends and the back butt the posts, "
-                    f"{fi(M.SETBACK)} in behind the post faces, pocket-screwed from inside; the bottom butts the ends and the "
+                    f"inside faces {fi(M.PANEL_FACE)} in from the posts' outer faces, pocket-screwed from inside; the bottom butts the ends and the "
                     "back, pocket-screwed from underneath; the partition stands on the bottom and is pocket-screwed to the "
                     "back. No grooves, notches, rabbets or dado; the back is 3/4 in now (was 1/2)"),
     ("Clear floor under the case", f"{fi(M.CLEAR)} in (the tallest current Roomba is under 4 in); only the posts reach the floor"),
     ("Top", f"{fi(M.TOP_W)} x {fi(M.TOP_D)} in, {fi(M.SIDE_AIR)} in of air to each side wall, rear edge {fi(M.WALL_GAP)} in off the "
             f"back wall; overhangs the posts {fi(M.END_OVERHANG)} in at the ends, {fi(M.OVERHANG)} in at the front and "
             f"{fi(M.REAR_OVERHANG)} in at the back (was 66 x 24-5/8, wall to wall)"),
-    ("Drawer fronts", f"{fi(M.FRONT_W)} x {fi(M.FRONT_H)} in between the front posts (were 31-3/32 x 10-1/8)"),
-    ("Drawer box", f"{fi(M.BOX_W)} x {fi(M.BOX_H)} x {fi(M.BOX_D)} in, {fi(M.BOX_H - M.UM_RECESS - M.T12)} in inside (was 8-1/2 in tall)"),
-    ("Runner depth", f"{M.CASE_D - M.BACK_Y1:.1f} mm from the fronts' back faces to the back's inside face against Blum's "
-                     f"{M.UM_MIN_DEPTH:.0f} for the {fi(M.SLIDE_LEN)} in runner; on the post side the runner screws to a "
+    ("Drawer fronts", f"{fi(M.FRONT_W)} x {fi(M.FRONT_H)} in between the front posts, {fi(M.GAP)} in to each post and under the top, {fi(M.GAP_MID)} in between the two"),
+    ("Drawer box", f"{fi(M.BOX_IN_W)} in wide inside ({fi(M.END_LEN)} in front and back in 1/4 in rabbets), {fi(M.BOX_H)} in tall, {fi(M.BOX_D)} in deep"),
+    ("Runner depth", f"{fi(M.CASE_D - M.BACK_Y1)} in from the fronts' back faces to the back's inside face; Blum needs just under 19 in "
+                     f"for the {fi(M.SLIDE_LEN)} in runner; on the post side the runner screws to a "
                      f"{fi(M.STRIP_T)} in maple spacer strip on the end panel, flush with the posts' inner faces (Brian "
                      "2026-11-29), so no Blum rear brackets"),
     ("Overall", f"{fi(M.TOP_W)} x {fi(M.TOP_D)} x {fi(M.SEAT_Z + M.CUSHION_H)} in with the cushion; wood top at {fi(M.SEAT_Z)} in, "
@@ -119,7 +119,9 @@ def load_rows():
 
 
 def dims(r):
-    return " x ".join(inch_frac(r[k], 32) for k in ("thickness_mm", "width_mm", "length_mm"))
+    # sheet goods are bought to thickness, not cut: show the stock, not 23/32 or 15/32 (Brian 2026-11-29: no 32nds)
+    t = {"3/4 birch ply": "3/4 ply", "1/2 Baltic birch": "1/2 ply", "1/2 paint-grade ply": "1/2 ply"}.get(r["material"]) or inch_frac(r["thickness_mm"], 32)
+    return " x ".join([t] + [inch_frac(r[k], 32) for k in ("width_mm", "length_mm")])
 
 
 def part_li(r):
@@ -368,15 +370,15 @@ PAGE = """<title>Freestanding Bench Cut List</title>
     <p class="eyebrow">Freestanding bench &middot; {top_w} x {top_d} in &middot; {clear} in clear floor</p>
     <h1>Freestanding Bench Cut List</h1>
     <p>The client's change of 2026-10-26: the bench is now a freestanding piece with {clear} in of clear floor under it for the robot vacuum. The alcove's baseboard stays: the top slides in {air} in off each side wall and {wall_gap} in off the back wall, and the posts stand inside it, the rear pair {post_wall} in off the back wall, clear of the baseboard with no notch (Brian, 2026-11-01). Kept from the built-in: all-white frame-and-panel fronts with brass pulls, the solid maple top at {seat} in (seat {seat_c} in with the cushion), two drawers on Blum 563H undermounts (18 in now: standing the posts off the baseboard is what the case depth paid for), 1/2 in Baltic birch boxes, Osmo Natural on the bare maple.</p>
-    <p>The base is decided: on 2026-10-26 Brian picked A of five leg options drawn from the drawer bench's legs. It is built the way that bench is: four proud {post} in square soft maple corner posts, floor to the underside of the top, {chamfer} in chamfers on the three outside vertical edges, the painted ends and the back butted to the posts {setback} in behind the post faces and pocket-screwed from inside (Brian swapped the drawer bench's stopped grooves for Kreg pocket screws on 2026-11-20), the drawer fronts running between the front posts {front_setback} in behind their faces. The earlier version on short legs under a box is superseded; the {options} records the pick. Drawers are {box_h} in tall instead of 8-1/2 (the {clear} in of floor come out of the drawers); no plinth, no scribe strips, no wall screws. The built-in design stays on <a href="{built_in}">its own shop page</a> in case the client goes back.</p>
-    <p>{total} pieces: the case first, then the drawers, each grouped by material in cutting order. Inches to the nearest 1/32. Every part has a shop drawing with its pocket holes, grooves, rabbets, notches and bores located from the blank's own edges.<span class="screen-only"> Tap a drawing to zoom. Tap a row to tick it off; ticks stay on this phone only.</span></p>
+    <p>The base is decided: on 2026-10-26 Brian picked A of five leg options drawn from the drawer bench's legs. It is built the way that bench is: four proud {post} in square soft maple corner posts, floor to the underside of the top, {chamfer} in chamfers on the three outside vertical edges, the painted ends and the back butted to the posts about 1/2 in behind the post faces and pocket-screwed from inside (Brian swapped the drawer bench's stopped grooves for Kreg pocket screws on 2026-11-20), the drawer fronts running between the front posts {front_setback} in behind their faces. The earlier version on short legs under a box is superseded; the {options} records the pick. Drawers are {box_h} in tall instead of 8-1/2 (the {clear} in of floor come out of the drawers); no plinth, no scribe strips, no wall screws. The built-in design stays on <a href="{built_in}">its own shop page</a> in case the client goes back.</p>
+    <p>{total} pieces: the case first, then the drawers, each grouped by material in cutting order. Every cut is on the 1/8 in: no 32nds, no 16ths. Sheet thickness is the stock as bought. Every part has a shop drawing with its pocket holes, grooves, rabbets, notches and bores located from the blank's own edges.<span class="screen-only"> Tap a drawing to zoom. Tap a row to tick it off; ticks stay on this phone only.</span></p>
     <div class="status"><span class="count" id="count"></span><button class="reset" id="reset" type="button">Clear ticks</button></div>
   </header>
   {nook}
 
   <div class="moved"><h2>Numbers that moved</h2><ul>{moved}</ul></div>
 
-  <div class="flag"><b>Measure the alcove at the floor, 16 in and 36 in, at the back wall and the pilaster faces, before cutting.</b> The piece is {top_w} in wide; if the opening is under {min_open} in anywhere, narrow the top. The baseboard stays: the rear posts stand {post_wall} in off the back wall with {bb_clear} in to spare over a {bb_t} in baseboard and shoe, so measure how far they stand off the wall; the posts have no notch. The low receptacle seen in the photo ends up behind the case; nothing can stay plugged into it. Scrap-test the Blum hook bore in the 1/2 drawer backs (a 2 mm skin).</div>
+  <div class="flag"><b>Measure the alcove at the floor, 16 in and 36 in, at the back wall and the pilaster faces, before cutting.</b> The piece is {top_w} in wide; if the opening is under {min_open} in anywhere, narrow the top. The baseboard stays: the rear posts stand {post_wall} in off the back wall with {bb_clear} in to spare over a {bb_t} in baseboard and shoe, so measure how far they stand off the wall; the posts have no notch. The low receptacle seen in the photo ends up behind the case; nothing can stay plugged into it. Scrap-test the Blum hook bore in the 1/2 drawer backs (it leaves only a thin skin).</div>
 
   <div class="big">
     <h2>Lumber to buy<small>1x6 x 8 ft maple boards and full 4 x 8 sheets</small></h2>
