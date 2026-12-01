@@ -133,14 +133,12 @@ def chord_rows():
 
 
 def chord_text():
-    x0, x1, z0, z1, _, _, rows = chord_rows()
-    dmax, omax = max(rows, key=lambda t: t[1])
+    x0, x1, z0, z1, _, _, _ = chord_rows()
     return (f"<p><b>Easier: offsets from a straight line.</b> Mark the curve's two ends on the blank: at the "
             f"nose, {frac(z0)} in up the front edge; at the lip, {frac(x1 - x0)} in back from the nose and "
             f"{frac(z1)} in up. Join them with a straight edge. Square pencil lines up from the bottom edge every "
             f"4 in from the nose, measure straight down each one from the line by the orange number, then bend a "
-            f"thin strip through the points and draw along it. The deepest point is {frac(omax)} in below the "
-            f"line, {frac(dmax)} in from the nose.</p>")
+            f"thin strip through the points and draw along it.</p>")
 
 
 def chord_offsets():
@@ -169,6 +167,65 @@ def chord_offsets():
     body = "".join(f"<td>{frac(off)}</td>" for _, off in rows)
     return ("\n".join(o) + f'<div class="scroll"><table><tr><th>From the nose (in)</th>{head}</tr>'
             f'<tr><th>Down from the line (in)</th>{body}</tr></table></div>')
+
+
+def apex():
+    """Deepest point of the arc below the straight line joining its ends:
+    square to the line at its midpoint (a circle's sagitta)."""
+    x0, x1, z0, z1, z, _, _ = chord_rows()
+    dx, dz = x1 - x0, z1 - z0
+    c = math.hypot(dx, dz)
+    ux, uz = dx / c, dz / c
+    nx, nz = uz, -ux                                # square to the line, toward the curve
+    sag = r.R - math.sqrt(r.R ** 2 - (c / 2) ** 2)
+    mx, mz = x0 + dx / 2, z0 + dz / 2
+    ax, az = mx + sag * nx, mz + sag * nz
+    assert abs(math.hypot(ax, az - r.R) - r.R) < 1e-6, "apex not on the arc"
+    return dict(x0=x0, x1=x1, z0=z0, z1=z1, c=c, half=c / 2, sag=sag, ux=ux, uz=uz, nx=nx, nz=nz,
+                mx=mx, mz=mz, ax=ax, az=az, deg=math.degrees(math.atan2(dz, dx)))
+
+
+def apex_text():
+    a = apex()
+    return (f"<p><b>Three points for a flexible strip.</b> Draw the straight line between the curve's two ends "
+            f"as above; it is {frac(a['c'])} in long. Mark its middle, {frac(a['half'])} in from either end. "
+            f"From that mark, square off the line toward the bottom edge and measure {frac(a['sag'])} in: that "
+            f"is the apex, the deepest point of the arc. Bend the strip through the nose end, the apex and the "
+            f"lip end, and check it against the 4 in offsets above.</p>")
+
+
+def apex_drawing():
+    a = apex()
+    S, padl, top = 20.0, 9.0, 14.0
+    W, H = (padl + (a["x1"] - a["x0"]) + 4) * S, (top + 1.5) * S
+    X = lambda x: (padl + x - a["x0"]) * S                 # noqa: E731
+    Y = lambda h: (top - h) * S                            # noqa: E731
+    x0, z0, x1, z1 = a["x0"], a["z0"], a["x1"], a["z1"]
+    o = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Apex of the arc from the straight line">',
+         f'<path class="part" d="{path(r.side_pts, X, Y)}"/>',
+         f'<line class="dim" style="stroke-dasharray:8 5;stroke-width:1.6" x1="{X(x0):.1f}" y1="{Y(z0):.1f}" '
+         f'x2="{X(x1):.1f}" y2="{Y(z1):.1f}"/>',
+         f'<line class="mark" style="stroke-width:2.2" x1="{X(a["mx"]):.1f}" y1="{Y(a["mz"]):.1f}" '
+         f'x2="{X(a["ax"]):.1f}" y2="{Y(a["az"]):.1f}"/>']
+    for px, pz in ((x0, z0), (a["ax"], a["az"]), (x1, z1)):
+        o.append(f'<circle cx="{X(px):.1f}" cy="{Y(pz):.1f}" r="5" fill="var(--fly)"/>')
+    # dimension along the line, offset 1.3 in above it: nose end to the middle
+    off = 1.3
+    p0 = (x0 - off * a["nx"], z0 - off * a["nz"])
+    p1 = (a["mx"] - off * a["nx"], a["mz"] - off * a["nz"])
+    o.append(f'<line class="dim" x1="{X(p0[0]):.1f}" y1="{Y(p0[1]):.1f}" x2="{X(p1[0]):.1f}" y2="{Y(p1[1]):.1f}"/>')
+    for (qx, qz), (bx, bz) in ((p0, (x0, z0)), (p1, (a["mx"], a["mz"]))):
+        o.append(f'<line class="dim" x1="{X(qx):.1f}" y1="{Y(qz):.1f}" x2="{X(bx):.1f}" y2="{Y(bz):.1f}"/>')
+    tx, tz = (p0[0] + p1[0]) / 2 - 0.3 * a["nx"], (p0[1] + p1[1]) / 2 - 0.3 * a["nz"]
+    o.append(f'<text class="dimt" text-anchor="middle" transform="translate({X(tx):.1f},{Y(tz):.1f}) '
+             f'rotate({-a["deg"]:.1f})">{frac(a["half"])} in along the line (the middle)</text>')
+    o.append(f'<text class="markt" x="{X(a["ax"]) + 10:.1f}" y="{Y(a["az"]) + 22:.1f}">apex: {frac(a["sag"])} in, '
+             f'square to the line</text>')
+    o.append(f'<text class="lbl" x="{X(x0) - 8:.1f}" y="{Y(z0) + 4:.1f}" text-anchor="end">nose end, {frac(z0)} up</text>')
+    o.append(f'<text class="lbl" x="{X(x1) - 4:.1f}" y="{Y(z1) - 12:.1f}" text-anchor="end">'
+             f'lip end, {frac(z1)} up</text>')
+    o.append("</svg>")
+    return "\n".join(o)
 
 
 def main():
@@ -206,6 +263,8 @@ def main():
   {offsets()}
   {chord_text()}
   {chord_offsets()}
+  {apex_text()}
+  {apex_drawing()}
   <p><b>Back corner:</b> from the lip, cut down to a point {frac(r.SIDE_END_X - r.LIP_X)} in back and
   {frac(r.LIP_H - r.rake_drop)} in up from the bottom, so the last rib is fully covered.</p>
   <p><b>Orange marks:</b> the center of each cross piece, measured along the curve from the lip with a

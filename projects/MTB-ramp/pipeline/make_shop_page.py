@@ -145,6 +145,8 @@ in inches. {date.today().isoformat()}. <a class="pdf" href="cutlist.pdf">PDF</a>
   {pp.offsets()}
   {pp.chord_text()}
   {pp.chord_offsets()}
+  {pp.apex_text()}
+  {pp.apex_drawing()}
   <p>Back corner: from the lip, cut down to a point {frac(r.SIDE_END_X - r.LIP_X)} in back and
   {frac(r.LIP_H - r.rake_drop)} in up from the bottom.</p>
 </section>
