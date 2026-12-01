@@ -1,0 +1,12 @@
+qty,part,thickness_mm,width_mm,length_mm,material,notes
+1,deck,8.7,603.3,1212.9,11/32 ply (your 2 ft x 4 ft sheet),"no cuts: the whole sheet, bent along its length"
+2,runner,38.1,88.9,685.8,2x4,"flat on the ground outside each side, 9-1/2 in past the back"
+6,rib,38.1,88.9,565.2,2x4,"five on edge, one on the flat; length = deck width less two sides, measure"
+2,side,19.1,295.3,901.7,3/4 ply,"blank size; top edge cut to the 8 ft curve, back corner raked (see the side drawing). Cut both from one stacked pair"
+1,nose_cleat,19.1,38.1,565.2,3/4 ply,"from the side offcut; length = deck width less two sides, measure"
+60,"deck screws, #8 x 1-5/8 in exterior",,,,hardware,"deck to ribs and sides, countersunk"
+6,"deck screws, #8 x 1 in exterior",,,,hardware,deck to the nose cleat
+40,"screws, #8 x 2-1/2 in exterior",,,,hardware,"sides into rib ends (two per end), sides into runners"
+1,exterior wood glue,,,,hardware,rib ends and runners
+1,rubber strip (old inner tube),,,,hardware,glued under runners and sides so it cannot slide
+1,exterior paint or sealer,,,,finish,all faces and edges; grit in the deck coat

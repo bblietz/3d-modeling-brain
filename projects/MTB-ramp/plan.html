@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kicker ramp plan</title><style>
+:root{--bg:#f6f4ef;--ink:#1f2328;--mute:#5d6570;--card:#fff;--line:#d9d4c8;
+--wood:#e3c08a;--woodline:#8a6a3a;--rib:#c79a5b;--deck:#3b2a14;--accent:#0a6b5c;--fly:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e8e6e1;--mute:#a0a7b0;
+--card:#1e2125;--line:#33383f;--wood:#6b5330;--woodline:#c9a56b;--rib:#8a6a3a;
+--deck:#f0d9b0;--accent:#4fd1b8;--fly:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:0}
+p{margin:8px 0}
+.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:16px;margin:18px 0}
+.card.rec{border:2px solid var(--accent)}
+.head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.key{font-weight:700;color:var(--accent)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.nums b{font-size:1.1rem}
+.nums span{color:var(--mute);font-size:.9rem;display:block}
+svg{width:100%;height:auto;display:block;margin-top:8px}
+.ground{stroke:var(--mute);stroke-width:2}
+.side{fill:var(--wood);stroke:var(--woodline);stroke-width:1.5}
+.rib{fill:var(--rib);stroke:var(--woodline);stroke-width:1}
+.deck{fill:none;stroke:var(--deck);stroke-width:4;stroke-linecap:round}
+.flight{fill:none;stroke:var(--fly);stroke-width:2;stroke-dasharray:7 6}
+.wheel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.frame{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dim{stroke:var(--accent);stroke-width:1.5}
+.dimt{fill:var(--accent);font-size:15px;font-weight:600}
+.lbl{fill:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+
+.part{fill:var(--wood);stroke:var(--woodline);stroke-width:1.5}
+.ribo{fill:var(--rib);stroke:var(--woodline);stroke-width:1.2}
+.run{fill:none;stroke:var(--woodline);stroke-width:1.5;stroke-dasharray:6 4}
+.waste{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4}
+.mark{stroke:var(--fly);stroke-width:1.5}
+.markt{fill:var(--fly);font-size:13px;font-weight:600}
+ol{padding-left:22px}li{margin:6px 0}
+</style></head><body><main>
+<h1>Kicker ramp: the design</h1>
+<p class="sub">Option B, built around your 2 ft x 4 ft sheet of 11/32 in plywood. Drawn from the CAD model.</p>
+<section class="card">
+  <div class="nums">
+    <div><b>11-7/8 in</b><span>lip height</span></div>
+    <div><b>28 degrees</b><span>takeoff angle</span></div>
+    <div><b>57 x 30-3/4 x 11-7/8 in</b><span>overall, with runners</span></div>
+    <div><b>about 29 lb</b><span>estimated weight</span></div>
+  </div>
+  <svg viewBox="0 0 1050 345" role="img" aria-label="Side view of the ramp">
+<line class="ground" x1="0" y1="255.0" x2="1050" y2="255.0"/>
+<path class="part" d="M240.0,243.7 L251.0,242.3 L262.1,240.7 L273.1,239.1 L284.1,237.5 L295.1,235.7 L306.1,233.8 L317.1,231.9 L328.0,229.8 L339.0,227.7 L349.9,225.5 L360.8,223.2 L371.7,220.9 L382.6,218.4 L393.4,215.9 L404.2,213.2 L415.1,210.5 L425.8,207.8 L436.6,204.9 L447.3,201.9 L458.1,198.9 L468.8,195.8 L479.4,192.6 L490.1,189.3 L500.7,185.9 L511.3,182.5 L521.9,178.9 L532.4,175.3 L542.9,171.6 L553.4,167.8 L563.9,164.0 L574.3,160.0 L584.7,156.0 L595.0,151.9 L605.4,147.7 L615.7,143.5 L625.9,139.1 L636.1,134.7 L646.3,130.2 L656.5,125.6 L666.6,121.0 L676.7,116.3 L686.8,111.4 L696.8,106.6 L706.7,101.6 L716.7,96.6 L726.6,91.4 L736.4,86.2 L746.2,81.0 L772.5,129.4 L772.5,255.0 L240.0,255.0 Z"/>
+<path class="ribo" d="M726.4,91.6 L746.3,81.0 L770.9,127.4 L751.1,137.9 Z"/>
+<path class="ribo" d="M657.3,125.3 L677.7,115.8 L699.9,163.4 L679.5,172.9 Z"/>
+<path class="ribo" d="M586.6,155.3 L607.4,146.9 L627.0,195.6 L606.1,204.0 Z"/>
+<path class="ribo" d="M514.3,181.5 L535.6,174.2 L552.5,223.9 L531.3,231.2 Z"/>
+<path class="ribo" d="M440.7,203.8 L462.4,197.7 L476.7,248.2 L455.0,254.3 Z"/>
+<path class="ribo" d="M329.4,229.8 L380.8,219.1 L385.4,241.1 L334.0,251.8 Z"/>
+<path class="ribo" d="M242.3,243.5 L264.6,240.4 L266.1,251.6 L243.8,254.6 Z"/>
+<path class="run" d="M510.0,255.0 L915.0,255.0 L915.0,232.5 L510.0,232.5 Z"/>
+<path class="deck" style="stroke-width:4.8;stroke-linecap:butt" d="M60.0,252.6 L71.9,252.5 L83.8,252.4 L95.7,252.1 L107.7,251.8 L119.6,251.4 L131.5,250.8 L143.4,250.2 L155.3,249.4 L167.2,248.6 L179.0,247.6 L190.9,246.6 L202.8,245.5 L214.6,244.2 L226.5,242.9 L238.3,241.5 L250.1,240.0 L261.9,238.3 L273.7,236.6 L285.5,234.8 L297.3,232.9 L309.0,230.9 L320.7,228.7 L332.4,226.5 L344.1,224.2 L355.8,221.8 L367.5,219.3 L379.1,216.7 L390.7,214.0 L402.3,211.2 L413.9,208.4 L425.4,205.4 L436.9,202.3 L448.4,199.1 L459.9,195.9 L471.3,192.5 L482.7,189.0 L494.1,185.5 L505.4,181.8 L516.7,178.1 L528.0,174.3 L539.3,170.3 L550.5,166.3 L561.7,162.2 L572.8,158.0 L583.9,153.7 L595.0,149.3 L606.1,144.8 L617.1,140.3 L628.0,135.6 L639.0,130.8 L649.8,126.0 L660.7,121.1 L671.5,116.0 L682.3,110.9 L693.0,105.7 L703.7,100.4 L714.3,95.1 L724.9,89.6 L735.4,84.0 L745.9,78.4"/>
+<line class="dim" x1="60.0" y1="285.0" x2="915.0" y2="285.0"/><line class="dim" x1="60.0" y1="280.0" x2="60.0" y2="290.0"/><line class="dim" x1="915.0" y1="280.0" x2="915.0" y2="290.0"/><text class="dimt" x="487.5" y="301.0" text-anchor="middle">57 in overall</text>
+<line class="dim" x1="60.0" y1="317.0" x2="240.0" y2="317.0"/><line class="dim" x1="60.0" y1="312.0" x2="60.0" y2="322.0"/><line class="dim" x1="240.0" y1="312.0" x2="240.0" y2="322.0"/><text class="dimt" x="150.0" y="333.0" text-anchor="middle">12 in tongue</text>
+<line class="dim" x1="772.5" y1="317.0" x2="915.0" y2="317.0"/><line class="dim" x1="772.5" y1="312.0" x2="772.5" y2="322.0"/><line class="dim" x1="915.0" y1="312.0" x2="915.0" y2="322.0"/><text class="dimt" x="843.8" y="333.0" text-anchor="middle">9-1/2 in tail</text>
+<line class="dim" x1="937.0" y1="255.0" x2="937.0" y2="76.7"/><line class="dim" x1="932.0" y1="255.0" x2="942.0" y2="255.0"/><line class="dim" x1="932.0" y1="76.7" x2="942.0" y2="76.7"/><text class="dimt" x="944.0" y="170.9" text-anchor="start">11-7/8 in</text>
+<text class="lbl" x="360.0" y="142.5">deck: your 11/32 in sheet</text>
+<text class="lbl" x="795.0" y="207.0">runner (outside)</text>
+<text class="lbl" x="90.0" y="222.0">front of the deck rests on the ground</text>
+</svg>
+  <p>The deck is the whole sheet, uncut. Two 3/4 in plywood sides carry seven cross pieces; the deck
+  never spans more than 4-3/8 in between them. The first 12 in of the deck is a
+  tongue that rests on the ground, so there is no thin wooden point to break off.</p>
+  <p>Two 2x4 runners lie flat outside the sides and stick out behind. They are there because a wheel
+  on the lip pushes down and back along a line that lands about 4-3/4 in behind
+  the sides; without the runners the ramp would flip backward. The runners reach
+  4-3/4 in past that point.</p>
+</section>
+<section class="card">
+  <h2>Side blank: cut two, 35-1/2 x 11-5/8 in, from 3/4 in plywood</h2>
+  <svg viewBox="0 0 990 410" role="img" aria-label="Side blank layout">
+<path class="waste" d="M140.0,310.0 L850.0,310.0 L850.0,77.5 L140.0,77.5 Z"/>
+<path class="part" d="M140.0,294.9 L154.7,293.0 L169.5,291.0 L184.2,288.9 L198.8,286.6 L213.5,284.2 L228.1,281.7 L242.8,279.2 L257.4,276.4 L272.0,273.6 L286.5,270.7 L301.1,267.6 L315.6,264.5 L330.1,261.2 L344.5,257.8 L359.0,254.3 L373.4,250.7 L387.8,247.0 L402.1,243.2 L416.5,239.2 L430.8,235.2 L445.0,231.0 L459.2,226.7 L473.4,222.4 L487.6,217.9 L501.7,213.3 L515.8,208.6 L529.9,203.7 L543.9,198.8 L557.9,193.8 L571.8,188.6 L585.7,183.4 L599.6,178.0 L613.4,172.6 L627.1,167.0 L640.9,161.3 L654.6,155.5 L668.2,149.6 L681.8,143.6 L695.3,137.5 L708.8,131.3 L722.3,125.0 L735.7,118.6 L749.0,112.1 L762.3,105.5 L775.6,98.7 L788.8,91.9 L801.9,85.0 L815.0,77.9 L850.0,142.5 L850.0,310.0 L140.0,310.0 Z"/>
+<line class="dim" x1="140.0" y1="338.0" x2="850.0" y2="338.0"/><line class="dim" x1="140.0" y1="333.0" x2="140.0" y2="343.0"/><line class="dim" x1="850.0" y1="333.0" x2="850.0" y2="343.0"/><text class="dimt" x="495.0" y="354.0" text-anchor="middle">35-1/2 in</text>
+<line class="dim" x1="910.0" y1="310.0" x2="910.0" y2="77.5"/><line class="dim" x1="905.0" y1="310.0" x2="915.0" y2="310.0"/><line class="dim" x1="905.0" y1="77.5" x2="915.0" y2="77.5"/><text class="dimt" x="917.0" y="198.8" text-anchor="start">11-5/8 in</text>
+<line class="dim" x1="868.0" y1="310.0" x2="868.0" y2="142.5"/><line class="dim" x1="863.0" y1="310.0" x2="873.0" y2="310.0"/><line class="dim" x1="863.0" y1="142.5" x2="873.0" y2="142.5"/><text class="dimt" x="875.0" y="231.3" text-anchor="start">8-3/8</text>
+<line class="dim" x1="124.0" y1="310.0" x2="124.0" y2="295.0"/><line class="dim" x1="119.0" y1="310.0" x2="129.0" y2="310.0"/><line class="dim" x1="119.0" y1="295.0" x2="129.0" y2="295.0"/><text class="dimt" x="117.0" y="307.5" text-anchor="end">3/4 in</text>
+<line class="dim" x1="815.0" y1="61.5" x2="850.0" y2="61.5"/><line class="dim" x1="815.0" y1="56.5" x2="815.0" y2="66.5"/><line class="dim" x1="850.0" y1="56.5" x2="850.0" y2="66.5"/><text class="dimt" x="832.5" y="55.5" text-anchor="middle">1-3/4 in</text>
+<line class="mark" x1="801.8" y1="85.0" x2="813.1" y2="106.2"/>
+<text class="markt" x="793.8" y="71.0" text-anchor="end">3/4</text>
+<line class="mark" x1="710.1" y1="130.8" x2="720.2" y2="152.5"/>
+<text class="markt" x="702.1" y="116.8" text-anchor="end">5-7/8</text>
+<line class="mark" x1="616.0" y1="171.5" x2="625.0" y2="193.8"/>
+<text class="markt" x="608.0" y="157.5" text-anchor="end">11</text>
+<line class="mark" x1="519.9" y1="207.2" x2="527.7" y2="229.9"/>
+<text class="markt" x="511.9" y="193.2" text-anchor="end">16-1/8</text>
+<line class="mark" x1="422.1" y1="237.7" x2="428.6" y2="260.8"/>
+<text class="markt" x="414.1" y="223.7" text-anchor="end">21-1/4</text>
+<line class="mark" x1="293.4" y1="269.3" x2="298.4" y2="292.7"/>
+<text class="markt" x="285.4" y="255.3" text-anchor="end">27-7/8</text>
+<line class="mark" x1="158.0" y1="292.6" x2="161.2" y2="316.4"/>
+<text class="markt" x="150.0" y="278.6" text-anchor="end">34-3/4</text>
+<text class="lbl" x="180.0" y="109.5">offcut: the nose cleat comes out of here</text>
+</svg>
+  <p><b>Curve:</b> an 8 ft radius. Easiest with a trammel: a strip of wood with a nail and a pencil
+  hole 96 in apart. Put the nail 96 in straight above the bottom edge line, at a point
+  12 in in front of the nose, and swing the pencil across the blank. Or plot these heights
+  above the bottom edge and join them with a bent strip:</p>
+  <div class="scroll"><table><tr><th>From the nose (in)</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th><th>32</th><th>33-3/4 (lip)</th></tr><tr><th>Curve height (in)</th><td>3/4</td><td>1-3/8</td><td>2-1/8</td><td>3</td><td>4-1/8</td><td>5-1/2</td><td>7</td><td>8-3/4</td><td>10-5/8</td><td>11-5/8</td></tr></table></div>
+  <p><b>Back corner:</b> from the lip, cut down to a point 1-3/4 in back and
+  8-3/8 in up from the bottom, so the last rib is fully covered.</p>
+  <p><b>Orange marks:</b> the center of each cross piece, measured along the curve from the lip with a
+  tape bent to the edge. The five nearest the lip are 2x4s on edge, the next is a 2x4 on the flat, the
+  last is the 3/4 in plywood cleat. Each one sits square to the curve with its top flush with it.</p>
+</section>
+<section class="card">
+  <h2>How it goes together</h2>
+  <ol>
+    <li>Cut the two side blanks, screw them together face to face, cut the curve and the back corner
+    through both at once, and sand the curve fair. Mark the cross piece centers on both.</li>
+    <li>Cut six 2x4 ribs and the plywood cleat to the deck width less the two sides (about 22-1/4 in;
+    measure your sheet and your plywood). Cut two 27 in runners.</li>
+    <li>Glue and screw the cross pieces between the sides, tops flush with the curve: two 2-1/2 in
+    screws through the side into each end, pilot holes first.</li>
+    <li>Glue and screw a runner flat against the outside of each side, flush with the ground, starting
+    17-1/2 in forward of the back edge. Drive the 2-1/2 in screws from inside, between the ribs.</li>
+    <li>Lay the sheet on with its back edge at the lip. Screw it down starting at the lip and working
+    toward the nose, one cross piece at a time, so the bend goes in gradually: 1-5/8 in screws every
+    6 in, countersunk, and 1 in screws into the cleat. Run a row into each side edge as well, from the lip down to the 2x4 on the flat; below that the side
+    is too low to take a screw.</li>
+    <li>Sand a long bevel on the top front edge of the deck. Paint or seal every face and edge; add
+    grit to the deck coat. Glue rubber under the runners and sides so it cannot slide on pavement.</li>
+  </ol>
+</section>
+<section class="card">
+  <h2>Shopping, beyond your sheet</h2>
+  <div class="scroll"><table>
+  <tr><th>3/4 in plywood</th><td>One 2 ft x 4 ft panel, exterior grade: both sides and the cleat.</td></tr>
+  <tr><th>2x4</th><td>Two 8 ft boards: three ribs and one runner from each.</td></tr>
+  <tr><th>Screws</th><td>#8 exterior: about 60 at 1-5/8 in, 40 at 2-1/2 in, 6 at 1 in.</td></tr>
+  <tr><th>Other</th><td>Exterior wood glue, exterior paint with grit, an old inner tube for the rubber.</td></tr>
+  </table></div>
+</section>
+</main></body></html>

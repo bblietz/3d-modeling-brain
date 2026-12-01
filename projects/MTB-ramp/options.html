@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kicker ramp options</title><style>
+:root{--bg:#f6f4ef;--ink:#1f2328;--mute:#5d6570;--card:#fff;--line:#d9d4c8;
+--wood:#e3c08a;--woodline:#8a6a3a;--rib:#c79a5b;--deck:#3b2a14;--accent:#0a6b5c;--fly:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e8e6e1;--mute:#a0a7b0;
+--card:#1e2125;--line:#33383f;--wood:#6b5330;--woodline:#c9a56b;--rib:#8a6a3a;
+--deck:#f0d9b0;--accent:#4fd1b8;--fly:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:0}
+p{margin:8px 0}
+.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:16px;margin:18px 0}
+.card.rec{border:2px solid var(--accent)}
+.head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.key{font-weight:700;color:var(--accent)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.nums b{font-size:1.1rem}
+.nums span{color:var(--mute);font-size:.9rem;display:block}
+svg{width:100%;height:auto;display:block;margin-top:8px}
+.ground{stroke:var(--mute);stroke-width:2}
+.side{fill:var(--wood);stroke:var(--woodline);stroke-width:1.5}
+.rib{fill:var(--rib);stroke:var(--woodline);stroke-width:1}
+.deck{fill:none;stroke:var(--deck);stroke-width:4;stroke-linecap:round}
+.flight{fill:none;stroke:var(--fly);stroke-width:2;stroke-dasharray:7 6}
+.wheel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.frame{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dim{stroke:var(--accent);stroke-width:1.5}
+.dimt{fill:var(--accent);font-size:15px;font-weight:600}
+.lbl{fill:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>Kicker ramp: pick a shape</h1>
+<p class="sub">Three shapes for the same deck, your 2 ft x 4 ft sheet of 11/32 in plywood bent
+along its length. All drawn at one scale with a 24 in wheel kids bike. The dashed line is a rough
+wheel path at 10 mph onto flat ground; real jumps vary with the rider.</p>
+
+<section class="card">
+  <div class="head"><h2><span class="key">Option A</span> Low and mellow</h2></div>
+  <div class="nums">
+    <div><b>9-3/8 in</b><span>lip height</span></div>
+    <div><b>23 degrees</b><span>takeoff angle</span></div>
+    <div><b>10.0 ft</b><span>curve radius</span></div>
+    <div><b>flush with the ground</b><span>bottom edge</span></div>
+    <div><b>about 6 ft</b><span>jump at 10 mph</span></div>
+  </div>
+  <svg viewBox="0 0 1030 265" role="img" aria-label="Side view of option A">
+<line class="ground" x1="0" y1="220.0" x2="1030" y2="220.0"/>
+<path class="side" d="M280.0,220.0 L280.0,220.0 L284.0,220.0 L288.0,219.9 L291.9,219.9 L295.9,219.8 L299.9,219.7 L303.9,219.5 L307.8,219.4 L311.8,219.2 L315.8,218.9 L319.8,218.7 L323.7,218.4 L327.7,218.1 L331.7,217.8 L335.6,217.4 L339.6,217.0 L343.5,216.6 L347.5,216.2 L351.5,215.7 L355.4,215.2 L359.4,214.7 L363.3,214.2 L367.2,213.6 L371.2,213.0 L375.1,212.4 L379.0,211.8 L382.9,211.1 L386.9,210.4 L390.8,209.7 L394.7,208.9 L398.6,208.2 L402.5,207.4 L406.4,206.5 L410.3,205.7 L414.1,204.8 L418.0,203.9 L421.9,203.0 L425.8,202.0 L429.6,201.0 L433.5,200.0 L437.3,199.0 L441.1,198.0 L445.0,196.9 L448.8,195.8 L452.6,194.6 L456.4,193.5 L460.2,192.3 L464.0,191.1 L467.8,189.9 L471.6,188.6 L475.3,187.3 L479.1,186.0 L482.8,184.7 L486.6,183.3 L490.3,181.9 L494.0,180.5 L497.7,179.1 L501.4,177.6 L505.1,176.2 L508.8,174.7 L512.5,173.1 L512.5,220.0 Z"/>
+<polygon class="rib" points="343.6,216.6 351.1,215.8 351.5,219.6 344.1,220.4"/>
+<polygon class="rib" points="373.4,212.7 380.8,211.5 382.1,219.4 374.7,220.6"/>
+<polygon class="rib" points="402.9,207.3 410.2,205.7 413.1,219.2 405.8,220.8"/>
+<polygon class="rib" points="432.1,200.4 439.3,198.5 443.9,215.4 436.6,217.3"/>
+<polygon class="rib" points="460.9,192.1 468.0,189.8 473.4,206.4 466.3,208.7"/>
+<polygon class="rib" points="489.3,182.3 496.3,179.7 502.5,196.0 495.5,198.7"/>
+<polygon class="rib" points="505.6,176.0 512.5,173.1 519.2,189.3 512.3,192.2"/>
+<path class="deck" d="M280.0,220.0 L284.0,220.0 L288.0,219.9 L291.9,219.9 L295.9,219.8 L299.9,219.7 L303.9,219.5 L307.8,219.4 L311.8,219.2 L315.8,218.9 L319.8,218.7 L323.7,218.4 L327.7,218.1 L331.7,217.8 L335.6,217.4 L339.6,217.0 L343.5,216.6 L347.5,216.2 L351.5,215.7 L355.4,215.2 L359.4,214.7 L363.3,214.2 L367.2,213.6 L371.2,213.0 L375.1,212.4 L379.0,211.8 L382.9,211.1 L386.9,210.4 L390.8,209.7 L394.7,208.9 L398.6,208.2 L402.5,207.4 L406.4,206.5 L410.3,205.7 L414.1,204.8 L418.0,203.9 L421.9,203.0 L425.8,202.0 L429.6,201.0 L433.5,200.0 L437.3,199.0 L441.1,198.0 L445.0,196.9 L448.8,195.8 L452.6,194.6 L456.4,193.5 L460.2,192.3 L464.0,191.1 L467.8,189.9 L471.6,188.6 L475.3,187.3 L479.1,186.0 L482.8,184.7 L486.6,183.3 L490.3,181.9 L494.0,180.5 L497.7,179.1 L501.4,177.6 L505.1,176.2 L508.8,174.7 L512.5,173.1"/>
+<path class="flight" d="M512.5,173.1 L521.8,169.3 L531.1,165.8 L540.4,162.5 L549.7,159.5 L559.1,156.7 L568.4,154.2 L577.7,152.0 L587.0,150.0 L596.3,148.2 L605.6,146.7 L614.9,145.5 L624.2,144.5 L633.5,143.7 L642.8,143.3 L652.2,143.0 L661.5,143.1 L670.8,143.3 L680.1,143.9 L689.4,144.7 L698.7,145.7 L708.0,147.0 L717.3,148.6 L726.6,150.4 L735.9,152.4 L745.3,154.7 L754.6,157.3 L763.9,160.1 L773.2,163.2 L782.5,166.6 L791.8,170.1 L801.1,174.0 L810.4,178.1 L819.7,182.4 L829.1,187.0 L838.4,191.9 L847.7,197.0 L857.0,202.4 L866.3,208.0 L875.6,213.9 L884.9,220.0"/>
+<text class="lbl" x="717.3" y="123.0" text-anchor="middle">wheel path at 10 mph, about 6 ft</text>
+<circle class="wheel" cx="80.0" cy="160.0" r="60.0"/>
+<circle class="wheel" cx="270.0" cy="160.0" r="60.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="160.0" y1="165.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="235.0" y2="90.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="270.0" y2="160.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="225.0" y2="65.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="127.5" y2="65.0"/>
+<text class="lbl" x="175.0" y="45.0" text-anchor="middle">24 in wheel bike</text>
+<line class="dim" x1="528.5" y1="220.0" x2="528.5" y2="173.1"/>
+<text class="dimt" x="534.5" y="200.6">9-3/8 in</text>
+<line class="dim" x1="280.0" y1="242.0" x2="512.5" y2="242.0"/>
+<text class="dimt" x="396.2" y="258.0" text-anchor="middle">46-1/2 in on the ground</text>
+</svg>
+  <p>Gentlest curve, easiest bend for the plywood. A first-jump ramp; confident kids may outgrow it in a season.</p>
+</section>
+<section class="card rec">
+  <div class="head"><h2><span class="key">Option B</span> Middle (recommended)</h2></div>
+  <div class="nums">
+    <div><b>11-5/8 in</b><span>lip height</span></div>
+    <div><b>28 degrees</b><span>takeoff angle</span></div>
+    <div><b>8.0 ft</b><span>curve radius</span></div>
+    <div><b>flush with the ground</b><span>bottom edge</span></div>
+    <div><b>about 7 ft</b><span>jump at 10 mph</span></div>
+  </div>
+  <svg viewBox="0 0 1030 265" role="img" aria-label="Side view of option B">
+<line class="ground" x1="0" y1="220.0" x2="1030" y2="220.0"/>
+<path class="side" d="M280.0,220.0 L280.0,220.0 L284.0,220.0 L288.0,219.9 L291.9,219.9 L295.9,219.7 L299.9,219.6 L303.9,219.4 L307.8,219.2 L311.8,218.9 L315.8,218.7 L319.7,218.4 L323.7,218.0 L327.7,217.6 L331.6,217.2 L335.6,216.8 L339.5,216.3 L343.5,215.8 L347.4,215.2 L351.4,214.7 L355.3,214.1 L359.2,213.4 L363.1,212.7 L367.1,212.0 L371.0,211.3 L374.9,210.5 L378.8,209.7 L382.7,208.9 L386.5,208.0 L390.4,207.1 L394.3,206.2 L398.1,205.2 L402.0,204.2 L405.8,203.2 L409.7,202.2 L413.5,201.1 L417.3,199.9 L421.1,198.8 L424.9,197.6 L428.7,196.4 L432.5,195.1 L436.3,193.9 L440.0,192.5 L443.8,191.2 L447.5,189.8 L451.2,188.4 L454.9,187.0 L458.6,185.5 L462.3,184.0 L466.0,182.5 L469.7,180.9 L473.3,179.4 L476.9,177.7 L480.6,176.1 L484.2,174.4 L487.8,172.7 L491.3,171.0 L494.9,169.2 L498.5,167.4 L502.0,165.6 L505.5,163.7 L509.0,161.8 L509.0,220.0 Z"/>
+<polygon class="rib" points="343.6,215.8 351.0,214.7 351.7,219.5 344.2,220.5"/>
+<polygon class="rib" points="373.2,210.9 380.5,209.4 382.5,219.2 375.2,220.8"/>
+<polygon class="rib" points="402.4,204.2 409.6,202.2 414.2,219.0 407.0,221.0"/>
+<polygon class="rib" points="431.1,195.6 438.2,193.2 443.9,209.7 436.8,212.2"/>
+<polygon class="rib" points="459.3,185.3 466.2,182.4 472.9,198.6 466.0,201.5"/>
+<polygon class="rib" points="486.8,173.2 493.5,169.9 501.2,185.7 494.4,188.9"/>
+<polygon class="rib" points="502.4,165.4 509.0,161.9 517.3,177.3 510.6,180.8"/>
+<path class="deck" d="M280.0,220.0 L284.0,220.0 L288.0,219.9 L291.9,219.9 L295.9,219.7 L299.9,219.6 L303.9,219.4 L307.8,219.2 L311.8,218.9 L315.8,218.7 L319.7,218.4 L323.7,218.0 L327.7,217.6 L331.6,217.2 L335.6,216.8 L339.5,216.3 L343.5,215.8 L347.4,215.2 L351.4,214.7 L355.3,214.1 L359.2,213.4 L363.1,212.7 L367.1,212.0 L371.0,211.3 L374.9,210.5 L378.8,209.7 L382.7,208.9 L386.5,208.0 L390.4,207.1 L394.3,206.2 L398.1,205.2 L402.0,204.2 L405.8,203.2 L409.7,202.2 L413.5,201.1 L417.3,199.9 L421.1,198.8 L424.9,197.6 L428.7,196.4 L432.5,195.1 L436.3,193.9 L440.0,192.5 L443.8,191.2 L447.5,189.8 L451.2,188.4 L454.9,187.0 L458.6,185.5 L462.3,184.0 L466.0,182.5 L469.7,180.9 L473.3,179.4 L476.9,177.7 L480.6,176.1 L484.2,174.4 L487.8,172.7 L491.3,171.0 L494.9,169.2 L498.5,167.4 L502.0,165.6 L505.5,163.7 L509.0,161.8"/>
+<path class="flight" d="M509.0,161.8 L519.6,156.3 L530.1,151.1 L540.7,146.3 L551.2,141.8 L561.8,137.7 L572.3,133.9 L582.8,130.6 L593.4,127.5 L603.9,124.8 L614.5,122.5 L625.0,120.6 L635.6,119.0 L646.1,117.7 L656.7,116.9 L667.2,116.3 L677.8,116.2 L688.3,116.4 L698.9,116.9 L709.4,117.8 L719.9,119.1 L730.5,120.8 L741.0,122.7 L751.6,125.1 L762.1,127.8 L772.7,130.9 L783.2,134.3 L793.8,138.1 L804.3,142.2 L814.9,146.7 L825.4,151.6 L836.0,156.8 L846.5,162.4 L857.0,168.4 L867.6,174.7 L878.1,181.3 L888.7,188.3 L899.2,195.7 L909.8,203.5 L920.3,211.5 L930.9,220.0"/>
+<text class="lbl" x="741.0" y="96.2" text-anchor="middle">wheel path at 10 mph, about 7 ft</text>
+<circle class="wheel" cx="80.0" cy="160.0" r="60.0"/>
+<circle class="wheel" cx="270.0" cy="160.0" r="60.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="160.0" y1="165.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="235.0" y2="90.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="270.0" y2="160.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="225.0" y2="65.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="127.5" y2="65.0"/>
+<text class="lbl" x="175.0" y="45.0" text-anchor="middle">24 in wheel bike</text>
+<line class="dim" x1="525.0" y1="220.0" x2="525.0" y2="161.8"/>
+<text class="dimt" x="531.0" y="194.9">11-5/8 in</text>
+<line class="dim" x1="280.0" y1="242.0" x2="509.0" y2="242.0"/>
+<text class="dimt" x="394.5" y="258.0" text-anchor="middle">45-3/4 in on the ground</text>
+</svg>
+  <p>The size class of the Ninja Turbo Kicker and MTB Hopper Intro. Real air without a steep lip. The 8 ft curve is close to the tightest this plywood bends dry, so it goes on slowly, screwed rib by rib.</p>
+</section>
+<section class="card">
+  <div class="head"><h2><span class="key">Option C</span> Tall, Hopper style</h2></div>
+  <div class="nums">
+    <div><b>16-1/8 in</b><span>lip height</span></div>
+    <div><b>30 degrees</b><span>takeoff angle</span></div>
+    <div><b>11.5 ft</b><span>curve radius</span></div>
+    <div><b>10 degree kink</b><span>bottom edge</span></div>
+    <div><b>about 8 ft</b><span>jump at 10 mph</span></div>
+  </div>
+  <svg viewBox="0 0 1030 265" role="img" aria-label="Side view of option C">
+<line class="ground" x1="0" y1="220.0" x2="1030" y2="220.0"/>
+<path class="side" d="M280.0,220.0 L280.0,220.0 L283.9,219.3 L287.8,218.6 L291.7,217.8 L295.6,217.1 L299.5,216.3 L303.4,215.4 L307.3,214.6 L311.2,213.8 L315.1,212.9 L319.0,212.0 L322.8,211.0 L326.7,210.1 L330.6,209.1 L334.4,208.1 L338.3,207.1 L342.1,206.1 L345.9,205.0 L349.8,203.9 L353.6,202.8 L357.4,201.7 L361.2,200.5 L365.0,199.4 L368.8,198.2 L372.6,197.0 L376.4,195.7 L380.2,194.5 L383.9,193.2 L387.7,191.9 L391.4,190.6 L395.2,189.2 L398.9,187.9 L402.7,186.5 L406.4,185.1 L410.1,183.6 L413.8,182.2 L417.5,180.7 L421.2,179.2 L424.9,177.7 L428.5,176.2 L432.2,174.6 L435.8,173.0 L439.5,171.4 L443.1,169.8 L446.7,168.2 L450.4,166.5 L454.0,164.8 L457.6,163.1 L461.1,161.4 L464.7,159.6 L468.3,157.9 L471.8,156.1 L475.4,154.3 L478.9,152.5 L482.4,150.6 L486.0,148.7 L489.5,146.8 L493.0,144.9 L496.4,143.0 L499.9,141.1 L503.4,139.1 L503.4,220.0 Z"/>
+<polygon class="rib" points="313.1,213.3 320.4,211.6 322.1,219.1 314.8,220.9"/>
+<polygon class="rib" points="342.2,206.1 349.4,204.0 353.6,219.0 346.4,221.0"/>
+<polygon class="rib" points="370.9,197.5 378.1,195.2 383.5,211.8 376.4,214.2"/>
+<polygon class="rib" points="399.3,187.7 406.3,185.1 412.5,201.5 405.5,204.1"/>
+<polygon class="rib" points="427.2,176.7 434.1,173.8 441.0,189.9 434.1,192.8"/>
+<polygon class="rib" points="454.6,164.5 461.4,161.3 468.9,177.1 462.2,180.3"/>
+<polygon class="rib" points="481.5,151.1 488.1,147.6 496.3,163.1 489.7,166.6"/>
+<polygon class="rib" points="496.8,142.8 503.4,139.1 512.0,154.3 505.5,158.0"/>
+<path class="deck" d="M280.0,220.0 L283.9,219.3 L287.8,218.6 L291.7,217.8 L295.6,217.1 L299.5,216.3 L303.4,215.4 L307.3,214.6 L311.2,213.8 L315.1,212.9 L319.0,212.0 L322.8,211.0 L326.7,210.1 L330.6,209.1 L334.4,208.1 L338.3,207.1 L342.1,206.1 L345.9,205.0 L349.8,203.9 L353.6,202.8 L357.4,201.7 L361.2,200.5 L365.0,199.4 L368.8,198.2 L372.6,197.0 L376.4,195.7 L380.2,194.5 L383.9,193.2 L387.7,191.9 L391.4,190.6 L395.2,189.2 L398.9,187.9 L402.7,186.5 L406.4,185.1 L410.1,183.6 L413.8,182.2 L417.5,180.7 L421.2,179.2 L424.9,177.7 L428.5,176.2 L432.2,174.6 L435.8,173.0 L439.5,171.4 L443.1,169.8 L446.7,168.2 L450.4,166.5 L454.0,164.8 L457.6,163.1 L461.1,161.4 L464.7,159.6 L468.3,157.9 L471.8,156.1 L475.4,154.3 L478.9,152.5 L482.4,150.6 L486.0,148.7 L489.5,146.8 L493.0,144.9 L496.4,143.0 L499.9,141.1 L503.4,139.1"/>
+<path class="flight" d="M503.4,139.1 L514.7,132.8 L526.0,126.9 L537.4,121.5 L548.7,116.5 L560.1,111.9 L571.4,107.7 L582.8,104.0 L594.1,100.7 L605.5,97.8 L616.8,95.4 L628.2,93.3 L639.5,91.7 L650.8,90.6 L662.2,89.8 L673.5,89.5 L684.9,89.6 L696.2,90.1 L707.6,91.1 L718.9,92.5 L730.3,94.3 L741.6,96.5 L753.0,99.2 L764.3,102.3 L775.7,105.8 L787.0,109.7 L798.3,114.1 L809.7,118.9 L821.0,124.1 L832.4,129.7 L843.7,135.8 L855.1,142.3 L866.4,149.2 L877.8,156.6 L889.1,164.4 L900.5,172.6 L911.8,181.2 L923.1,190.3 L934.5,199.8 L945.8,209.7 L957.2,220.0"/>
+<text class="lbl" x="753.0" y="69.5" text-anchor="middle">wheel path at 10 mph, about 8 ft</text>
+<circle class="wheel" cx="80.0" cy="160.0" r="60.0"/>
+<circle class="wheel" cx="270.0" cy="160.0" r="60.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="160.0" y1="165.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="235.0" y2="90.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="160.0" y2="165.0"/>
+<line class="frame" x1="80.0" y1="160.0" x2="135.0" y2="85.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="270.0" y2="160.0"/>
+<line class="frame" x1="235.0" y1="90.0" x2="225.0" y2="65.0"/>
+<line class="frame" x1="135.0" y1="85.0" x2="127.5" y2="65.0"/>
+<text class="lbl" x="175.0" y="45.0" text-anchor="middle">24 in wheel bike</text>
+<line class="dim" x1="519.4" y1="220.0" x2="519.4" y2="139.1"/>
+<text class="dimt" x="525.4" y="183.5">16-1/8 in</text>
+<line class="dim" x1="280.0" y1="242.0" x2="503.4" y2="242.0"/>
+<text class="dimt" x="391.7" y="258.0" text-anchor="middle">44-5/8 in on the ground</text>
+</svg>
+  <p>Same lip angle as B but 4 in taller, because the deck leaves the ground at 10 degrees instead of flush. That kink at the bottom is a bump at kid speeds, and the extra height asks for more commitment.</p>
+</section>
+<section class="card">
+  <h2>The same on every option</h2>
+  <div class="scroll"><table>
+  <tr><th>Deck</th><td>Your 11/32 in sheet, one layer, 24 in wide. Enough for kids on ribs 6 in apart
+  (a published single 9 mm deck build uses ribs about 5 in apart).</td></tr>
+  <tr><th>Sides</th><td>Two curved sides cut from 3/4 in plywood (a 2 ft x 4 ft panel makes both).</td></tr>
+  <tr><th>Ribs</th><td>2x4s on edge between the sides, 6 in apart, doubled at the lip, one right behind the bottom edge.</td></tr>
+  <tr><th>Bottom edge</th><td>Fully backed and capped with a metal threshold strip so the thin plywood does not chip.</td></tr>
+  <tr><th>Tipping</th><td>A kicker this short wants to flip backward as the bike leaves. The base gets a brace or a foot behind the lip.</td></tr>
+  <tr><th>Carrying</th><td>Rigid, not folding. A hand slot in each side.</td></tr>
+  </table></div>
+</section>
+</main></body></html>
