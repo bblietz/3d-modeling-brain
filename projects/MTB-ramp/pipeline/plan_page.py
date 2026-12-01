@@ -120,6 +120,57 @@ def offsets():
             f'<tr><th>Curve height (in)</th>{body}</tr></table></div>')
 
 
+def chord_rows():
+    """Stations every 4 in from the nose along the bottom edge, and how far
+    the curve sits straight below a line joining its two ends."""
+    x0, x1 = r.NOSE_X, r.LIP_X
+    z = lambda x: r.R - math.sqrt(r.R ** 2 - x ** 2)       # noqa: E731
+    z0, z1 = z(x0), r.LIP_H
+    line = lambda x: z0 + (z1 - z0) * (x - x0) / (x1 - x0)  # noqa: E731
+    rows = [(float(d), line(x0 + d) - z(x0 + d)) for d in range(4, int(x1 - x0), 4)]
+    assert all(0 < o < 2.0 for _, o in rows)
+    return x0, x1, z0, z1, z, line, rows
+
+
+def chord_text():
+    x0, x1, z0, z1, _, _, rows = chord_rows()
+    dmax, omax = max(rows, key=lambda t: t[1])
+    return (f"<p><b>Easier: offsets from a straight line.</b> Mark the curve's two ends on the blank: at the "
+            f"nose, {frac(z0)} in up the front edge; at the lip, {frac(x1 - x0)} in back from the nose and "
+            f"{frac(z1)} in up. Join them with a straight edge. Square pencil lines up from the bottom edge every "
+            f"4 in from the nose, measure straight down each one from the line by the orange number, then bend a "
+            f"thin strip through the points and draw along it. The deepest point is {frac(omax)} in below the "
+            f"line, {frac(dmax)} in from the nose.</p>")
+
+
+def chord_offsets():
+    x0, x1, z0, z1, z, line, rows = chord_rows()
+    S, padl, top = 20.0, 9.0, 14.0
+    W, H = (padl + (x1 - x0) + 4) * S, (top + 3.2) * S
+    X = lambda x: (padl + x - x0) * S                      # noqa: E731
+    Y = lambda h: (top - h) * S                            # noqa: E731
+    o = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Curve offsets from a straight line">',
+         f'<path class="part" d="{path(r.side_pts, X, Y)}"/>',
+         f'<line class="dim" style="stroke-dasharray:8 5;stroke-width:1.6" x1="{X(x0):.1f}" y1="{Y(z0):.1f}" '
+         f'x2="{X(x1):.1f}" y2="{Y(z1):.1f}"/>']
+    for d, off in rows:
+        x = x0 + d
+        o.append(f'<line class="mark" x1="{X(x):.1f}" y1="{Y(line(x)):.1f}" x2="{X(x):.1f}" y2="{Y(z(x)):.1f}"/>')
+        o.append(f'<line class="waste" x1="{X(x):.1f}" y1="{Y(z(x)):.1f}" x2="{X(x):.1f}" y2="{Y(0):.1f}"/>')
+        o.append(f'<text class="markt" x="{X(x) - 5:.1f}" y="{Y(line(x)) - 6:.1f}" '
+                 f'text-anchor="end">{frac(off)}</text>')
+        o.append(f'<text class="dimt" x="{X(x):.1f}" y="{Y(0) + 18:.1f}" text-anchor="middle">{frac(d)}</text>')
+    o.append(f'<text class="dimt" x="{X(x0):.1f}" y="{Y(0) + 18:.1f}" text-anchor="middle">0</text>')
+    o.append(f'<text class="lbl" x="{X(x0) - 8:.1f}" y="{Y(z0) + 4:.1f}" text-anchor="end">nose end, {frac(z0)} up</text>')
+    o.append(f'<text class="lbl" x="{X(x1) - 4:.1f}" y="{Y(z1) - 10:.1f}" text-anchor="end">'
+             f'lip end, {frac(z1)} up</text>')
+    o.append("</svg>")
+    head = "".join(f"<th>{frac(d)}</th>" for d, _ in rows)
+    body = "".join(f"<td>{frac(off)}</td>" for _, off in rows)
+    return ("\n".join(o) + f'<div class="scroll"><table><tr><th>From the nose (in)</th>{head}</tr>'
+            f'<tr><th>Down from the line (in)</th>{body}</tr></table></div>')
+
+
 def main():
     s = r.SUMMARY
     L, Wd, Hh = s["overall L x W x H (in)"]
@@ -153,6 +204,8 @@ def main():
   {frac(r.NOSE_X)} in in front of the nose, and swing the pencil across the blank. Or plot these heights
   above the bottom edge and join them with a bent strip:</p>
   {offsets()}
+  {chord_text()}
+  {chord_offsets()}
   <p><b>Back corner:</b> from the lip, cut down to a point {frac(r.SIDE_END_X - r.LIP_X)} in back and
   {frac(r.LIP_H - r.rake_drop)} in up from the bottom, so the last rib is fully covered.</p>
   <p><b>Orange marks:</b> the center of each cross piece, measured along the curve from the lip with a

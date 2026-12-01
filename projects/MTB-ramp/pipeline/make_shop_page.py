@@ -143,6 +143,8 @@ in inches. {date.today().isoformat()}. <a class="pdf" href="cutlist.pdf">PDF</a>
   and swing the pencil across the blank. Or plot these heights above the bottom edge and join them with a
   bent strip:</p>
   {pp.offsets()}
+  {pp.chord_text()}
+  {pp.chord_offsets()}
   <p>Back corner: from the lip, cut down to a point {frac(r.SIDE_END_X - r.LIP_X)} in back and
   {frac(r.LIP_H - r.rake_drop)} in up from the bottom.</p>
 </section>
