@@ -27,3 +27,5 @@ Materials 2026-11-20 (Brian): no hard maple, all soft; no 12/4 to be had, so eac
 2026-11-29 later: all cuts on the 1/8 in (Version 11): 3/4 poplar frames with a centered groove, fronts 28-3/4 with a 1/4 center gap, panels set by their inside face 1-1/4 from the post face, strip 1 in, bottom 60 x 20, partition 7-1/2, drawer bottom 17-1/4 x 27-3/8. Top unchanged.
 
 2026-12-03: posts 2-1/8 (Version 12). Brian has CUT the ends, back and bottom, so those sizes are frozen; posts planed from the 2-1/4 glue-up, top overhang 1-5/8 ends / 2 rear, fronts 1/8 behind the post faces, square setting 1-1/8.
+
+2026-12-04: chamfers removed, posts plain 2-1/8 square (Version 13).

@@ -6,7 +6,7 @@ robot vacuum. The client asked for a freestanding bench with room for the Roomba
 stays untouched in projects/Built-in-bench in case they go back.
 
 Posts (Brian's pick A from the leg options, 2026-10-26; 2-1/4 in on 2026-11-29, 2-1/8 since 2026-12-03): 2-1/8 in square soft maple, three
-3/4 layers, floor to the underside of the top, 3/8 in chamfer on the three outside vertical edges full length (the
+3/4 layers, floor to the underside of the top, square edges, no chamfers since 2026-12-04 (Brian: "remove the chamfers on the legs"; the
 inside corner square), straight to the floor. Every case joint is glue and Kreg
 pocket screws (Brian 2026-11-20: "i have a kreg, switch all the case joints"; it replaced the drawer bench's stopped
 grooves and notched panel corners, the bottom's rabbets and the partition dado): the painted 3/4 ply ends and the 3/4
@@ -87,7 +87,7 @@ FACE_T = 0.75 * IN          # the front frames are 3/4 poplar as bought, no plan
 POST = 2.125 * IN           # square; three 3/4 layers of 1x6 glued (2-1/4), planed square to 2-1/8 (Brian 2026-12-03: "I already cut the sides, back, and
                             # bottom. Table legs need to be 2 1/8"): the cut ends (17-3/4), back (58) and bottom (60 x 20, notched 1 x 1-1/4 x 1) stay as cut,
                             # so the posts close in on them: each post keeps its two INNER faces where they were and loses 1/8 on its two outer faces
-CHAMFER = 0.375 * IN        # the three outside vertical edges, full length; the inside corner stays square (Brian 2026-11-29)
+CHAMFER = 0.0               # no chamfers: the posts are plain square (Brian 2026-12-04: "remove the chamfers on the legs"); was 3/8 on three edges
 PANEL_IN = 1.0 * IN         # the ends' and the back's INNER faces stand 1 in outboard of the posts' inner faces, so the
                             # bottom is a round 60 x 20 and the spacer strip a round 1 in (Brian 2026-11-29: no 32nds)
 PANEL_FACE = POST - PANEL_IN      # 1-1/4: a panel's INSIDE face from the post's outer face, the number to set a square to
@@ -207,23 +207,18 @@ POPLAR = "poplar"           # drawer-front frames, painted white (Brian 2026-11-
 BB12 = "1/2 Baltic birch"
 
 # ================================================================ posts
-# Plain chamfered posts: the panels butt them and are pocket-screwed from inside, so no grooves.
+# Plain square posts: the panels butt them and are pocket-screwed from inside, so no grooves.
 def make_post(x, y, front):
     """the low-X post; outer face at min X; front posts have their outer face at max Y, rear posts at min Y"""
     p = _box(x, y, 0, POST, POST, TOP_Z0)
-    yi = y if front else y + POST                  # the inside corner: toward the drawers and toward the other post
-    outside = [e for e in p.edges().filter_by(Axis.Z)
-               if not (abs(e.center().X - (x + POST)) < 1e-6 and abs(e.center().Y - yi) < 1e-6)]
-    assert len(outside) == 3
-    return chamfer(outside, CHAMFER)
+    return p
 
 
 post_fl = make_post(X0, YF0, True)
 post_rl = make_post(X0, YB0, False)
 post_fr = mirror(post_fl, Plane.YZ.offset(XC))
 post_rr = mirror(post_rl, Plane.YZ.offset(XC))
-_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, then plane the block square to 2-1/8: joint one glued-edge face and one board face, then plane the other two to 2-1/8, taking about the same off opposite faces so the middle layer stays centered; cut to length; the glue lines show on the two edge-grain faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on the "
-              f"three outside vertical edges, full length; the inside corner (hidden in the case) stays square; no grooves: the end panel butts the face toward the other post of that end, "
+_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, then plane the block square to 2-1/8: joint one glued-edge face and one board face, then plane the other two to 2-1/8, taking about the same off opposite faces so the middle layer stays centered; cut to length; the glue lines show on the two edge-grain faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); all four edges square, no chamfers: just break the sharp corners with sandpaper; no grooves: the end panel butts the face toward the other post of that end, "
               f"its inside face {inch(PANEL_FACE)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
 add("post_front", post_fl, 2, SOFT_MAPLE,
     _POST_NOTE + "; the Blum runner's first front hole lands on the inner face (#6 x 5/8, drilled through the runner); "
@@ -234,10 +229,10 @@ add("post_rear", post_rl, 2, SOFT_MAPLE,
     f"notch, the post stands {inch(BB_CLEAR)} clear of the baseboard",
     inst=[("post_rl", post_rl), ("post_rr", post_rr)])
 
-# the post is the box minus four chamfer prisms; the panels land on the flat between the chamfers
+# the post is a plain box
 _post_box = POST ** 2 * TOP_Z0 - 3 * 0.5 * CHAMFER ** 2 * TOP_Z0
 assert abs(post_fl.volume - _post_box) < 1e-2 and abs(post_rl.volume - _post_box) < 1e-2, post_fl.volume
-assert CHAMFER < SETBACK, "a panel edge would land on the chamfer"
+assert CHAMFER == 0 and SETBACK > 0.25 * IN
 
 # ================================================================ panels: ends and back (3/4), butted and pocket-screwed
 # Kreg pockets on the inside faces along both vertical edges, at heights clear of the bottom (which butts the lowest

@@ -35,8 +35,8 @@ STEPS = [
      ("post_",),
      f"Four {inch(POST)} square soft maple posts, {inch(TOP_Z0)} long, each glued up from three 3/4 layers of 1x6 "
      f"(2-3/8 x 14-1/4 blanks, 2-1/4 thick glued), then planed square to {inch(POST)} on all four faces, "
-     f"glue lines on the side faces (front and back show face grain). Chamfer the three outside "
-     f"vertical edges {inch(CHAMFER)}, full length; the inside corner stays square; no grooves, the panels butt the posts. "
+     f"glue lines on the side faces (front and back show face grain). The edges stay square, no chamfers "
+     f"(break the sharp corners with sandpaper); no grooves, the panels butt the posts. "
      f"No notch: the rear posts stand {inch(YB0)} off the back wall, {inch(BB_CLEAR)} clear of the baseboard and shoe. "
      f"Before any glue-up, drill every Kreg pocket for 3/4 stock: ends {inch(END_PH_Z[0] - PANEL_Z0)} and "
      f"{inch(END_PH_Z[1] - PANEL_Z0)} up at both vertical edges, back {inch(BACK_PH_Z[0] - PANEL_Z0)} and "

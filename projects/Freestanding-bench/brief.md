@@ -79,3 +79,7 @@ Shop page Version 12. The ends (8-1/4 x 17-3/4), back (8-1/4 x 58) and bottom (6
 - Top overhang: 1-5/8 at each end (was 1-1/2), 3/4 front, 2 at the back (was 1-3/4). Rear posts 2-1/4 off the wall.
 - Drawer fronts sit 1/8 behind the post faces (was 1/4): the cut bottom sets the fronts back faces.
 - Panel inside faces 1-1/8 from the post outer faces (combination square), was 1-1/4. Strip still 1 in.
+
+## 2026-12-04: no chamfers on the legs (Brian: "remove the chamfers on the legs")
+
+Shop page Version 13. Posts are plain 2-1/8 square, edges only broken with sandpaper. Nothing else changed.
