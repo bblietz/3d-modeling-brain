@@ -53,3 +53,4 @@
 - [Roundovers as slices](feedback-roundovers-as-slices.md) - mixed-radius roundovers on a part printed on its side: OpenSCAD slices joined by hulls, not kernel fillets; one chain of slices, binary STL
 - [Round dimensions](feedback-round-dimensions.md) - woodworking cuts on the 1/8 in: no 32nds, avoid 16ths; keep ply thickness out of cut sizes, assert the grid
 - [MTB kicker ramp](project-mtb-ramp.md) - portable kicker for 10 year olds on the 2x4 ft 11/32 ply sheet; Option B (8 ft radius, 11-7/8 in lip) designed and approved 2026-11-30; shop page and PDF built; not built in wood yet
+- [Tracksaw then tablesaw](feedback-tracksaw-then-tablesaw.md) - plywood parts get a sheet layout drawing: tracksaw rough breakdown, tablesaw final cuts, grouped by rip width

@@ -65,3 +65,7 @@ Shop page Version 12. The ends (8-1/4 x 17-3/4), back (8-1/4 x 58) and bottom (6
 ## 2026-12-04: no chamfers on the legs (Brian: "remove the chamfers on the legs")
 
 Shop page Version 13. Posts are plain 2-1/8 square, edges only broken with sandpaper. Nothing else changed.
+
+## 2026-12-04: plywood cutting layout (Brian: "provide a layout on a sheet of plywood. I prefer to rough cut with a tracksaw if needed and then use the tablesaw for final cut")
+
+Shop page Version 14 has a "Plywood cutting layout" section from `sheet_layout.py` (checks every 1/2 in part is placed once with kerfs). 1/2 Baltic birch 4 x 8: tracksaw crosscuts at 57 from the left (panel A: four 6-1/2 rips and one 5-7/8 rip, then crosscut to stops) and 28 from the right (panel B: fence 27-3/8, then two 17-1/4 rips for the bottoms). 3/4 sheet not drawn: only the partition is left.

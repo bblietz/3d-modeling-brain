@@ -46,6 +46,7 @@ sys.path.insert(0, PROJ)
 from assembly_shots import STEPS  # noqa: E402  (file stem, title, prefixes, text); runs the model's checks once
 import freestanding_bench as M  # noqa: E402
 from lumber_list import lumber_lines  # noqa: E402
+from sheet_layout import STEPS as SHEET_STEPS  # noqa: E402
 
 
 def fi(mm):
@@ -234,7 +235,15 @@ def build():
         nook = ""
     options = (f'<a href="{OPTIONS_URL}">base options page</a>' if OPTIONS_URL else "base options page")
     today = date.today().isoformat()
-    return PAGE.format(case=case_html, drawers=drawer_html, hardware=hw, lumber=lumber, notes=notes, total=total_pieces, today=today,
+    layout = ('<h2>Plywood cutting layout<small>tracksaw to break the sheet down, tablesaw for every final cut</small></h2>'
+              '<figure class="dwg" tabindex="0"><img src="images/layout/half-inch-sheet.png" alt="The 1/2 in Baltic birch sheet with the '
+              'drawer box parts and front panels laid out, two tracksaw crosscuts marked" loading="lazy"><figcaption>tap to zoom</figcaption></figure>'
+              '<ol class="cuts">' + "".join(f"<li><b>{html.escape(t)}.</b> {html.escape(x)}</li>" for t, x in SHEET_STEPS) + "</ol>"
+              '<p class="foot">Grain runs along every drawer part and across the drawer in the bottoms. The 3/4 in sheet is not drawn: its ends, '
+              'back and bottom are already cut. Only the partition is left (7-1/2 x 20); take it from the 3/4 offcut, rough it out with the '
+              'tracksaw about 1/2 in over each way, then rip to 7-1/2 and crosscut to 20 on the tablesaw. It is hidden inside the case, so its '
+              'grain can run either way.</p>')
+    return PAGE.format(layout=layout, case=case_html, drawers=drawer_html, hardware=hw, lumber=lumber, notes=notes, total=total_pieces, today=today,
                        n_case=sum(r["qty"] for r in case), n_drawers=sum(r["qty"] for r in drawers), hero=HERO, nook=nook,
                        moved=moved, options=options, built_in=BUILT_IN_URL, exploded=EXPLODED, n_steps=len(STEPS),
                        clear=fi(M.CLEAR), top_w=fi(M.TOP_W), top_d=fi(M.TOP_D), air=fi(M.SIDE_AIR), seat=fi(M.SEAT_Z),
@@ -321,6 +330,7 @@ PAGE = """<title>Freestanding Bench Cut List</title>
   .hw {{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }}
   .hw li {{ display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }}
   .hw li div {{ display: flex; flex-direction: column; gap: 2px; }}
+  .cuts {{ margin: 0; padding-left: 1.3em; display: grid; gap: 8px; font-size: 14.5px; }}
   .hqty {{ font-weight: 600; color: var(--accent-ink); }}
   .hnote {{ font-size: 13px; color: var(--muted); }}
   .hnote.unit {{ padding-left: 12px; }}
@@ -384,6 +394,7 @@ PAGE = """<title>Freestanding Bench Cut List</title>
     <h2>Lumber to buy<small>1x6 x 8 ft maple boards and full 4 x 8 sheets</small></h2>
     <ul class="hw">{lumber}</ul>
     <p class="foot">Packed from the cut list by the page builder (<span class="mono">lumber_list.py</span>): longest pieces first, a 1/8 in kerf between them, solid parts along the board's grain, the top as five strips a hair over 5 in wide and an inch over length for the glue-up, each post as three layers 2-3/8 wide and 14-1/4 long that glue up to 2-1/4 thick and are then planed square to 2-1/8, the spacer strips as two maple layers planed to fit, out of the post boards' offcuts. A shelf layout wastes a little against a careful one, so these counts are safe rather than minimal; the share of each board or sheet the parts take is in brackets.</p>
+{layout}
   </div>
 
   <div class="big">
