@@ -51,3 +51,13 @@ Shop page Version 11, drawer page Version 6. Every cut is on the 1/8 in; the mod
 - Drawer box: front and back 27-1/2 (27 inside, 0.2 mm off the Blum rule), bottom 17-1/4 x 27-3/8 (1/8 side play).
 - Pocket, screw and figure-8 positions moved to round numbers. Hook bores are marked from the runner hook, not dimensioned.
 - Sheet thickness prints as the stock (3/4 ply, 1/2 ply), not 23/32 or 15/32.
+
+## 2026-12-03: 2-1/8 in posts around parts already cut (Brian: "I already cut the sides, back, and bottom. Table legs need to be 2 1/8")
+
+Shop page Version 12. The ends (8-1/4 x 17-3/4), back (8-1/4 x 58) and bottom (60 x 20, notches 1 x 1-1/4 front, 1 rear) are CUT: never change them. No other cut size changed either.
+
+- Posts 2-1/8 square: three 3/4 layers glued (2-1/4), planed square on all four faces.
+- Each post keeps its two inner faces where they were and loses 1/8 on its outer faces. Post outer faces 62-1/4 apart.
+- Top overhang: 1-5/8 at each end (was 1-1/2), 3/4 front, 2 at the back (was 1-3/4). Rear posts 2-1/4 off the wall.
+- Drawer fronts sit 1/8 behind the post faces (was 1/4): the cut bottom sets the fronts back faces.
+- Panel inside faces 1-1/8 from the post outer faces (combination square), was 1-1/4. Strip still 1 in.

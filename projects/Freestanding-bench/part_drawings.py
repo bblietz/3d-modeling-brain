@@ -462,7 +462,7 @@ def post_front():
     c.edge("right", "OUTER face")
     c.edge("left", "INNER face")
 
-    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long (three 3/4 layers of 1x6 glued, faces not planed); left and right are mirror images"),
+    sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long (three 3/4 layers of 1x6 glued, then planed square to size); left and right are mirror images"),
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other front post is its mirror image (holes on the "
                      "opposite face). Chamfer the three outside edges only; the inside corner stays square. No grooves; set the end panel's INSIDE face "
                      f"{dt(PANEL_FACE)} in from this post's outer face (combination square): its {dt(PANEL_IN)} spacer strip then sits flush with the inner face. "
@@ -524,7 +524,7 @@ def post_rear():
 
     sheet(name, head(name, f"soft maple {dt(POST)} x {dt(POST)} x {dt(H)} long; same blank as post_front; left and right are mirror images"),
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other rear post is its mirror image. Chamfer the "
-                     "three outside vertical edges only; the inside corner (inner face x front face) stays square. No grooves; the end panel and the 3/4 back butt it, each with its INSIDE face 1-1/4 in from this post's outer (or rear) face, set with a combination square, pocket-screwed from "
+                     "three outside vertical edges only; the inside corner (inner face x front face) stays square. No grooves; the end panel and the 3/4 back butt it, each with its INSIDE face 1-1/8 in from this post's outer (or rear) face, set with a combination square, pocket-screwed from "
                      f"their inside faces. No notch: the post runs square to the floor and stands {dt(YB0)} off the back wall, clear of the "
                      "baseboard and shoe. Bare under Osmo.", stack=True)
     pr = _chamfer_probes(x, y, 0, H, (x + POST, y + POST))
@@ -565,7 +565,7 @@ def end_panel():
 
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical, show face OUT; mirror pair (the other end is the mirror image)"),
           [v], f"A plain rectangle: no grooves, notches or rabbet. It butts the posts with this INSIDE face {dt(PANEL_FACE)} in from the posts' outer faces (set a combination square to {dt(PANEL_FACE)}; the outer "
-               f"face lands about 1/2 in back), its top edge flush with the post tops; glue and pocket-screw from this "
+               f"face lands a little under 1/2 in back), its top edge flush with the post tops; glue and pocket-screw from this "
                "INSIDE face, so drill the pockets on the face that will be the inside of each end (a left and a right). The pockets sit "
                "above the runner spacer strip, which glues to this face on top of the case bottom. The top's own "
                "attachment pockets go along the top edge near the front. Iron-on maple band on the BOTTOM edge, then paint white. "
@@ -794,7 +794,7 @@ def back_panel():
 
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} long, face grain vertical"), [v, d],
           f"A plain rectangle: no grooves, notches or rabbet. It butts the rear posts' inner faces with its INSIDE face {dt(PANEL_FACE)} in from their rear faces (set a combination square "
-          f"to {dt(PANEL_FACE)}; the outer face lands about 1/2 in), its top edge flush with the post tops. Glue and pocket-screw it all round: with no wall "
+          f"to {dt(PANEL_FACE)}; the outer face lands a little under 1/2 in), its top edge flush with the post tops. Glue and pocket-screw it all round: with no wall "
           "screws it is what keeps the case square. The pockets sit above runner height and below the cleat. The cleat glues to "
           "this face along the top edge between the posts. Datums: either end and the bottom edge.")
     return 0

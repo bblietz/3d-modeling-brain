@@ -34,8 +34,8 @@ STEPS = [
     ("step-01", "Posts",
      ("post_",),
      f"Four {inch(POST)} square soft maple posts, {inch(TOP_Z0)} long, each glued up from three 3/4 layers of 1x6 "
-     f"(2-3/8 x 14-1/4 blanks) with the edges flush; the board faces need no planing, joint and plane only the two "
-     f"edge-grain faces, glue lines on the side faces (front and back show face grain). Chamfer the three outside "
+     f"(2-3/8 x 14-1/4 blanks, 2-1/4 thick glued), then planed square to {inch(POST)} on all four faces, "
+     f"glue lines on the side faces (front and back show face grain). Chamfer the three outside "
      f"vertical edges {inch(CHAMFER)}, full length; the inside corner stays square; no grooves, the panels butt the posts. "
      f"No notch: the rear posts stand {inch(YB0)} off the back wall, {inch(BB_CLEAR)} clear of the baseboard and shoe. "
      f"Before any glue-up, drill every Kreg pocket for 3/4 stock: ends {inch(END_PH_Z[0] - PANEL_Z0)} and "
@@ -47,7 +47,7 @@ STEPS = [
     ("step-02", "End assemblies",
      ("end_", "strip_"),
      f"Set a combination square to {inch(PANEL_FACE)} and stand each end panel with its INSIDE face {inch(PANEL_FACE)} in from the "
-     f"posts' outer faces (its outer face lands about 1/2 back; do not measure that), "
+     f"posts' outer faces (its outer face lands a little under 1/2 back; do not measure that), "
      f"then glue and pocket-screw each end to its front and rear post ({inch(PH_SCREW)} fine-thread screws), top edge "
      f"flush with the post tops, show face out, pockets inside. Check that each end is square and both posts stand "
      f"plumb before the glue sets. Then glue the {inch(STRIP_T)} maple spacer strip to the end's inside face between "

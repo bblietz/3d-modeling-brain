@@ -5,14 +5,14 @@ drawer bench (projects/Drawer-bench) is built, with CLEAR (5 in) of open floor u
 robot vacuum. The client asked for a freestanding bench with room for the Roomba on 2026-10-26; the built-in design
 stays untouched in projects/Built-in-bench in case they go back.
 
-Posts (Brian's pick A from the leg options, 2026-10-26; 2-1/4 in since 2026-11-29): 2-1/4 in square soft maple, three
+Posts (Brian's pick A from the leg options, 2026-10-26; 2-1/4 in on 2026-11-29, 2-1/8 since 2026-12-03): 2-1/8 in square soft maple, three
 3/4 layers, floor to the underside of the top, 3/8 in chamfer on the three outside vertical edges full length (the
 inside corner square), straight to the floor. Every case joint is glue and Kreg
 pocket screws (Brian 2026-11-20: "i have a kreg, switch all the case joints"; it replaced the drawer bench's stopped
 grooves and notched panel corners, the bottom's rabbets and the partition dado): the painted 3/4 ply ends and the 3/4
 ply back butt the posts 1/2 in behind the post faces, pocket-screwed from their inside faces; the bottom butts the
 ends and the back, pocket-screwed from its underside, notched around the posts; the partition stands on the bottom,
-screwed up through it, and is pocket-screwed to the back. The drawer fronts run between the front posts 1/4 in behind
+screwed up through it, and is pocket-screwed to the back. The drawer fronts run between the front posts 1/8 in behind
 their faces with 1/8 reveals. The drawer
 runners mount the frameless way on both sides: on the partition, and on the post side on a spacer strip glued to the
 end panel flush with the posts' inner faces (Brian 2026-11-29), the runner's first front screw in the post.
@@ -70,9 +70,9 @@ CUSHION_H = 3 * IN
 CLEAR = 5 * IN              # floor to the underside of everything but the posts: the robot vacuum (tallest Roomba 3.9 in)
 SIDE_AIR = 0.25 * IN        # top end to each side wall (Brian 2026-11-01: 1/4 in to the walls all round)
 WALL_GAP = 0.25 * IN        # top rear edge to the back wall
-BB_CLEAR = 0.75 * IN        # rear posts clear of the baseboard-and-shoe estimate
+BB_CLEAR = 1.0 * IN         # rear posts clear of the baseboard-and-shoe estimate (2-1/4 off the wall since the 2-1/8 posts, 2026-12-03)
 OVERHANG = 0.75 * IN        # top past the posts at the front
-END_OVERHANG = 1.5 * IN     # top past the posts at the ends (the posts stayed put when the top grew to the walls)
+END_OVERHANG = 1.625 * IN   # 1-5/8 since the 2-1/8 posts (the 58 in back was already cut); top past the posts at the ends (the posts stayed put when the top grew to the walls)
 GAP = 0.125 * IN            # reveals: fronts to posts, under the top
 GAP_MID = 0.25 * IN         # between the two fronts: 1/4, so each front is a round 28-3/4 (Brian 2026-11-29: no 32nds, few 16ths)
 ROUND = 0.125 * IN          # eased arrises of the top: front and both ends
@@ -84,13 +84,15 @@ TS = 0.75 * IN              # solid maple: top, cleat
 FACE_T = 0.75 * IN          # the front frames are 3/4 poplar as bought, no planing to the ply thickness (2026-11-29)
 
 # ---------------------------------------------------------------- posts (the drawer bench's construction)
-POST = 2.25 * IN            # square; soft maple, three 3/4 layers of 1x6 glued, no face planing (Brian 2026-11-29: 2-1/4 legs, 3 layers)
+POST = 2.125 * IN           # square; three 3/4 layers of 1x6 glued (2-1/4), planed square to 2-1/8 (Brian 2026-12-03: "I already cut the sides, back, and
+                            # bottom. Table legs need to be 2 1/8"): the cut ends (17-3/4), back (58) and bottom (60 x 20, notched 1 x 1-1/4 x 1) stay as cut,
+                            # so the posts close in on them: each post keeps its two INNER faces where they were and loses 1/8 on its two outer faces
 CHAMFER = 0.375 * IN        # the three outside vertical edges, full length; the inside corner stays square (Brian 2026-11-29)
 PANEL_IN = 1.0 * IN         # the ends' and the back's INNER faces stand 1 in outboard of the posts' inner faces, so the
                             # bottom is a round 60 x 20 and the spacer strip a round 1 in (Brian 2026-11-29: no 32nds)
 PANEL_FACE = POST - PANEL_IN      # 1-1/4: a panel's INSIDE face from the post's outer face, the number to set a square to
-SETBACK = POST - PANEL_IN - T18   # what is left in front of the panel: about 1/2 (17/32 with 18 mm ply), never measured
-FRONT_SETBACK = 0.25 * IN   # drawer fronts behind the post faces
+SETBACK = POST - PANEL_IN - T18   # what is left in front of the panel: a little under 1/2, never measured
+FRONT_SETBACK = 0.125 * IN  # drawer fronts behind the post faces: 1/8 since the 2-1/8 posts (the bottom's front edge, already cut, sets the fronts' back faces)
 
 # ---------------------------------------------------------------- joinery
 RABBET_D = 0.25 * IN        # drawer boxes: the ends in the sides, the bottom in its groove
@@ -220,7 +222,7 @@ post_fl = make_post(X0, YF0, True)
 post_rl = make_post(X0, YB0, False)
 post_fr = mirror(post_fl, Plane.YZ.offset(XC))
 post_rr = mirror(post_rl, Plane.YZ.offset(XC))
-_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, with the edges kept flush; the board faces need no planing, three layers make the 2-1/4; joint and plane only the two edge-grain faces to 2-1/4 and cut to length; the glue lines show on those two faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on the "
+_POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, then plane the block square to 2-1/8: joint one glued-edge face and one board face, then plane the other two to 2-1/8, taking about the same off opposite faces so the middle layer stays centered; cut to length; the glue lines show on the two edge-grain faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); {inch(CHAMFER)} chamfer on the "
               f"three outside vertical edges, full length; the inside corner (hidden in the case) stays square; no grooves: the end panel butts the face toward the other post of that end, "
               f"its inside face {inch(PANEL_FACE)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
 add("post_front", post_fl, 2, SOFT_MAPLE,
@@ -246,7 +248,7 @@ end_l = _box(END_X0, END_Y0, PANEL_Z0, T18, END_Y1 - END_Y0, TOP_Z0 - PANEL_Z0)
 end_r = mirror(end_l, Plane.YZ.offset(XC))
 add("end", end_l, 2, PLY18,
     f"plain rectangle; show face out, face grain vertical, painted white (bottom edge banded); butts the posts with its "
-    f"INSIDE face {inch(PANEL_FACE)} in from the posts' outer faces (set a combination square to {inch(PANEL_FACE)}): that puts the {inch(PANEL_IN)} spacer strip flush with the posts' inner faces and leaves the outer face about 1/2 back; top edge flush "
+    f"INSIDE face {inch(PANEL_FACE)} in from the posts' outer faces (set a combination square to {inch(PANEL_FACE)}): that puts the {inch(PANEL_IN)} spacer strip flush with the posts' inner faces and leaves the outer face a little under 1/2 back; top edge flush "
     f"with the post tops; glue and 2 Kreg pockets on the INSIDE face at each vertical edge, "
     f"{inch(END_PH_Z[0] - PANEL_Z0)} and {inch(END_PH_Z[1] - PANEL_Z0)} up from the bottom edge, "
     f"{inch(PH_SCREW)} fine-thread screws into the posts; mirror pair", inst=[("end_l", end_l), ("end_r", end_r)])
@@ -254,13 +256,13 @@ add("end", end_l, 2, PLY18,
 back = _box(BACK_X0, BACK_Y0, PANEL_Z0, BACK_X1 - BACK_X0, T18, TOP_Z0 - PANEL_Z0)
 add("back", back, 1, PLY18,
     f"plain rectangle, face grain vertical; butts the rear posts' inner faces with its INSIDE face {inch(PANEL_FACE)} in from their rear faces (set a combination square to {inch(PANEL_FACE)}; "
-    f"the outer face lands about 1/2 in), top edge flush with the post tops; glue and 2 Kreg pockets on the INSIDE face at each end, "
+    f"the outer face lands a little under 1/2 in), top edge flush with the post tops; glue and 2 Kreg pockets on the INSIDE face at each end, "
     f"{inch(BACK_PH_Z[0] - PANEL_Z0)} and {inch(BACK_PH_Z[1] - PANEL_Z0)} up from the bottom edge (above the runner "
     f"height, below the cleat), {inch(PH_SCREW)} fine-thread screws into the posts; with no wall screws it is what "
     "keeps the case square")
 
 # ================================================================ runner spacer strips (Brian 2026-11-29: "Add a spacer strip")
-# The 2-1/4 in front post is too shallow for the Blum runner's second front hole, so a strip glued to each end's inside
+# The 2-1/8 in front post is too shallow for the Blum runner's second front hole, so a strip glued to each end's inside
 # face, flush with the posts' inner faces, carries the post-side runner the frameless way, full length; no rear brackets.
 STRIP_T = PANEL_IN
 STRIP_H = 2.5 * IN           # two layers side by side fit a 1x6, so they come out of the maple boards' offcuts

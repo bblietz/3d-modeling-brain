@@ -5,7 +5,7 @@ lumber I need to buy; assume 8 ft maple boards 1x6, full 4x8 sheets of plywood, 
 Stock: 1x6 x 8 ft S4S soft maple (3/4 x 5-1/2 x 96 actual) for every solid part (Brian 2026-11-20: "no hard maple,
 all soft", and "i can't source 12/4 maple, so the legs will be made from 1x6") and 4 x 8 sheets for the ply. Parts
 thicker than a board (the posts) become face-glued layers, each a planing allowance wider and an inch longer than
-the part: three 3/4 layers make the 2-1/4 posts, only the width planed. Parts wider than a board (the top) become a glue-up
+the part: three 3/4 layers glue up to 2-1/4 and are planed square to the 2-1/8 posts. Parts wider than a board (the top) become a glue-up
 of strips, each a jointing allowance wider than its share and an inch longer for squaring the ends. Pieces are
 shelf-packed onto each unit of stock, longest first, with a saw kerf between them: a shelf runs across the width
 of the board or sheet and is as long as its longest piece; within a shelf, shorter pieces go end to end in a
