@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash can gap cover: options</title>
+<style>
+  :root { --ink:#22262b; --mut:#5d6670; --line:#d9dde2; --bg:#eef1f4; --card:#fff;
+          --wood:#e3c48f; --woodline:#a8834a; --part:#1f7a6d; --partfill:#bfe5dd; --warn:#b4541a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:36px 0 10px; }
+  p.lead { color:var(--mut); margin:0 0 16px; max-width:70ch; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  figure img { width:100%; height:230px; object-fit:cover; display:block; }
+  figcaption { padding:8px 10px; font-size:14px; color:var(--mut); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card.rec { border:2px solid var(--part); }
+  .card h3 { margin:0 0 2px; font-size:18px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; color:#fff; background:var(--part); border-radius:4px; padding:4px 10px; margin-left:6px; vertical-align:middle; }
+  .card svg { width:100%; height:auto; background:#f8fafb; border:1px solid var(--line); border-radius:6px; margin:8px 0; }
+  .card ul { margin:6px 0 0; padding-left:18px; font-size:14.5px; }
+  .card li { margin:2px 0; }
+  .minus { color:var(--warn); }
+  table { border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  td, th { padding:7px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:15px; }
+  th { color:var(--mut); font-weight:600; }
+  .ask { background:#fff7e8; border:1px solid #e6c88a; border-radius:10px; padding:12px 16px; }
+  .ask li { margin:4px 0; }
+  .lbl { font:2.3px system-ui, sans-serif; fill:#4b535c; }
+  .plan .lbl { font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Trash can gap cover</h1>
+<p class="lead">A printed strip that closes the slot between the back of the door and the front edge of the can shelf, held by friction only. Four ways to hold it, drawn to scale in cross section (looking along the gap, door on the left, can on the right).</p>
+
+<h2>What I read from your photos</h2>
+<div class="photos">
+  <figure><img src="images/IMG_1825.jpg" alt="Pull-out from above"><figcaption>The pull-out from above. The slot runs the full width of the shelf, right behind the door.</figcaption></figure>
+  <figure><img src="images/IMG_1820.jpg" alt="Gap close-up"><figcaption>The gap: door top, door back face, dark slot, shelf strip, bag.</figcaption></figure>
+  <figure><img src="images/IMG_1824.jpg" alt="Tape across the gap"><figcaption>Tape hooked on the door back. Shelf starts near 5/16 in. An L bracket sits on the shelf and bridges the slot.</figcaption></figure>
+  <figure><img src="images/IMG_1821.jpg" alt="Tape along the shelf"><figcaption>Shelf width along the slot: about 17-5/8 in.</figcaption></figure>
+</div>
+
+<h2>Numbers I am working from</h2>
+<table>
+  <tr><th>Dimension</th><th>My read</th><th>How sure</th></tr>
+  <tr><td>Gap, door back to shelf edge</td><td>about 5/16 in (8 mm)</td><td>Low. Could be 1/4 to 3/8 in. Please measure.</td></tr>
+  <tr><td>Gap length (shelf width)</td><td>about 17-5/8 in (448 mm)</td><td>Good, within 1/8 in</td></tr>
+  <tr><td>Shelf strip between gap and can cutout</td><td>about 3/4 in</td><td>Fair</td></tr>
+  <tr><td>Shelf thickness</td><td>3/4 in assumed</td><td>Not visible in the photos</td></tr>
+  <tr><td>L brackets across the gap</td><td>about 1 in wide, count and positions unknown</td><td>One seen</td></tr>
+</table>
+<p class="lead" style="margin-top:10px">The gap is longer than the printer bed (256 mm), so every option prints as <b>two halves of about 8-13/16 in</b> that butt together in the middle. Each half gets a notch where a bracket crosses.</p>
+
+<h2>Options</h2>
+<div class="grid" id="opts"></div>
+
+<h2>Top style (works with A, B or C)</h2>
+<div class="grid" id="tops"></div>
+
+<h2>How it lies along the gap</h2>
+<div class="card plan">
+<svg viewBox="0 0 1000 150" role="img" aria-label="Plan view of the two halves">
+  <rect x="20" y="20" width="960" height="26" fill="var(--wood)" stroke="var(--woodline)"/>
+  <text class="lbl" x="26" y="38">door (back face)</text>
+  <rect x="50" y="88" width="900" height="40" fill="var(--wood)" stroke="var(--woodline)"/>
+  <text class="lbl" x="56" y="120">shelf strip, can cutout below</text>
+  <rect x="50" y="46" width="448" height="50" fill="var(--partfill)" stroke="var(--part)" stroke-width="2"/>
+  <rect x="502" y="46" width="448" height="50" fill="var(--partfill)" stroke="var(--part)" stroke-width="2"/>
+  <rect x="150" y="44" width="50" height="60" fill="#222"/><rect x="800" y="44" width="50" height="60" fill="#222"/>
+  <text class="lbl" x="230" y="76">half 1, about 8-13/16 in</text>
+  <text class="lbl" x="560" y="76">half 2, about 8-13/16 in</text>
+  <text class="lbl" x="150" y="145">bracket notch (positions are a guess)</text>
+</svg>
+</div>
+
+<h2>What I need from you</h2>
+<div class="ask">
+<ol>
+  <li><b>Pick an option</b> (A, B, C or D) and a top style (flat or ramp).</li>
+  <li><b>Gap width</b> at the left end, the middle and the right end. Drill bits or stacked coins as feeler gauges work well.</li>
+  <li><b>Shelf thickness</b>, and whether anything sits in the slot within 3/4 in below the shelf top.</li>
+  <li><b>Brackets:</b> how many cross the gap, how wide, and the distance from the left end of the shelf to each one.</li>
+</ol>
+</div>
+</main>
+
+<script>
+// Cross sections in mm. Origin: door back face at x=0, shelf top at y=0, y down.
+const GAP = 8, SH = 19;
+function scene(part, note) {
+  return `<svg viewBox="-16 -24 52 52" role="img">
+    <rect x="-16" y="-20" width="16" height="48" fill="var(--wood)" stroke="var(--woodline)" stroke-width=".3"/>
+    <rect x="${GAP}" y="0" width="20" height="${SH}" fill="var(--wood)" stroke="var(--woodline)" stroke-width=".3"/>
+    <path d="M30 -3 h6 v31 h-3 v-28 h-3 z" fill="#c9ced4" stroke="#8a929b" stroke-width=".3"/>
+    <text class="lbl" x="-15" y="-21">door</text><text class="lbl" x="12" y="12">shelf</text><text class="lbl" x="29" y="-4.5">can</text>
+    <g fill="var(--partfill)" stroke="var(--part)" stroke-width=".35" stroke-linejoin="round">${part}</g>
+    </svg><div style="font-size:14px;color:var(--mut);margin-bottom:6px">${note}</div>`;
+}
+const cap = `<rect x="0.3" y="-1.6" width="23" height="1.6" rx=".6"/>`;
+const fin = (d) => `<path d="${d}" fill="none" stroke="var(--part)" stroke-width="1.2" stroke-linecap="round"/>`;
+const opts = [
+ { id:"A", name:"Spring-fin cap", rec:true,
+   svg: cap + fin("M2.6 0 L0.7 11 L2 14") + fin("M5.4 0 L7.3 11 L6 14"),
+   note:"fins relaxed 9.5 mm, squeezed to the gap",
+   pro:["Two thin fins spring against the door and the shelf edge","Forgives about 1/16 in of gap variation along the length","Pulls straight out by hand","PETG, 0.6 nozzle, prints cap-down with no supports"],
+   con:["Fins are thin; a hard yank sideways could crack one"] },
+ { id:"B", name:"Crush-rib plug",
+   svg: cap + `<path d="M0.25 0 v12 q0 1 1 1 h5.5 q1 0 1 -1 v-12 h-1.3 v11 h-4.9 v-11 z"/>` +
+        [3,9].map(y=>`<circle cx="0.2" cy="${y}" r=".5"/><circle cx="7.8" cy="${y}" r=".5"/>`).join(""),
+   note:"rigid plug, 0.25 mm clearance, small ribs crush",
+   pro:["The validated lid recipe: rigid plug, crush ribs own the fit","Stiffest and most solid feel"],
+   con:["Needs the gap known to about 0.2 mm, and the gap to be even end to end","Likely needs one small test coupon first"] },
+ { id:"C", name:"Snap-under hook",
+   svg: cap + `<path d="M6.6 0 v19.4 l1.4 2 h2.6 v-1.6 h-2.6 v-19.8 z"/>` + fin("M3.5 0 L0.6 6"),
+   note:"toe catches under the shelf, lip rests on the door",
+   pro:["Hooks under the shelf edge, so it cannot lift out when a bag drags over it","Does not depend on the gap width at all"],
+   con:["Needs the shelf thickness to 1/64 in","Needs the slot clear below the shelf","Harder to remove: push toward the can, then lift"] },
+ { id:"D", name:"TPU bulb seal",
+   svg: `<rect x="0.3" y="-1.2" width="23" height="1.2" rx=".5"/><ellipse cx="4" cy="6.5" rx="3.6" ry="6" fill="#fff"/>`,
+   note:"soft hollow bulb, relaxed 9.5 mm wide",
+   pro:["Soft TPU bulb squeezes to any gap from 1/4 to 3/8 in","Quiet, no rattle, kind to the door finish","No measuring needed beyond the length"],
+   con:["TPU prints slowly and the top will not look as crisp","Flexible cap can curl up at the ends over time"] },
+];
+document.getElementById("opts").innerHTML = opts.map(o => `
+  <div class="card ${o.rec?"rec":""}"><h3>${o.id}. ${o.name}${o.rec?'<span class="tag">recommended</span>':""}</h3>
+  ${scene(o.svg, o.note)}
+  <ul>${o.pro.map(t=>`<li>${t}</li>`).join("")}${o.con.map(t=>`<li class="minus">${t}</li>`).join("")}</ul></div>`).join("");
+
+const tops = [
+ { name:"Flat cap", svg: cap + fin("M2.6 0 L0.7 11 L2 14") + fin("M5.4 0 L7.3 11 L6 14"),
+   note:"1/16 in thick, flush on the shelf",
+   pts:["Lowest profile, nearly invisible","Leaves a small ledge at the door where crumbs can sit"] },
+ { name:"Ramp", svg: `<path d="M0.3 -12 L0.3 0 L23.3 0 L23.3 -1.2 L2 -12.6 z"/>` + fin("M2.6 0 L0.7 11 L2 14") + fin("M5.4 0 L7.3 11 L6 14"),
+   note:"1/2 in tall against the door, slopes to the can",
+   pts:["Anything that lands on it slides toward the can","Hides an uneven gap at the door","Taller: check it clears the bag rim and the cabinet opening"] },
+];
+document.getElementById("tops").innerHTML = tops.map(o => `
+  <div class="card"><h3>${o.name}</h3>${scene(o.svg, o.note)}<ul>${o.pts.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
+</script>
+</body>
+</html>

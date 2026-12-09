@@ -1,0 +1,81 @@
+{
+ "file": "/home/brian/ClaudeProjects/3d-modeling-brain/projects/Trash-can-gap-cover/gap-cover.3mf",
+ "presets": {
+  "machine": "Bambu Lab X2D 0.6 nozzle",
+  "process": "0.30mm Standard @BBL X2D 0.6 nozzle",
+  "filament": "Bambu PETG Basic @BBL X2D"
+ },
+ "overrides": {
+  "curr_bed_type": "Textured PEI Plate",
+  "skirt_loops": "2",
+  "skirt_distance": "3",
+  "skirt_height": "1",
+  "brim_type": "no_brim",
+  "wall_loops": "2",
+  "enable_support": "0"
+ },
+ "objects": 2,
+ "plates": 1,
+ "gap_mm": 15.0,
+ "placement_mm": {
+  "gap-cover-half1": {
+   "min_mm": [
+    98.55,
+    12.58,
+    0.0
+   ],
+   "max_mm": [
+    120.5,
+    243.42,
+    17.22
+   ]
+  },
+  "gap-cover-half2": {
+   "min_mm": [
+    135.5,
+    16.08,
+    0.0
+   ],
+   "max_mm": [
+    157.45,
+    239.92,
+    17.22
+   ]
+  }
+ },
+ "slice": {
+  "time": "0:37",
+  "seconds": 2233,
+  "gcode_estimate": "37m 13s",
+  "grams": 22.9,
+  "layers": 57,
+  "top_z": 17.1,
+  "toolpath_xy_mm": [
+   95.52,
+   8.89,
+   161.14,
+   247.25
+  ],
+  "skirt_y_mm": [
+   8.89,
+   247.25
+  ],
+  "skirt_margin_y_mm": [
+   8.89,
+   8.75
+  ],
+  "feature_mm": {
+   "Internal solid infill": 2982.2,
+   "Outer wall": 2115.6,
+   "Top surface": 1043.0,
+   "Bottom surface": 968.4,
+   "Inner wall": 264.0,
+   "Gap infill": 181.8,
+   "Skirt": 77.4
+  },
+  "bridge_overhang_floating_mm_by_z": {},
+  "bridge_overhang_floating_on_fins": {},
+  "slicer_warnings": [],
+  "slice_log": "/tmp/gap-cover-3mf-c5fixcn5/sliced-slice.log"
+ }
+}
