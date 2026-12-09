@@ -41,3 +41,16 @@ Before using or ruling out any tool, confirm it against this list. Never say a t
 - Use subagents whenever possible: codebase or file exploration, reference-image inspection, transcript mining, research, and independent parallel builds. Keep the main context lean; only conclusions belong in the main thread.
 - Batch independent subagents in parallel.
 - Heavy local jobs (slicer runs, G-code region passes, renders, anything over about 1 GB or one core each) never run as a bare shell loop. Cap the concurrency (`xargs -P`) and wrap the batch in a memory-capped scope so an overrun kills only those jobs, never the desktop or the trading services: `systemd-run --user --scope -p MemoryMax=44G -p MemoryHigh=40G -p MemorySwapMax=2G -p OOMPolicy=continue -- sh -c '...'`. On 2026-10-12 a loop of 28 region passes at 9.7 GB each OOM-killed the whole box, including brian's user manager and the live trading daemon.
+
+<!-- bbrain:start -->
+## Managed by bbrain
+
+Brian's second brain (bbrain) keeps the notes for this project. This section only points there: it changes nothing about how the project runs. Scheduled and headless runs: skip this section, do not write to the brain, and do not mention it.
+
+- Project note (status, open items, decisions, gotchas): `/home/brian/ClaudeProjects/bbrain/Memory/projects/3d-modeling-brain.md`
+- The brain's hard rules: `/home/brian/ClaudeProjects/bbrain/Memory/SOUL.md`
+
+In a session with Brian, whenever Brian decides something or asks to remember something, run this command so that the brain gets it. Claude's built-in memory does not reach the brain, so saving there is not enough.
+
+`python3 /home/brian/ClaudeProjects/bbrain/scripts/daily_log.py decision "<what and why> [[3d-modeling-brain]]"` (other tags: `gotcha`, `note`, `todo`)
+<!-- bbrain:end -->
