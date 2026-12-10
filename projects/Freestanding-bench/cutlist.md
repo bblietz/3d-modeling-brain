@@ -36,7 +36,7 @@ Every cut is on the 1/8 in. Sheet thickness is the stock as bought (3/4 ply runs
 
 ## Materials not cut
 
-- 2 pair Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B): hardware. one pair per drawer; 90 lb dynamic; runner fronts at the line of the fronts' back faces (check Blum's sheet for the setback)
+- 2 pair Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B): hardware. one pair per drawer; 100 lb (Blum's static rating); runner fronts at the line of the fronts' back faces (Blum's inset rule, checked against Blum's installation sheet 2026-12-09); Rockler's 18 in kit #47648 includes locking devices and rear brackets, the brackets are not used
 - 2 pair Blum locking devices T51.1901 R and L: hardware. front corners under the drawer bottom, screwed into the 1/2 box front: use #6 x 1/2 so the points stay inside it
 - 2 ea Brass bar pull, 8 in: hardware. break-away machine screws long enough for 1/2 panel + 1/2 box front
 - 4 ea Figure-8 tabletop fasteners: hardware. cleat to top

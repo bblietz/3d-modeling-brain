@@ -22,7 +22,7 @@ pilaster faces as before. The posts stand inside it: the rear posts 2 in off the
 baseboard and shoe (about 1-1/4 in, unmeasured) with no notch, so the top overhangs them 1-3/4 at the back, 1-1/2 at
 the ends and 3/4 at the front (Brian 2026-11-01: no notch, the top 1/4 in from the walls all round). Standing the
 posts off the baseboard costs the case 1-3/4 in of depth, so the drawers run on 18 in Blum 563H (Brian's pick over
-pulling the case forward or the baseboard out): inside depth 510 mm against Blum's 481 for the 18 in class. The
+pulling the case forward or the baseboard out): inside depth 510 mm against Blum's 480 for the 18 in class. The
 Blum rear-bracket gap first set the 2 in; the spacer strips retired the brackets in 2026-11-29 and the 2 in stays.
 
 What carried over unchanged (Brian's locked picks): wood top at 14 in (seat 17 in), 1-1/2 in maple frames around 1/2
@@ -111,7 +111,7 @@ UM_BOTTOM_CLEAR = 14.0      # opening bottom to drawer side bottom edge
 UM_TOP_CLEAR = 7.0          # drawer side top edge to opening top (Blum 2022/2025: opening - 21)
 UM_RECESS = 13.0            # drawer side bottom edge to underside of the bottom
 UM_FRONT_GAP = 0.0          # box front against the fronts' back faces: the front is glued on (Brian 2026-11-29); was 1.5 mm of air
-UM_MIN_DEPTH = 481.0        # inside depth from the fronts' back faces to the back's inner face, frameless side (557 for 21 in)
+UM_MIN_DEPTH = 480.0        # (Blum INST-TDM563H-563, read 2026-12-09) inside depth from the fronts' back faces to the back's inner face, frameless side (557 for 21 in)
 UM_BRACKET_MIN, UM_BRACKET_MAX = 6.0, 48.0   # runner rear end to the back's inner face, rear-bracket side
 UM_SCREW_Y = (7.0, 34.0)    # runner front screw holes behind the runner front, into the post's inner face
 RUNNER_SETBACK = T12 + FACE_T - 11.5 + FRONT_SETBACK   # runner front behind the post face (Blum inset rule plus the setback)
@@ -652,7 +652,7 @@ if TMP:
 if os.environ.get("EXPORT"):
     HARDWARE_LINES = [
         {"part": "Blum TANDEM plus BLUMOTION 563H, 18 in (563H4570B)", "qty": 2, "unit": "pair",
-         "material": "hardware", "notes": "one pair per drawer; 90 lb dynamic; runner fronts at the line of the fronts' back faces (check Blum's sheet for the setback)"},
+         "material": "hardware", "notes": "one pair per drawer; 100 lb (Blum's static rating); runner fronts at the line of the fronts' back faces (Blum's inset rule, checked against Blum's installation sheet 2026-12-09); Rockler's 18 in kit #47648 includes locking devices and rear brackets, the brackets are not used"},
         {"part": "Blum locking devices T51.1901 R and L", "qty": 2, "unit": "pair", "material": "hardware",
          "notes": "front corners under the drawer bottom, screwed into the 1/2 box front: use #6 x 1/2 so the points stay inside it"},
         {"part": "Brass bar pull, 8 in", "qty": 2, "unit": "ea", "material": "hardware",

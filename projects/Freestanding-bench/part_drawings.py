@@ -673,7 +673,7 @@ def partition():
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} deep, face grain vertical"), [v],
           f"No dado: the bottom edge stands on the case bottom's top face and takes 3 countersunk #8 x 2 screws driven up through the bottom "
           "(pre-drill into the ply edge); the rear edge butts the back, glued and pocket-screwed. The partition-side Blum runners mount to "
-          "its faces the frameless way, fronts at its front edge (check Blum's sheet), low on the face, below the pockets. Cut to "
+          "its faces the frameless way, fronts at its front edge, low on the face, below the pockets. Cut to "
           f"{dt(H)} it stops a hair (1/32) under the top: the top's pocket screws draw down onto it. Datums: the REAR edge and the "
           "bottom edge.")
     pr = cut_probes(*nt, "+y")

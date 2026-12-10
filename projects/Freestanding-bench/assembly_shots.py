@@ -78,7 +78,7 @@ STEPS = [
      f"All four runners mount the frameless way, #6 x 5/8: on the post side the first front screw goes into the post's "
      f"inner face and the rest into the spacer strip (the second front hole falls on the post / strip joint, leave it "
      f"empty); on the partition side into the partition. All four level on the case bottom, fronts "
-     f"on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the post faces (check Blum's sheet for the setback). No rear brackets."),
+     f"on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the post faces (Blum's inset rule). No rear brackets."),
     ("step-07", "Drawer boxes",
      ("dside_", "dfront_", "dback_", "dbot_"),
      f"Glue each 1/2 Baltic birch box up around its bottom, {inch(BOX_H)} in tall: front and back in the side rabbets, bottom in "
