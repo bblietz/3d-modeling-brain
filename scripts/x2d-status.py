@@ -11,7 +11,8 @@ older one (the Beta config was found truncated to 0 bytes on 2026-09-10,
 while the older one still held a working code); override with env
 X2D_ACCESS_CODE. The code itself never enters the vault. IP and serial default to the printer
 discovered 2026-08-20 (knowledge/x2d-printer-control.md); override with
-X2D_IP / X2D_SERIAL.
+X2D_IP / X2D_SERIAL. The IP is DHCP and moves: if nothing answers at the
+default, the printer's own SSDP announcement is listened for and used.
 
 Usage (vault root):
   .venv/bin/python scripts/x2d-status.py            # summary
@@ -19,12 +20,12 @@ Usage (vault root):
   .venv/bin/python scripts/x2d-status.py --seconds 25
 Needs paho-mqtt (installed in the vault .venv).
 """
-import argparse, json, os, ssl, sys, time
+import argparse, json, os, re, socket, ssl, sys, time
 from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
-DEFAULT_IP = "192.168.1.50"   # DHCP: moved from .68 by 2026-09-29; SSDP re-finds it (knowledge/x2d-printer-control.md)
+DEFAULT_IP = "192.168.1.11"   # DHCP: .68, then .50 by 2026-09-29, .11 by 2026-12-11; when it moves again, discover() re-finds it
 DEFAULT_SERIAL = "20P6AJ641301478"
 CONFS = [
     Path.home() / ".config/BambuStudioBeta/BambuStudio.conf",
@@ -51,6 +52,23 @@ def access_code(serial):
         "no LAN access code found; set X2D_ACCESS_CODE, or read it off the "
         "printer screen under Settings > Network.\n  " + "\n  ".join(tried)
     )
+
+
+def discover(serial, seconds=12.0):
+    """The printer's current IP from its SSDP NOTIFY on UDP 2021 (sent every few seconds), or None."""
+    rx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    rx.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    rx.bind(("", 2021))
+    rx.settimeout(1.0)
+    end = time.time() + seconds
+    while time.time() < end:
+        try:
+            data, addr = rx.recvfrom(4096)
+        except socket.timeout:
+            continue
+        if re.search(rf"USN:\s*{re.escape(serial)}\b", data.decode(errors="replace")):
+            return addr[0]
+    return None
 
 
 def decode_nozzle(t):
@@ -93,7 +111,11 @@ def main():
     try:
         c.connect(ip, 8883, keepalive=30)
     except Exception as e:
-        sys.exit(f"MQTT connect to {ip}:8883 failed: {e!r}")
+        found = None if "X2D_IP" in os.environ else discover(serial)
+        if not found or found == ip:
+            sys.exit(f"MQTT connect to {ip}:8883 failed: {e!r}; no SSDP announcement from {serial} either")
+        print(f"note: nothing at {ip}; the printer announces itself at {found}. Update DEFAULT_IP in {os.path.basename(__file__)}.")
+        c.connect(found, 8883, keepalive=30)
     c.loop_start()
     time.sleep(a.seconds)
     c.loop_stop()
