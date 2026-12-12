@@ -163,7 +163,8 @@ BOT_Z1 = BOT_Z0 + T18
 OPEN_H = TOP_Z0 - BOT_Z1
 PANEL_Z0 = CLEAR                          # ends and back: bottom edge, flush with the bottom's underside
 PART_X0 = XC - T18 / 2
-OPEN_W = PART_X0 - POST_IN_L              # one bay: post inner face to the partition
+FILL_T = 0.5 * IN                         # filler strip on BOTH sides of each bay (Brian 2026-12-12: box fronts and backs were cut 26-1/2, an inch short; "I prefer to put a .5 filler strip on both sides")
+OPEN_W = PART_X0 - POST_IN_L - 2 * FILL_T  # one bay, filler strip to filler strip
 FRONT_W = (POST_IN_R - POST_IN_L - 2 * GAP - GAP_MID) / 2
 FRONT_Z0 = CLEAR                          # fronts flush with the case underside
 FRONT_H = TOP_Z0 - GAP - FRONT_Z0
@@ -221,8 +222,7 @@ post_rr = mirror(post_rl, Plane.YZ.offset(XC))
 _POST_NOTE = (f"{inch(POST)} square x {inch(TOP_Z0)} (glue up three 3/4 layers cut from the 1x6 boards, each 2-3/8 x 14-1/4, then plane the block square to 2-1/8: joint one glued-edge face and one board face, then plane the other two to 2-1/8, taking about the same off opposite faces so the middle layer stays centered; cut to length; the glue lines show on the two edge-grain faces, turn them to the side faces, toward the side wall and toward the drawers, so the front and back show face grain); all four edges square, no chamfers: just break the sharp corners with sandpaper; no grooves: the end panel butts the face toward the other post of that end, "
               f"its inside face {inch(PANEL_FACE)} in from the outer face, and is pocket-screwed into it; bare under Osmo; left/right mirrored")
 add("post_front", post_fl, 2, SOFT_MAPLE,
-    _POST_NOTE + "; the Blum runner's first front hole lands on the inner face (#6 x 5/8, drilled through the runner); "
-    "its second hole falls on the post / spacer strip joint, leave it empty; the rest of the runner screws into the strip",
+    _POST_NOTE + "; a 1/2 filler strip covers the inner face behind the drawer front, and the Blum runner screws to that",
     inst=[("post_fl", post_fl), ("post_fr", post_fr)])
 add("post_rear", post_rl, 2, SOFT_MAPLE,
     _POST_NOTE + f"; the back butts its inner face, inside face {inch(PANEL_FACE)} in from the rear face, pocket-screwed into it; no "
@@ -293,11 +293,11 @@ add("runner_strip", strip_l, 2, SOFT_MAPLE,
     f"two 3/4 maple layers (offcuts of the post boards) glued face to face, then planed to {inch(STRIP_T)}; its face lands flush with the posts' "
     f"inner faces and so sets where the end panel sits; stands on the case bottom between the posts (set its height on the end with an offcut of the bottom's plywood), glued to the end's inside face with "
     f"{len(STRIP_SCREW_Y)} countersunk #8 x 1-1/2 screws, {inch(STRIP_SCREW_Z - BOT_Z1)} up (above the runner); the "
-    "post-side Blum runner screws to it (#6 x 5/8) the frameless way, no rear bracket; mirror pair",
+    "a 1/2 filler strip glues over it and the posts' inner faces, and the post-side Blum runner screws to that; no rear bracket; mirror pair",
     inst=[("strip_l", strip_l), ("strip_r", strip_r)])
 
 PART_Z0 = BOT_Z1                           # stands on the bottom
-PART_PH_Z = [PART_Z0 + 2.5 * IN, PART_Z0 + 4.25 * IN]
+PART_PH_Z = [PART_Z0 + 3.0 * IN, PART_Z0 + 4.5 * IN]   # above the filler strips
 PART_H = 7.5 * IN                          # round; it stops short of the top by what the ply is under 3/4 (1/32)
 PART_Z1 = PART_Z0 + PART_H
 PART_SHY = TOP_Z0 - PART_Z1
@@ -308,8 +308,22 @@ add("partition", partition, 1, PLY18,
     f"face grain vertical; stands on the bottom (3 #8 x 2 screws up through the bottom into its edge) and butts the "
     f"back; glue and 2 Kreg pockets on one face at the rear edge, {inch(PART_PH_Z[0] - PART_Z0)} and "
     f"{inch(PART_PH_Z[1] - PART_Z0)} up (above the runners, below the cleat notch), {inch(PH_SCREW)} coarse-thread "
-    f"screws into the back; front edge on the fronts' back faces (the partition-side runners mount to it the frameless "
-    f"way); notch the top rear corner {inch(TS)} deep x {inch(CLEAT_H)} tall for the cleat; at {inch(PART_H)} it stops a hair (1/32) under the top, and its two pocket screws draw the top down onto it")
+    f"screws into the back; front edge on the fronts' back faces (a 1/2 filler strip glues to each face along the bottom and carries the runner); notch the top rear corner {inch(TS)} deep x {inch(CLEAT_H)} tall for the cleat; at {inch(PART_H)} it stops a hair (1/32) under the top, and its two pocket screws draw the top down onto it")
+
+# filler strips (Brian 2026-12-12: "I accidentally cut the drawer front and back to 26.5. Change the design to fit", then
+# "I prefer to put a .5 filler strip on both sides instead of a 1 strip in the middle"): each bay is closed up 1/2 in on
+# the post side and 1/2 in on the partition side, so the boxes stay centered behind their fronts.
+_fill = lambda x: _box(x, BACK_Y1, BOT_Z1, FILL_T, CASE_D - BACK_Y1, STRIP_H)
+fill_pl, fill_cl = _fill(POST_IN_L), _fill(PART_X0 - FILL_T)
+fill_cr, fill_pr = mirror(fill_cl, Plane.YZ.offset(XC)), mirror(fill_pl, Plane.YZ.offset(XC))
+FILL_BRADS = 6
+add("filler_strip", fill_pl, 4, SOFT_MAPLE,
+    f"maple offcut planed to a true {inch(FILL_T)} (check it with a rule; do not use 1/2 plywood, it runs thin and the Blum runners need the width right); "
+    f"four alike, one on each side of each drawer bay: two on the partition's faces, two on the post side over the posts' inner faces and the runner strips; "
+    f"bottom edge on the case bottom, front end on the fronts' back-face line (flush with the partition's front edge), rear end against the back; "
+    f"glued, pinned with {FILL_BRADS} 18 ga 1 in brads each (stagger them on the two partition strips so they do not meet); "
+    "they close each bay up 1 in for the 26-1/2 box fronts and backs; all four Blum runners screw to them (#6 x 5/8)",
+    inst=[("fill_pl", fill_pl), ("fill_cl", fill_cl), ("fill_cr", fill_cr), ("fill_pr", fill_pr)])
 
 cleat = _box(POST_IN_L, CLEAT_Y0, CLEAT_Z0, POST_IN_R - POST_IN_L, TS, CLEAT_H)
 FIG8_XS = [POST_IN_L + u * IN for u in (8.75, 21.5, 36.5, 49.25)]
@@ -382,7 +396,7 @@ assert abs(_pb.min.Y - PANEL_Y0) < 1e-6 and abs((FACE_Y1 - _pb.max.Y) - GROOVE_W
 assert abs(_pb.max.Y - (GY0 + TONGUE_T)) < 1e-6, "tongue is not flush with the panel face"
 
 # ================================================================ drawer boxes: Blum 563H
-END_LEN = 27.5 * IN                         # box front and back: a round cut; Blum wants inside width = opening - 42 mm
+END_LEN = 26.5 * IN                         # box front and back AS CUT (Brian 2026-12-12; was 27-1/2), the bays are filled to suit; Blum wants inside width = opening - 42 mm
 BOX_IN_W = END_LEN - 2 * RABBET_D           # 27 in
 BOX_W = BOX_IN_W + 2 * T12
 assert abs(BOX_IN_W - (OPEN_W - UM_WIDTH_LOSS)) < 0.5, BOX_IN_W - (OPEN_W - UM_WIDTH_LOSS)
@@ -397,13 +411,13 @@ BOTTOM_REACH = BOTTOM_D - (BOX_D - 2 * T12)  # how far it enters the 1/4 front g
 assert 0.125 * IN <= BOTTOM_REACH <= RABBET_D, BOTTOM_REACH
 # the bottom butts the back (no groove, the hook bores are in the way), so it is glued and screwed through the back
 # (Brian 2026-11-21: "add the screws"): #6 x 1, pre-drilled, countersunk, on the bottom's center line
-BACK_SCREW_U = [u * IN for u in (3.5, 10.25, 17.25, 24)]            # from the back blank's end
+BACK_SCREW_U = [u * IN for u in (3.5, 10, 16.5, 23)]            # from the back blank's end
 BACK_SCREW_UP = UM_RECESS + T12 / 2                                  # above the back's bottom edge
 BITE_TOP = (BOX_Z0 + BOX_H) - (FRONT_Z0 + FRONT_H - STILE_W)   # box front overlap on the top rail
 BITE_BOT = (FRONT_Z0 + STILE_W) - BOX_Z0                       # and on the bottom rail
-BITE_SIDE = (FRONT_X0[0] + STILE_W) - (POST_IN_L + OPEN_W / 2 - BOX_W / 2 + T12 - RABBET_D)   # box front over each stile
+BITE_SIDE = (FRONT_X0[0] + STILE_W) - (POST_IN_L + FILL_T + OPEN_W / 2 - BOX_W / 2 + T12 - RABBET_D)   # box front over each stile: about 5/8 since the 26-1/2 box
 BRAD_L = 1.0 * IN           # 18 ga brads from inside the box: through the 1/2 box front into the poplar frame only
-BRAD_N = 8                  # per drawer: 2 into the top rail, 3 into each stile
+BRAD_N = 4                  # per drawer, into the top rail only
 
 
 def make_drawer(bay_x0, sfx):
@@ -434,8 +448,8 @@ def make_drawer(bay_x0, sfx):
     return side, side_r, front, backp, bot
 
 
-_dl = make_drawer(POST_IN_L, "l")
-_dr = make_drawer(PART_X0 + T18, "r")
+_dl = make_drawer(POST_IN_L + FILL_T, "l")
+_dr = make_drawer(PART_X0 + T18 + FILL_T, "r")
 add("drawer_side", _dl[0], 4, BB12,
     f"{inch(RABBET_D)} deep x 1/2 BB (measure) rabbet across both ends on the inside face; "
     f"{inch(RABBET_D)} deep x 1/2 BB (measure) bottom groove, underside {inch(UM_RECESS)} up from the bottom edge, through",
@@ -443,8 +457,8 @@ add("drawer_side", _dl[0], 4, BB12,
 add("drawer_front", _dl[2], 2, BB12,
     f"box front, sits in the side rabbets; {inch(RABBET_D)} deep bottom groove to match the sides; "
     f"the drawer front glues to its outside face (full contact) and is brad-nailed from inside the box, {BRAD_N} x 18 ga "
-    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail and each "
-    f"stile by a good 1 in, so nail 1/2 in in from the box front's top edge and ends; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
+    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail "
+    f"by a good 1 in, so nail along the top, 1/2 in in from its top edge; it laps the stiles by only about 5/8, so no brads there; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
     inst=[("dfront_l", _dl[2]), ("dfront_r", _dr[2])])
 add("drawer_back", _dl[3], 2, BB12,
     f"box back, sits in the side rabbets; no bottom groove (a groove would break into the hook bores), the bottom butts "
@@ -459,7 +473,7 @@ add("drawer_bottom", _dl[4], 2, BB12,
     inst=[("dbot_l", _dl[4]), ("dbot_r", _dr[4])])
 
 # ================================================================ hardware and soft goods (viewer only)
-for i, bay_x0 in enumerate((POST_IN_L, PART_X0 + T18)):
+for i, bay_x0 in enumerate((POST_IN_L + FILL_T, PART_X0 + T18 + FILL_T)):
     for side_x in (bay_x0, bay_x0 + OPEN_W - 37.0):
         HW.append((f"slide_{i}_{'l' if side_x == bay_x0 else 'r'}",
                    _box(side_x, BOX_Y0, BOT_Z1, 37.0, BOX_D, UM_BOTTOM_CLEAR - 1.0)))
@@ -577,7 +591,9 @@ butts(strip_l, post_rl, "y", YB0 + POST)
 butts(strip_l, bottom, "z", BOT_Z1)
 assert BOX_Y0 > CLEAT_Y1 and BOX_Y0 > BACK_Y1, "box hits the cleat or back"
 assert abs(BOX_Y1 - FACE_Y0) < 1e-6, "box front not against the drawer front's back face (it is glued on)"
-assert BITE_SIDE >= 0.75 * IN and BITE_TOP >= 0.75 * IN, "too little frame behind the box front for the brads"
+assert BITE_TOP >= 0.75 * IN, "too little frame behind the box front for the brads"
+assert 0.5 * IN < BITE_SIDE < 0.75 * IN, "stile overlap changed: update the brad notes"
+assert PART_PH_Z[0] - PH_R >= BOT_Z1 + STRIP_H + 0.25 * IN, "partition pocket under a filler strip"
 assert BRAD_L - T12 <= FACE_T - 0.125 * IN and BRAD_L - T12 > PANEL_T + (PANEL_Y0 - FACE_Y0), "brad length: short of the frame's face, too long for the panel"
 for _dr_ in (_dl, _dr):                       # back-to-bottom screws: in the bottom's edge, clear of the bores and notches
     _bb = _dr_[3].bounding_box()
@@ -670,8 +686,8 @@ if os.environ.get("EXPORT"):
          "notes": f"drawer backs into the bottoms' rear edges ({len(BACK_SCREW_U)} a drawer), countersunk, pre-drilled 3/32"},
         {"part": "Wood screws #8 x 1-1/2", "qty": 2 * len(STRIP_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "spacer strips to the end panels from inside, countersunk, pre-drilled; glued too"},
-        {"part": f"Brads, 18 ga x {inch(BRAD_L)} in", "qty": 2 * BRAD_N, "unit": "ea", "material": "hardware",
-         "notes": "drawer fronts to the box fronts with glue, nailed from inside the box into the top rail and the stiles only"},
+        {"part": f"Brads, 18 ga x {inch(BRAD_L)} in", "qty": 2 * BRAD_N + 4 * FILL_BRADS, "unit": "ea", "material": "hardware",
+         "notes": "drawer fronts to the box fronts with glue, nailed from inside the box into the top rail only (4 a drawer); the four filler strips, 6 each"},
         {"part": "Wood screws #8 x 2", "qty": len(PART_SCREW_Y), "unit": "ea", "material": "hardware",
          "notes": "up through the bottom into the partition's edge, countersunk, pre-drilled"},
         {"part": "Iron-on maple edge banding, 7/8", "qty": 1, "unit": "roll", "material": "hardware",

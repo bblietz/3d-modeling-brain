@@ -459,7 +459,7 @@ def post_front():
           [a, b, c], "Drawn: the post at the right-hand end as you face the bench; the other front post is its mirror image (holes on the "
                      "opposite face). All four edges stay square: no chamfers, just break the sharp corners with sandpaper. No grooves; set the end panel's INSIDE face "
                      f"{dt(PANEL_FACE)} in from this post's outer face (combination square): its {dt(PANEL_IN)} spacer strip then sits flush with the inner face. "
-                     f"Runner hole: drill it through the runner with the runner in place; the runner's second hole falls on the post / strip joint, leave it empty. Bare under Osmo.", stack=True)
+                     f"A 1/2 filler strip covers the inner face behind the drawer front; the runner screws to that. Bare under Osmo.", stack=True)
     pr = _chamfer_probes(x, y, 0, H, (x + POST, y))
     pr.append(_face_wood(x + SETBACK + 1, y + 0.5, PANEL_Z0 + 1, T18 - 2, 9.0, H - PANEL_Z0 - 2))   # no groove where the end lands
     return check(name, solid, pr)
@@ -668,12 +668,12 @@ def partition():
     v.dim_v(0, H, L + v.o(26))
     v.dim_h(0, L, v.top_y())
     v.edge("left", "REAR edge (butts the back)")
-    v.edge("right", "FRONT edge (on the fronts' back faces: the runners mount to it)")
+    v.edge("right", "FRONT edge (on the fronts' back faces)")
     v.edge("bottom", "bottom edge (stands on the case bottom)")
     sheet(name, head(name, f"3/4 birch ply, {dt(H)} tall x {dt(L)} deep, face grain vertical"), [v],
           f"No dado: the bottom edge stands on the case bottom's top face and takes 3 countersunk #8 x 2 screws driven up through the bottom "
-          "(pre-drill into the ply edge); the rear edge butts the back, glued and pocket-screwed. The partition-side Blum runners mount to "
-          "its faces the frameless way, fronts at its front edge, low on the face, below the pockets. Cut to "
+          "(pre-drill into the ply edge); the rear edge butts the back, glued and pocket-screwed. A 1/2 maple filler strip glues to each face along the bottom, below the pockets, and the partition-side Blum runners mount on those."
+          " Cut to "
           f"{dt(H)} it stops a hair (1/32) under the top: the top's pocket screws draw down onto it. Datums: the REAR edge and the "
           "bottom edge.")
     pr = cut_probes(*nt, "+y")
@@ -979,7 +979,7 @@ def front_panel():
 
 
 def _box_x0():
-    return POST_IN_L + OPEN_W / 2 - BOX_W / 2      # left drawer, left side outer face (the bay starts at the post's inner face)
+    return POST_IN_L + FILL_T + OPEN_W / 2 - BOX_W / 2      # left drawer, left side outer face (the bay starts at the post-side filler strip)
 
 
 def drawer_side():
@@ -1039,7 +1039,7 @@ def drawer_front():
     v.groove(*P.rect(gf))
     v.callout(L * 0.5, UM_RECESS + T12 / 2, f"bottom groove, runs out both ends: {P12} tall x {dt(RABBET_D)} deep, underside {dt(UM_RECESS)} up from the bottom edge")
     v.callout(L * 0.5, BOX_H * 0.62, f"no holes: the drawer front glues to the outside face and is brad-nailed from this side, "
-              f"{BRAD_N} x {dt(BRAD_L)} in brads into its top rail and stiles only", ha="center")
+              f"{BRAD_N} x {dt(BRAD_L)} in brads into its top rail only", ha="center")
     v.dim_v(0, UM_RECESS, -v.o(22))
     v.dim_v(UM_RECESS, UM_RECESS + T12, -v.o(50), P12)
     v.dim_v(0, BOX_H, L + v.o(50))
@@ -1144,7 +1144,7 @@ def runner_strip():
     u0, w0 = P.pt(STRIP_X1, STRIP_SCREW_Y[0], STRIP_SCREW_Z)
     v.callout(u0, w0, f"{len(STRIP_SCREW_Y)} holes, countersunk this face: #8 x 1-1/2 into the end panel", ha="left")
     v.hidden(*P.rect((STRIP_X1, YF1 - RUNNER_SETBACK - RUNNER_LEN, BOT_Z1, 1, RUNNER_LEN - (YF1 - RUNNER_SETBACK - END_Y1), UM_RUNNER_H)))
-    v.callout(L * 0.6, UM_RUNNER_H / 2, "dashed: the Blum runner, screwed to this face (#6 x 5/8)", ha="center", row=1)
+    v.callout(L * 0.6, UM_RUNNER_H / 2, "dashed: the Blum runner, on the 1/2 filler strip that covers this face", ha="center", row=1)
     for i, yy in enumerate(STRIP_SCREW_Y):
         v.dim_h(0, P.pt(STRIP_X1, yy, 0)[0], -v.o(20 + 16 * i))
     v.dim_v(0, STRIP_SCREW_Z - BOT_Z1, L + v.o(22))
@@ -1155,9 +1155,29 @@ def runner_strip():
     v.edge("right", "FRONT end (butts the front post)")
     sheet(name, head(name, f"soft maple {dt(STRIP_T)} thick x {dt(STRIP_H)} tall x {dt(L)} long; mirror pair"), [v],
           f"Glue two 3/4 maple layers (post-board offcuts) face to face and plane to {dt(STRIP_T)}: plane to fit, so this face sits flush with the posts' inner "
-          "faces (the runner needs a flat run from the post onto the strip). Stand it on the case bottom between the posts, glue and "
-          "screw it to the end panel's inside face before the runners go in. The runner's second front hole falls on the post / strip "
-          "joint: leave it empty and use the runner's holes along the strip. Datums: the rear end and the bottom edge.")
+          "faces (the filler strip needs a flat run from the post onto the strip). Stand it on the case bottom between the posts, glue and "
+          "screw it to the end panel's inside face. A 1/2 filler strip then glues over this face and the posts' inner faces, and the runner screws to that. Datums: the rear end and the bottom edge.")
+    return 0
+
+
+def filler_strip():
+    name = "filler_strip"
+    solid = part(name)
+    L = CASE_D - BACK_Y1
+    check_blank(name, POST_IN_L, BACK_Y1, BOT_Z1, FILL_T, L, STRIP_H)
+    assert_plain(name)
+    v = View(L, STRIP_H, "A  face toward the drawer (the runner side); REAR end at left, FRONT end at right")
+    v.callout(L * 0.5, STRIP_H / 2, "plain strip, no holes: glue and 6 brads; the Blum runner screws to this face (#6 x 5/8), low, on the case bottom", ha="center", row=1)
+    v.dim_v(0, STRIP_H, L + v.o(22))
+    v.dim_h(0, L, v.top_y())
+    v.edge("bottom", "bottom edge (on the case bottom)")
+    v.edge("left", "REAR end (against the back)")
+    v.edge("right", "FRONT end")
+    sheet(name, head(name, f"soft maple {dt(FILL_T)} thick x {dt(STRIP_H)} tall x {dt(L)} long; four alike"), [v],
+          f"Added 2026-12-12 because the box fronts and backs were cut 26-1/2 instead of 27-1/2: a {dt(FILL_T)} strip on each side of each drawer bay closes it up 1 in, "
+          f"so the narrower boxes fit the Blum runners and stay centered behind their fronts. Plane maple offcuts to a true {dt(FILL_T)}; the thickness matters, check it with a rule, "
+          "and do not use 1/2 plywood (it runs thin). Two go on the partition's faces, two on the post side over the posts' inner faces and the runner strips. "
+          "Glue, then pin with 1 in brads; on the partition stagger the brads of the two strips. Datums: the front end and the bottom edge.")
     return 0
 
 
@@ -1181,6 +1201,7 @@ if __name__ == "__main__":
     n += cleat()
     n += back_panel()
     n += runner_strip()
+    n += filler_strip()
     n += top_slab()
     n += front_stile()
     n += front_rail()

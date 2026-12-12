@@ -32,7 +32,7 @@ OPTIONS_URL = "https://claude.ai/artifact/QLCHadrNJZDeDjqka9yond"   # the base o
 CASE_ORDER = ["soft maple", "poplar", "3/4 birch ply"]
 DRAWER_ORDER = ["poplar", "1/2 paint-grade ply", "1/2 Baltic birch"]
 CASE_LABEL = {
-    "soft maple": "Soft maple: posts and the top (bare, Osmo Natural), and the two hidden runner spacer strips",
+    "soft maple": "Soft maple: posts and the top (bare, Osmo Natural), and the hidden runner spacer and filler strips",
     "poplar": "Poplar: the rear cleat (hidden)",
     "3/4 birch ply": "3/4 in birch plywood, paint grade (measure the sheet): ends (show faces, painted white, bottom edges banded), back, bottom, partition",
 }

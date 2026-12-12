@@ -147,7 +147,7 @@ def section_view():
     # the front is glued on and brad-nailed from inside the box into the frame: here, into the top rail
     zz = (BOX_Z0 + BOX_H + FRONT_Z0 + FRONT_H - STILE_W) / 2 - FRONT_Z0
     ax.plot([yb, yb - BRAD_L], [zz, zz], color="#1d5fa8", lw=1.6, zorder=7)
-    label(ax, (yb - 5, zz), f"glued on, plus {dt_(BRAD_L)} in brads from inside the box\ninto the top rail and stiles only",
+    label(ax, (yb - 5, zz), f"glued on, plus {dt_(BRAD_L)} in brads from inside the box\ninto the top rail only",
           (yb + 40, H + 25))
     label(ax, (-PULL_STAND - 6, pz), "PULL", (-PULL_STAND - 50, pz + 30), ha="right")
     label(ax, (FACE_T / 2, H - 10), "TOP RAIL", (-60, H + 30), ha="right")

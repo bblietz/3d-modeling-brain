@@ -67,17 +67,17 @@ STEPS = [
      f"notches around the four posts, its underside flush with the panels' bottom edges. Glue and pocket-screw it from "
      f"the underside into the ends ({len(BOT_PH_Y)} a side) and the back ({len(BOT_PH_X)}), coarse-thread screws. Its "
      f"underside is the ceiling of the {inch(CLEAR)} in of clear floor."),
-    ("step-05", "Partition",
-     ("partition",),
+    ("step-05", "Partition and filler strips",
+     ("partition", "fill_"),
      f"Turn the case upright. Stand the partition on the bottom, centered, against the back, with its notch at the top "
      f"rear around the cleat and its front edge on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the "
      f"post faces. Glue it, pocket-screw it to the back, then turn the case over again and drive {len(PART_SCREW_Y)} #8 x 2 "
-     f"countersunk screws up through the bottom into its edge (pre-drill on the center line)."),
+     f"countersunk screws up through the bottom into its edge (pre-drill on the center line). Then glue in the four {inch(FILL_T)} maple filler strips, "
+     f"one on each face of the partition and one over each end's posts and runner strip: bottom edge on the case bottom, front end flush with the partition's front edge, "
+     f"rear end against the back; pin each with {FILL_BRADS} 1 in brads. They close each bay up 1 in for the 26-1/2 box fronts and backs."),
     ("step-06", "Runners",
      ("slide_",),
-     f"All four runners mount the frameless way, #6 x 5/8: on the post side the first front screw goes into the post's "
-     f"inner face and the rest into the spacer strip (the second front hole falls on the post / strip joint, leave it "
-     f"empty); on the partition side into the partition. All four level on the case bottom, fronts "
+     f"All four runners screw to the filler strips the frameless way, #6 x 5/8, in every hole that lands on a strip. All four level on the case bottom, fronts "
      f"on the fronts' back-face line, {inch(FRONT_SETBACK + FACE_T)} behind the post faces (Blum's inset rule). No rear brackets."),
     ("step-07", "Drawer boxes",
      ("dside_", "dfront_", "dback_", "dbot_"),
@@ -92,7 +92,7 @@ STEPS = [
      f"the ends white. Hang the fronts between the front posts: {inch(GAP)} to each post, {inch(GAP_MID)} between them, "
      f"{inch(GAP)} under the top, bottoms flush with the case underside, faces {inch(FRONT_SETBACK)} behind the post "
      f"faces. With the box on its runners, set each front with {inch(GAP)} spacers at the post and under the top, clamp, then glue it to the box front "
-     f"and drive {BRAD_N} 18 ga {inch(BRAD_L)} in brads from inside the box into the top rail and stiles only (never the "
+     f"and drive {BRAD_N} 18 ga {inch(BRAD_L)} in brads from inside the box into the top rail only (the box front laps the stiles by too little to nail; never the "
      "panel: a brad that long comes through its face). Glue leaves no adjustment, so dry-fit the reveals first. Center the pulls."),
     ("step-09", "Top",
      ("top",),
@@ -124,7 +124,7 @@ PAINT_WHITE = "#fbfbf8"
 DONE = "#dedad2"      # already in place
 STEM = {   # instance name (exact, or <stem>_...) -> registry part
     "post_fl": "post_front", "post_fr": "post_front", "post_rl": "post_rear", "post_rr": "post_rear",
-    "end": "end", "strip": "runner_strip", "bottom": "bottom", "partition": "partition", "cleat": "cleat", "back": "back", "top": "top",
+    "end": "end", "strip": "runner_strip", "bottom": "bottom", "partition": "partition", "fill": "filler_strip", "cleat": "cleat", "back": "back", "top": "top",
     "stile": "front_stile", "rail": "front_rail", "panel": "front_panel",
     "dside": "drawer_side", "dfront": "drawer_front", "dback": "drawer_back", "dbot": "drawer_bottom",
 }

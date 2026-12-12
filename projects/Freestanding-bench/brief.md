@@ -87,3 +87,5 @@ Shop page Version 13. Posts are plain 2-1/8 square, edges only broken with sandp
 ## 2026-12-04: plywood cutting layout (Brian: "provide a layout on a sheet of plywood. I prefer to rough cut with a tracksaw if needed and then use the tablesaw for final cut")
 
 Shop page Version 14 has a "Plywood cutting layout" section from `sheet_layout.py` (checks every 1/2 in part is placed once with kerfs). 1/2 Baltic birch 4 x 8: tracksaw crosscuts at 57 from the left (panel A: four 6-1/2 rips and one 5-7/8 rip, then crosscut to stops) and 28 from the right (panel B: fence 27-3/8, then two 17-1/4 rips for the bottoms). 3/4 sheet not drawn: only the partition is left.
+
+- **2026-12-12, drawer boxes an inch narrower**: Brian cut the box fronts and backs 26-1/2 instead of 27-1/2. They stay; each bay is closed 1 in with a 1/2 in maple filler strip on both sides (his pick), four strips 1/2 x 2-1/2 x 20. Box bottoms 26-3/8 wide. Earlier box widths in this brief are superseded.

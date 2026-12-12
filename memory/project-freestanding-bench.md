@@ -29,3 +29,5 @@ Materials 2026-11-20 (Brian): no hard maple, all soft; no 12/4 to be had, so eac
 2026-12-03: posts 2-1/8 (Version 12). Brian has CUT the ends, back and bottom, so those sizes are frozen; posts planed from the 2-1/4 glue-up, top overhang 1-5/8 ends / 2 rear, fronts 1/8 behind the post faces, square setting 1-1/8.
 
 2026-12-04: chamfers removed, posts plain 2-1/8 square (Version 13).
+
+**2026-12-12:** Brian cut the drawer box fronts and backs 26-1/2 (design said 27-1/2). Design changed to fit, his pick: a 1/2 in maple filler strip on BOTH sides of each bay (four strips, 1/2 x 2-1/2 x 20, glue and brads), not one 1 in strip on the partition. Box bottoms 26-3/8 wide; fronts unchanged; all four Blum runners screw to the filler strips; front brads into the top rail only. Blum 563H numbers verified against Blum's sheet 2026-12-09 (Rockler kit #47648). Shop page Version 16, drawer page Version 7.
