@@ -1,0 +1,52 @@
+{
+ "arm-gap30-model": {
+  "gap_mm": 30.0,
+  "speaker_front_from_wall_mm": 130.0,
+  "arm_tip_from_wall_mm": 106.0,
+  "size_mm": [
+   32.0,
+   106.0,
+   83.75
+  ],
+  "volume_cm3": 77.1,
+  "cable": {
+   "plug_mm": 28.0,
+   "cable_mm": 4.0,
+   "bend_radius_mm": 16.0,
+   "plug_past_rear_face_mm": 4.5,
+   "room_left_mm": 7.5
+  },
+  "ordinary_plug_short_by_mm": 18.5,
+  "stress_solid": {
+   "load_per_arm_N": 14.12,
+   "moment_at_wall_Nmm": 1130.0,
+   "arm_max_MPa": 0.59,
+   "top_screw_tension_N": 12.2,
+   "low_screw_tension_N": 6.5,
+   "plate_at_low_screw_MPa": 0.67
+  }
+ },
+ "one-piece-model": {
+  "concept_only": true,
+  "size_mm": [
+   184.0,
+   126.0,
+   76.0
+  ],
+  "volume_cm3": 170.77,
+  "underside_mm": -16.0,
+  "crossbar_mm": [
+   120.0,
+   20.0,
+   10.0
+  ],
+  "stress_solid": {
+   "load_per_arm_N": 14.12,
+   "moment_at_wall_Nmm": 1412.0,
+   "arm_max_MPa": 1.96,
+   "top_screw_tension_N": 17.9,
+   "low_screw_tension_N": 8.5,
+   "plate_at_low_screw_MPa": 0.98
+  }
+ }
+}

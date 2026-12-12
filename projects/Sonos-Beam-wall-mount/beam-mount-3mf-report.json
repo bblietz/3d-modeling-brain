@@ -1,0 +1,200 @@
+{
+ "file": "beam-mount.3mf",
+ "source_stl": "beam-mount-plate.stl",
+ "source_stl_sha256": "e76ad7a2875629ebd627e25a11bb5e7fa072105699d45d778d28a8954752cec9",
+ "speaker_numbers": {
+  "measured_by_brian": false,
+  "socket_spacing_mm": 152.0,
+  "socket_from_rear_face_mm": 50.0,
+  "feet_to_socket_rim_mm": 2.5,
+  "hdmi_plug_mm": 45.0,
+  "weight_kg": 2.88
+ },
+ "presets": {
+  "machine": "Bambu Lab X2D 0.6 nozzle",
+  "process": "0.30mm Standard @BBL X2D 0.6 nozzle",
+  "filament": "Bambu PETG Basic @BBL X2D"
+ },
+ "overrides": {
+  "layer_height": "0.25",
+  "initial_layer_print_height": "0.25",
+  "curr_bed_type": "Textured PEI Plate",
+  "skirt_loops": "2",
+  "skirt_distance": "3",
+  "skirt_height": "1",
+  "brim_type": "no_brim",
+  "enable_support": "0",
+  "seam_position": "back",
+  "wall_loops": "4",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "ironing_type": "no ironing",
+  "top_one_wall_type": "not apply"
+ },
+ "filament_colour": "#000000",
+ "printer": "Printer read 2026-12-11 (scripts/x2d-status.py): the main nozzle is 0.6 mm hardened steel, set to standard flow, which is what this machine preset assumes. The AMS held only black PLA Basic: load black PETG Basic before printing.",
+ "objects": 1,
+ "plates": 1,
+ "placement": {
+  "min_mm": [
+   8.0,
+   55.0,
+   0.0
+  ],
+  "max_mm": [
+   248.0,
+   201.0,
+   60.0
+  ],
+  "stl_origin_on_bed_mm": [
+   128.0,
+   55.0,
+   -0.0
+  ],
+  "bed_margin_mm": {
+   "left": 8.0,
+   "front": 55.0,
+   "right": 8.0,
+   "back": 55.0
+  }
+ },
+ "slice": {
+  "rc": 0,
+  "time": "6:23",
+  "seconds": 22957,
+  "gcode_estimate": "6h 22m 37s",
+  "grams": 378.1,
+  "filament_density_g_cm3": 1.25,
+  "solid_fraction_by_weight": 0.951,
+  "layers": 240,
+  "top_z": 60.0,
+  "levels": {
+   "flange tops": {
+    "model_z": 60.0,
+    "printed_z": 60.0
+   },
+   "plate top": {
+    "model_z": 10.0,
+    "printed_z": 10.0
+   },
+   "left boss top": {
+    "model_z": 12.5,
+    "printed_z": 12.5
+   },
+   "right boss top": {
+    "model_z": 12.5,
+    "printed_z": 12.5
+   }
+  },
+  "plastic_per_volume": {
+   "left speaker bolt/front of the slot": 0.988,
+   "left speaker bolt/wall side of the slot": 0.984,
+   "left speaker bolt/past the slot's left end": 0.968,
+   "left speaker bolt/past the slot's right end": 0.966,
+   "left flange, wall screw at 74/under the slot": 0.945,
+   "left flange, wall screw at 74/over the slot": 0.947,
+   "left flange, wall screw at 74/past the slot's left end": 0.934,
+   "left flange, wall screw at 74/past the slot's right end": 0.912,
+   "left flange, wall screw at 104/under the slot": 0.945,
+   "left flange, wall screw at 104/over the slot": 0.947,
+   "left flange, wall screw at 104/past the slot's left end": 0.928,
+   "left flange, wall screw at 104/past the slot's right end": 0.937,
+   "left flange root, across the plate top": 0.947,
+   "left inner gusset": 1.035,
+   "left plate between flange and bolt": 0.949,
+   "right speaker bolt/front of the slot": 0.988,
+   "right speaker bolt/wall side of the slot": 0.984,
+   "right speaker bolt/past the slot's left end": 0.967,
+   "right speaker bolt/past the slot's right end": 0.967,
+   "right flange, wall screw at 74/under the slot": 0.946,
+   "right flange, wall screw at 74/over the slot": 0.947,
+   "right flange, wall screw at 74/past the slot's left end": 0.911,
+   "right flange, wall screw at 74/past the slot's right end": 0.936,
+   "right flange, wall screw at 104/under the slot": 0.945,
+   "right flange, wall screw at 104/over the slot": 0.946,
+   "right flange, wall screw at 104/past the slot's left end": 0.934,
+   "right flange, wall screw at 104/past the slot's right end": 0.927,
+   "right flange root, across the plate top": 0.947,
+   "right inner gusset": 1.035,
+   "right plate between flange and bolt": 0.949,
+   "middle of the plate": 0.949
+  },
+  "plastic_per_volume_min": 0.911,
+  "window_layers": {
+   "left speaker bolt/front of the slot": 28,
+   "left speaker bolt/wall side of the slot": 28,
+   "left speaker bolt/past the slot's left end": 28,
+   "left speaker bolt/past the slot's right end": 28,
+   "left flange, wall screw at 74/under the slot": 21,
+   "left flange, wall screw at 74/over the slot": 21,
+   "left flange, wall screw at 74/past the slot's left end": 21,
+   "left flange, wall screw at 74/past the slot's right end": 21,
+   "left flange, wall screw at 104/under the slot": 21,
+   "left flange, wall screw at 104/over the slot": 21,
+   "left flange, wall screw at 104/past the slot's left end": 21,
+   "left flange, wall screw at 104/past the slot's right end": 21,
+   "left flange root, across the plate top": 37,
+   "left inner gusset": 45,
+   "left plate between flange and bolt": 33,
+   "right speaker bolt/front of the slot": 28,
+   "right speaker bolt/wall side of the slot": 28,
+   "right speaker bolt/past the slot's left end": 28,
+   "right speaker bolt/past the slot's right end": 28,
+   "right flange, wall screw at 74/under the slot": 21,
+   "right flange, wall screw at 74/over the slot": 21,
+   "right flange, wall screw at 74/past the slot's left end": 21,
+   "right flange, wall screw at 74/past the slot's right end": 21,
+   "right flange, wall screw at 104/under the slot": 21,
+   "right flange, wall screw at 104/over the slot": 21,
+   "right flange, wall screw at 104/past the slot's left end": 21,
+   "right flange, wall screw at 104/past the slot's right end": 21,
+   "right flange root, across the plate top": 37,
+   "right inner gusset": 45,
+   "right plate between flange and bolt": 33,
+   "middle of the plate": 33
+  },
+  "bridge_mm_by_z": {
+   "47.0": 18.32
+  },
+  "longest_bridge_line_mm": 12.6,
+  "plate_outline_seams": {
+   "loops": 66,
+   "on_the_wall_edge": 22,
+   "inside_a_bolt_slot": 44
+  },
+  "toolpath_xy_mm": [
+   7.03,
+   54.03,
+   248.97,
+   204.85
+  ],
+  "skirt_xy_mm": [
+   7.03,
+   54.03,
+   248.97,
+   204.85
+  ],
+  "skirt_margin_mm": {
+   "left": 7.03,
+   "front": 54.03,
+   "right": 7.03,
+   "back": 51.15
+  },
+  "feature_mm": {
+   "Sparse infill": 83344.9,
+   "Inner wall": 19037.8,
+   "Internal solid infill": 11480.6,
+   "Outer wall": 6584.3,
+   "Top surface": 2282.7,
+   "Bottom surface": 2164.4,
+   "Gap infill": 582.1,
+   "Floating vertical shell": 179.6,
+   "Skirt": 84.3,
+   "Bridge": 18.3,
+   "Overhang wall": 11.7
+  },
+  "slicer_warnings": [],
+  "slice_log": "/tmp/claude-1000/s/253594996727/scratchpad/release/3mf/sliced-slice.log"
+ },
+ "sha256": "4ce584253490dadc4abe4379f980dd29cc09e42de537a177be323bb839bd649e"
+}

@@ -1,0 +1,88 @@
+{
+ "part": "beam-mount-plate",
+ "picked": "Brian 2026-12-11, 'Yes, recommended': one piece printed flat, 50 mm behind the speaker, PETG Basic black",
+ "stl": "beam-mount-plate.stl",
+ "speaker_numbers": {
+  "measured_by_brian": false,
+  "socket_spacing_mm": 152.0,
+  "socket_from_rear_face_mm": 50.0,
+  "feet_to_socket_rim_mm": 2.5,
+  "hdmi_plug_mm": 45.0,
+  "weight_kg": 2.88
+ },
+ "size_mm": [
+  240.0,
+  146.0,
+  60.0
+ ],
+ "volume_cm3": 318.0,
+ "solid_petg_g": 397,
+ "triangles": 7324,
+ "print": {
+  "frame": "underside on the bed, wall flanges at the back (+y), 240 mm along x",
+  "layer_mm": 0.25,
+  "layers": 240,
+  "whole_layer_levels_mm": {
+   "plate top": 10.0,
+   "boss tops": 12.5,
+   "flange tops": 60.0
+  },
+  "bed_contact_mm2": 24069,
+  "bed_contact_fraction": 0.69,
+  "worst_overhang_deg_from_vertical": 46.3,
+  "supports": "none",
+  "bridges": {
+   "what": "the ceilings of the four wall-screw slots",
+   "count": 4,
+   "span_mm": 11.0,
+   "ceiling_mm2": 307.6
+  },
+  "bit_holder_to_gusset_mm": 1.6
+ },
+ "fit": {
+  "concept": "flat",
+  "gap_mm": 50.0,
+  "speaker_front_from_wall_mm": 150.0,
+  "length_mm": 240.0,
+  "depth_mm": 146.0,
+  "height_mm": 60.0,
+  "plate_t_mm": 10.0,
+  "flange_t_mm": 8.0,
+  "flange_above_plate_mm": 50.0,
+  "wall_screws": 4,
+  "volume_cm3": 318.0,
+  "print": {
+   "orientation": "flat, plate underside on the bed",
+   "footprint_mm": [
+    240.0,
+    146.0
+   ],
+   "height_mm": 60.0,
+   "bed_margin_mm": 8.0
+  },
+  "stress": {
+   "plate_in_plane_mpa": 0.79,
+   "flange_root_across_layers_mpa": 0.23,
+   "flange_root_across_layers_no_gussets_mpa": 1.79,
+   "limit_along_mpa": 2.0,
+   "limit_across_mpa": 1.5
+  },
+  "screw_pull_each_n": 16.0,
+  "droop": {
+   "front_edge_new_mm": 0.17,
+   "front_edge_creep_mm": 0.52
+  },
+  "hdmi": {
+   "plug_to_solid_mm": 15.2,
+   "plug_to_gusset_sideways_mm": 28.5,
+   "bend_room_mm": 1.5,
+   "slim_plug_bend_room_mm": 27.5,
+   "gusset_tip_to_rear_face_mm": 4.0
+  },
+  "bolt": {
+   "length_mm": 20.0,
+   "engagement_mm": 7.5,
+   "slot_each_way_mm": 2.5
+  }
+ }
+}

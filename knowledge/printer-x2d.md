@@ -89,6 +89,7 @@ Before printing fine-detail work, verify BOTH the physically installed nozzle AN
   (coupon v2, 1-dot eye).
 - First layer: put a flat face on the bed; expect elephant-foot on precision bores at the bed.
 - Layer lines are the weak direction: orient parts so load runs along layers, not across them.
+- Parts that carry a load for months (wall mounts, hooks, shelves): keep the sustained stress under about 2 to 3 MPa along the strands and 1.5 MPa across layers, and pick ASA or PETG, never PLA: [[sustained-load-materials-x2d]].
 - Thin flexing features (snap legs, clips) under about 1.5 mm: use the 0.4 mm nozzle, and print in PETG rather than PLA.
 - Press/panel fits: tune with slicer XY compensation (-0.1 to -0.2 mm), never by rescaling the model.
 - Break-away tabs and necks that meet a part's edge in the layer plane (a part standing on a designed base, a sloped

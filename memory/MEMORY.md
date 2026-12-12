@@ -4,7 +4,7 @@
 - [Agentic OS conventions](feedback-agentic-os-conventions.md) - subagent-first workflow, Obsidian-indexed memory, vault conventions
 - [Logo recreation fidelity](feedback-logo-recreation-fidelity.md) - trace real artwork 1:1, never rebuild logo elements from primitives
 - [Surfboards via Shape3d](project-surfboard-shape3d.md) - parsing proven, Kustom Beak rebuilt in FreeCAD, s3dx writer built; Brian to acceptance-test a written file in Shape3d
-- [X2D LAN status](reference-x2d-printer-lan.md) - read-only MQTT printer check via scripts/x2d-status.py; access code lives in Studio Beta conf
+- [X2D LAN status](reference-x2d-printer-lan.md) - read-only MQTT printer check via scripts/x2d-status.py; access code lives in Studio Beta conf; the IP is DHCP and moves, the script rediscovers it by SSDP (a timeout is a stale address, not a printer that is off)
 - [Drawer-bench status](project-drawer-bench.md) - CAD built 2026-08-24; overall size (40x24x19-5/8 in) measured 2026-09-17; top 1-3/4 in and 3 in posts confirmed 2026-09-27; overhang/edge profile still pending; legs decided 2026-09-27 (E1 chamfer kept, side/back panels lowered to the 3/4 in drawer-front line); post grooves stopped 1-1/2 in with notched panel corners and an inch-only cut list since 2026-09-28; shop page has assembly steps and a PDF since 2026-10-07
 - [Minimal test coupons](feedback-minimal-test-coupons.md) - coupons hold only the feature under test plus a thin substrate; quote time from a real slice
 - [Keep tools in the vault](project-keep-tools-in-vault.md) - scratchpad is wiped on restarts; pipeline tools and monitors belong in projects/<Name>/pipeline or scripts/
@@ -18,6 +18,7 @@
 - [Speaker cab system](project-speaker-cab-system.md) - MaximoCabs guitar cab capability; quote wizard live; 2 orders done; baffles are 1/2 in 9-ply void-free; cab-share auto-publishes each preview
 - [Friction fit recipe](feedback-friction-fit-recipe.md) - crush ribs not tighter clearance, plus a designed opening feature; read knowledge/friction-fits-x2d.md first
 - [HTML visuals, no ASCII](feedback-html-visual-companion.md) - Brian is visual: at most one or two text questions, then draw the options in an HTML page and ask against the pictures; never ASCII art
+- [HTML design before the model](feedback-html-design-before-model.md) - ALWAYS iterate on an HTML design page with Brian BEFORE building the model; no CAD build, STL, 3MF or slice until he has picked on the page (Brian 2026-12-11, after I ran ahead on the Sonos Beam mount)
 - [Check environment first](feedback-stl-to-bambu-3mf.md) - EVERY session: read CLAUDE.md Environment section (.venv python, Bambu CLI) before choosing or ruling out a tool; STL to 3MF via Bambu CLI
 - [Figure-8 recess offset](feedback-figure8-recess-offset.md) - bore figure-8 fastener recesses 1/4 in from the inner face so they open through it and the fastener hangs over flush; never centered on the edge
 - [Stopped groove, notched panel](feedback-stopped-groove-notched-panel.md) - stop a post groove short and notch the panel corner to meet it; the groove end is never squared; model the clearance window and assert it
@@ -55,3 +56,4 @@
 - [MTB kicker ramp](project-mtb-ramp.md) - portable kicker for 10 year olds on the 2x4 ft 11/32 ply sheet; Option B (8 ft radius, 11-7/8 in lip) designed and approved 2026-11-30; shop page and PDF built; not built in wood yet
 - [Tracksaw then tablesaw](feedback-tracksaw-then-tablesaw.md) - plywood parts get a sheet layout drawing: tracksaw rough breakdown, tablesaw final cuts, grouped by rip width
 - [Santa Cruz City crest tag](project-santa-cruz-city-tag.md) - option A (die-cut shield, 3 in tall, eyelet on top) modeled and 3MF slice-verified 2026-12-08 on the Sharks recipe (1 h 29 min, 21 g) from a 302 px screenshot; back text, roster, sharper logo and Brian's look pending; not printed
+- [Sonos Beam wall mount](project-sonos-beam-wall-mount.md) - BUILT 2026-12-11, not printed: Brian picked the recommended set (one piece on Sonos's layout printed flat, 50 mm gap, PETG Basic black); print model + one-plate beam-mount.3mf slice-verified at 6 h 23 min / 378 g (0.25 mm layers, solid, no supports); the four speaker numbers are still unmeasured, the file is not opened in Studio yet, black PETG must be loaded

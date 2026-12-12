@@ -15,3 +15,5 @@ When a question or explanation is visual (shape options, geometry variants, cros
 **How to apply:** Before asking any visual design question, build or update the HTML page first, then ask the question in text pointing at it. Drawings should come from the real model geometry where one exists, per [[feedback-agentic-os-conventions]].
 
 **Update 2026-09-26 (desk cable storage):** after three text questions Brian said "Instead of asking all of these questions in text, start drawing them up and show them to me. I am very much a visual person." Ask at most one or two scoping questions, then build the to-scale scene, render the options in place, push the page, and ask against the pictures. Fold the remaining questions (material, size, position) into the drawings as variants or callouts instead of asking them in text.
+
+**Update 2026-12-11 (Sonos Beam wall mount):** the page comes BEFORE the model is built and before anything is exported: [[feedback-html-design-before-model]].

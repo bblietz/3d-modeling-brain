@@ -1,0 +1,146 @@
+{
+ "printer": {
+  "bed_mm": 256.0,
+  "height_mm": 260.0,
+  "diagonal_mm": 445.7
+ },
+ "sonos": {
+  "length_mm": 638.0,
+  "depth_mm": 121.0,
+  "height_mm": 31.0
+ },
+ "A": {
+  "concept": "flat",
+  "gap_mm": 50.0,
+  "speaker_front_from_wall_mm": 150.0,
+  "length_mm": 240.0,
+  "depth_mm": 146.0,
+  "height_mm": 60.0,
+  "plate_t_mm": 10.0,
+  "flange_t_mm": 8.0,
+  "flange_above_plate_mm": 50.0,
+  "wall_screws": 4,
+  "volume_cm3": 318.0,
+  "print": {
+   "orientation": "flat, plate underside on the bed",
+   "footprint_mm": [
+    240.0,
+    146.0
+   ],
+   "height_mm": 60.0,
+   "bed_margin_mm": 8.0
+  },
+  "stress": {
+   "plate_in_plane_mpa": 0.79,
+   "flange_root_across_layers_mpa": 0.23,
+   "flange_root_across_layers_no_gussets_mpa": 1.79,
+   "limit_along_mpa": 2.0,
+   "limit_across_mpa": 1.5
+  },
+  "screw_pull_each_n": 16.0,
+  "droop": {
+   "front_edge_new_mm": 0.17,
+   "front_edge_creep_mm": 0.52
+  },
+  "hdmi": {
+   "plug_to_solid_mm": 15.2,
+   "plug_to_gusset_sideways_mm": 28.5,
+   "bend_room_mm": 1.5,
+   "slim_plug_bend_room_mm": 27.5,
+   "gusset_tip_to_rear_face_mm": 4.0
+  },
+  "bolt": {
+   "length_mm": 20.0,
+   "engagement_mm": 7.5,
+   "slot_each_way_mm": 2.5
+  }
+ },
+ "A30": {
+  "concept": "flat",
+  "gap_mm": 30.0,
+  "speaker_front_from_wall_mm": 130.0,
+  "length_mm": 240.0,
+  "depth_mm": 126.0,
+  "height_mm": 60.0,
+  "plate_t_mm": 10.0,
+  "flange_t_mm": 8.0,
+  "flange_above_plate_mm": 50.0,
+  "wall_screws": 4,
+  "volume_cm3": 285.8,
+  "print": {
+   "orientation": "flat, plate underside on the bed",
+   "footprint_mm": [
+    240.0,
+    126.0
+   ],
+   "height_mm": 60.0,
+   "bed_margin_mm": 8.0
+  },
+  "stress": {
+   "plate_in_plane_mpa": 0.79,
+   "flange_root_across_layers_mpa": 0.57,
+   "flange_root_across_layers_no_gussets_mpa": 1.44,
+   "limit_along_mpa": 2.0,
+   "limit_across_mpa": 1.5
+  },
+  "screw_pull_each_n": 12.8,
+  "droop": {
+   "front_edge_new_mm": 0.17,
+   "front_edge_creep_mm": 0.52
+  },
+  "hdmi": {
+   "plug_to_solid_mm": 15.2,
+   "plug_to_gusset_sideways_mm": 28.5,
+   "bend_room_mm": -18.5,
+   "slim_plug_bend_room_mm": 7.5,
+   "gusset_tip_to_rear_face_mm": 4.0
+  },
+  "bolt": {
+   "length_mm": 20.0,
+   "engagement_mm": 7.5,
+   "slot_each_way_mm": 2.5
+  }
+ },
+ "B": {
+  "concept": "standing",
+  "gap_mm": 50.0,
+  "speaker_front_from_wall_mm": 150.0,
+  "length_mm": 250.0,
+  "depth_mm": 146.0,
+  "height_mm": 58.0,
+  "plate_t_wall_mm": 14.0,
+  "plate_t_front_mm": 5.0,
+  "flange_t_mm": 8.0,
+  "flange_above_plate_mm": 44.0,
+  "wall_screws": 2,
+  "volume_cm3": 356.6,
+  "print": {
+   "orientation": "standing on one end, X vertical",
+   "footprint_mm": [
+    146.0,
+    58.0
+   ],
+   "height_mm": 250.0,
+   "height_to_spare_mm": 10.0,
+   "worst_overhang_deg_from_vertical": 45.4,
+   "masked_hole_arch_area_mm2": 138.9
+  },
+  "stress": {
+   "plate_along_layers_mpa": 0.39,
+   "ear_along_layers_mpa": 0.6,
+   "limit_along_mpa": 2.0
+  },
+  "screw_pull_each_n": 35.3,
+  "hdmi": {
+   "plug_to_solid_mm": 15.0,
+   "bend_room_mm": 1.5,
+   "cable_meets_plate_plane_at_y_mm": 5.5,
+   "notch_half_width_there_mm": 56.5
+  },
+  "bolt": {
+   "length_mm": 20.0,
+   "engagement_mm": 9.2,
+   "slot_each_way_mm": 2.5
+  }
+ }
+}

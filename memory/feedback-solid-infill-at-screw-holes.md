@@ -15,3 +15,9 @@ Checking it in the G-code (NACS holder, 2026-10-11): set each check window out i
 the object's item transform read from the sliced 3MF. The CLI's arrange turns the part on the bed (88 degrees that
 day), and a window on the model's axes at the bed centre read 0.0 plastic in solid material. See
 [[feedback-modifiers-inside-the-body]].
+
+Arcs (Sonos Beam mount, 2026-12-11): the shared `plastic_density` in `projects/Fishing-rod-holder/pipeline/make_print_3mf.py`
+reads a G2/G3 arc as its chord, so a window beside the round end of a slot or hole reads falsely low (0.73 on a part that
+was full: the wall loops' plastic is credited across the hole). Use the arc-splitting `read_moves` and `plastic_density` in
+`projects/Sonos-Beam-wall-mount/pipeline/make_print_3mf.py`. My reading of the rule for a part printed at 100% infill
+throughout (that mount): no modifier pads, but the same G-code proof at every hole.

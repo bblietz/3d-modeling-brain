@@ -1,0 +1,66 @@
+{
+ "gap_mm": 50.0,
+ "speaker_front_from_wall_mm": 150.0,
+ "socket_axis_from_wall_mm": 100.0,
+ "arm_tip_from_wall_mm": 126.0,
+ "arm_width_mm": 32.0,
+ "plate_mm": [
+  32.0,
+  84.0,
+  14.0
+ ],
+ "pad_mm": [
+  32.0,
+  40.0,
+  6.0
+ ],
+ "screw_heights_above_socket_plane_mm": [
+  14.5,
+  48.5
+ ],
+ "wall_screw": "#8, 6 mm hole, 0.9 mm nudge each way, 6.5 mm under the head",
+ "bolt": "M5 x 16, 8 mm in the socket",
+ "counterbore_depth_mm": 9.06,
+ "arm_to_foot_strip_mm": 3.5,
+ "hdmi": {
+  "plug_mm": 45.0,
+  "plug_past_rear_face_mm": 21.5,
+  "bend_radius_mm": 24.0,
+  "room_left_mm": 1.5,
+  "plug_to_arm_along_wall_mm": 0.5
+ },
+ "stress_solid": {
+  "load_per_arm_N": 14.12,
+  "moment_at_wall_Nmm": 1412.0,
+  "arm_max_MPa": 0.77,
+  "top_screw_tension_N": 15.2,
+  "low_screw_tension_N": 8.1,
+  "plate_at_low_screw_MPa": 0.83
+ },
+ "stl": {
+  "beam-mount-arm": {
+   "volume_cm3": 85.48,
+   "size_mm": [
+    126.0,
+    83.79,
+    32.0
+   ]
+  },
+  "beam-mount-arm-model": {
+   "volume_cm3": 85.48,
+   "size_mm": [
+    32.0,
+    126.0,
+    83.79
+   ]
+  },
+  "beam-mount-guide": {
+   "volume_cm3": 11.35,
+   "size_mm": [
+    180.0,
+    68.0,
+    1.5
+   ]
+  }
+ }
+}
