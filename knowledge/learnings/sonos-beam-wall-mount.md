@@ -22,6 +22,16 @@ Built 2026-12-11, not printed. Brian picked the recommended set on the round 2 p
 - Check pictures as OpenSCAD renders of the released STL, tiled with PIL, plus mesh-plane sections with the screws, washers and a bit holder drawn in. matplotlib's depth sorting drew the flanges through the plate on this part.
 - Reading the printer before promising anything: it showed standard flow on the 0.6 and no PETG in the AMS, both of which change what Brian has to do before pressing print.
 
+## What failed, the first print (2026-12-13)
+
+FIRST PRINT STOPPED 2026-12-13 (Brian sent a photo, `images/first-print-2026-12-13.jpg`): he printed `beam-mount.3mf` in white PETG Basic and cancelled it by hand inside the plate's first 10 mm (printer: FAILED, fail_reason 0300 400C = cancelled, no HMS error, AMS 19% RH). One end of the plate (the outer 27 mm and the whole wall-side tab) is ploughed up: the same solid layer that is clean elsewhere, ridged where the nozzle dragged through plastic standing too high. Cause I hold: my 100% solid plate (240 x 146 mm, 40 layers) leaves surplus plastic nowhere to go. Unknown: why that end first (the end lifting off the plate, or the bed high there). The round 2 page now carries the failure and Choice 4, how the plate is filled: A (recommended) 1.5 mm solid skins, 4 walls, 40% core, solid modifiers round both speaker bolts, under the flanges and gussets and in the flanges, about 5 h 04 / 285 g; B 90% everywhere, 6 h 18 / 360 g; both with a 5 mm brim. Numbers from `pipeline/trial_recipes.py` (`build/recipe-trials.json`). 
+
+REBUILT 2026-12-13 (Brian: "Fix this", taken as recipe A, the recommended card): `beam-mount.3mf` now has ONE modifier part, "MOD plate core: lighter fill" (sparse_infill_density 40%, z 1.5 to 8.5, 3 mm inside the plate outline and 3 mm clear of the flange, gusset and boss footprints, 0 of 28,616 samples outside the body), the object still at 100%, plus a 5 mm outer brim (the print reaches 2.4 mm from the bed's left and right edges). Real slice: 5 h 08 min, 281.3 g, no warnings; core windows read 0.38 plastic per volume, both skins 0.95, every screw-hole window solid, max 1.035 (gussets; the check now fails over 1.05). sha256 starts d739e8e14e1d3d82. NOT printed; not opened in Studio. Plate stress about 1.2 MPa with the core counted as nothing (limit 2).
+
+- Lesson: never pack a large plate 100% solid in PETG. Solid skins plus a sparse core, with solid modifiers only at screws and load paths.
+- Lesson: my slice check was one-sided. It proved every window reached 0.85 plastic per volume and never flagged windows over 1.0 (the gusset windows read 1.035).
+- Lesson: a 240 mm part 8 mm from the bed edge with no brim has nothing holding its ends down.
+
 ## What failed, the build
 
 - "Printer unreachable" was a stale address. The printer's DHCP lease had moved (192.168.1.50 to .11) and I reported an MQTT timeout to Brian as an unconfirmed printer. His answer: "printer should be available.  Bambu labs can connect". A timeout is a stale address, not a printer that is off. `scripts/x2d-status.py` now finds the printer by its SSDP broadcast (UDP 2021) when the stored address does not answer.

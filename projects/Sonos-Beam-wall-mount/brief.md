@@ -2,7 +2,7 @@
 type: project
 project: Sonos-Beam-wall-mount
 date: 2026-12-11
-status: BUILT 2026-12-11, NOT PRINTED. Brian picked the recommended set ("Yes, recommended"), ONE piece on Sonos's layout printed flat, 50 mm behind the speaker, PETG Basic black. Print model beam_plate.py, released STL, one-plate beam-mount.3mf slice-verified at 6 h 23 min and 378 g (0.25 mm layers, solid, no supports). The four speaker numbers are still the researched ones (Brian has not measured), the file has not been opened in Studio, and the AMS held no PETG
+status: BUILT 2026-12-11, FIRST PRINT STOPPED 2026-12-13 (rough end), REBUILT the same day with a lighter plate core and a brim (5 h 08 min, 281 g), new file NOT PRINTED. Brian picked the recommended set ("Yes, recommended"), ONE piece on Sonos's layout printed flat, 50 mm behind the speaker, PETG Basic black. Print model beam_plate.py, released STL, one-plate beam-mount.3mf slice-verified at 6 h 23 min and 378 g (0.25 mm layers, solid, no supports). The four speaker numbers are still the researched ones (Brian has not measured), the file has not been opened in Studio, and the AMS held no PETG
 tags: [x2d, petg, asa, wall-mount, sonos, speaker, bracket]
 ---
 # Sonos Beam wall mount
@@ -165,7 +165,15 @@ Every override is also listed in `different_settings_to_system`, and every one i
 - Brian 2026-12-11, "Yes, recommended": printed flat, 50 mm behind the speaker, PETG Basic black.
 - Mine, in the build, and still Brian's to change: printed solid (4 walls, 100% zig-zag); 0.25 mm layers; seam at the back; no supports, no brim; standard-flow 0.6 presets; 240 mm long, plate 10 mm, flanges 8 mm with two gussets each; M5 x 20 flat-head speaker screws; four #8 pan-head wall screws with washers into drywall anchors or one stud; no Sonos logo on the part; the Beam's generation does not matter. A lighter print, solid only where it is loaded, was estimated at 320 to 340 g and not built.
 
+## First print stopped (2026-12-13)
+
+FIRST PRINT STOPPED 2026-12-13 (Brian sent a photo, `images/first-print-2026-12-13.jpg`): he printed `beam-mount.3mf` in white PETG Basic and cancelled it by hand inside the plate's first 10 mm (printer: FAILED, fail_reason 0300 400C = cancelled, no HMS error, AMS 19% RH). One end of the plate (the outer 27 mm and the whole wall-side tab) is ploughed up: the same solid layer that is clean elsewhere, ridged where the nozzle dragged through plastic standing too high. Cause I hold: my 100% solid plate (240 x 146 mm, 40 layers) leaves surplus plastic nowhere to go. Unknown: why that end first (the end lifting off the plate, or the bed high there). The round 2 page now carries the failure and Choice 4, how the plate is filled: A (recommended) 1.5 mm solid skins, 4 walls, 40% core, solid modifiers round both speaker bolts, under the flanges and gussets and in the flanges, about 5 h 04 / 285 g; B 90% everywhere, 6 h 18 / 360 g; both with a 5 mm brim. Numbers from `pipeline/trial_recipes.py` (`build/recipe-trials.json`). 
+
+REBUILT 2026-12-13 (Brian: "Fix this", taken as recipe A, the recommended card): `beam-mount.3mf` now has ONE modifier part, "MOD plate core: lighter fill" (sparse_infill_density 40%, z 1.5 to 8.5, 3 mm inside the plate outline and 3 mm clear of the flange, gusset and boss footprints, 0 of 28,616 samples outside the body), the object still at 100%, plus a 5 mm outer brim (the print reaches 2.4 mm from the bed's left and right edges). Real slice: 5 h 08 min, 281.3 g, no warnings; core windows read 0.38 plastic per volume, both skins 0.95, every screw-hole window solid, max 1.035 (gussets; the check now fails over 1.05). sha256 starts d739e8e14e1d3d82. NOT printed; not opened in Studio. Plate stress about 1.2 MPa with the core counted as nothing (limit 2).
+
 ## Open
+
+0. Brian prints the rebuilt file (wash the plate, bed levelling on) and reports; open questions from the first print: did that end lift, was the other end rough too.
 
 1. Brian measures on the speaker BEFORE printing (6 h 23 min and 378 g ride on four researched numbers): socket spacing (152; anything from 147 to 157 fits), socket to rear face (50), step from the feet to the socket rim (2.5; the bosses are made to this number), HDMI plug length to the end of the stiff boot (45 allowed). And the thread test: an M5 screw by hand, five turns. Rebuild as described under Print if a number differs.
 2. Brian opens `beam-mount.3mf` in Bambu Studio and looks over the plate (the GUI is the ground truth). Do not reselect the printer preset there: it resets the tuned process ([[reference-studio-printer-preset-resets-process]]).

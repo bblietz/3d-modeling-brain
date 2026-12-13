@@ -22,7 +22,8 @@
   "skirt_loops": "2",
   "skirt_distance": "3",
   "skirt_height": "1",
-  "brim_type": "no_brim",
+  "brim_type": "outer_only",
+  "brim_width": "5",
   "enable_support": "0",
   "seam_position": "back",
   "wall_loops": "4",
@@ -58,14 +59,33 @@
    "back": 55.0
   }
  },
+ "core_modifier": {
+  "name": "MOD plate core: lighter fill",
+  "keys": {
+   "sparse_infill_density": "40%"
+  },
+  "skin_mm": 1.5,
+  "edge_mm": 3.0,
+  "clear_of_what_stands_on_the_plate_mm": 3.0,
+  "area_mm2": 20000.4,
+  "plate_area_mm2": 25745.1,
+  "z_mm": [
+   1.5,
+   8.5
+  ],
+  "volume_cm3": 140.0,
+  "pieces": 1,
+  "inside_body_samples": 28616,
+  "samples_outside": 0
+ },
  "slice": {
   "rc": 0,
-  "time": "6:23",
-  "seconds": 22957,
-  "gcode_estimate": "6h 22m 37s",
-  "grams": 378.1,
+  "time": "5:08",
+  "seconds": 18458,
+  "gcode_estimate": "5h 7m 38s",
+  "grams": 281.3,
   "filament_density_g_cm3": 1.25,
-  "solid_fraction_by_weight": 0.951,
+  "solid_fraction_by_weight": 0.708,
   "layers": 240,
   "top_z": 60.0,
   "levels": {
@@ -87,10 +107,10 @@
    }
   },
   "plastic_per_volume": {
-   "left speaker bolt/front of the slot": 0.988,
-   "left speaker bolt/wall side of the slot": 0.984,
-   "left speaker bolt/past the slot's left end": 0.968,
-   "left speaker bolt/past the slot's right end": 0.966,
+   "left speaker bolt/front of the slot": 0.981,
+   "left speaker bolt/wall side of the slot": 0.977,
+   "left speaker bolt/past the slot's left end": 0.958,
+   "left speaker bolt/past the slot's right end": 0.958,
    "left flange, wall screw at 74/under the slot": 0.945,
    "left flange, wall screw at 74/over the slot": 0.947,
    "left flange, wall screw at 74/past the slot's left end": 0.934,
@@ -101,14 +121,13 @@
    "left flange, wall screw at 104/past the slot's right end": 0.937,
    "left flange root, across the plate top": 0.947,
    "left inner gusset": 1.035,
-   "left plate between flange and bolt": 0.949,
-   "right speaker bolt/front of the slot": 0.988,
-   "right speaker bolt/wall side of the slot": 0.984,
-   "right speaker bolt/past the slot's left end": 0.967,
-   "right speaker bolt/past the slot's right end": 0.967,
+   "right speaker bolt/front of the slot": 0.981,
+   "right speaker bolt/wall side of the slot": 0.977,
+   "right speaker bolt/past the slot's left end": 0.959,
+   "right speaker bolt/past the slot's right end": 0.958,
    "right flange, wall screw at 74/under the slot": 0.946,
    "right flange, wall screw at 74/over the slot": 0.947,
-   "right flange, wall screw at 74/past the slot's left end": 0.911,
+   "right flange, wall screw at 74/past the slot's left end": 0.912,
    "right flange, wall screw at 74/past the slot's right end": 0.936,
    "right flange, wall screw at 104/under the slot": 0.945,
    "right flange, wall screw at 104/over the slot": 0.946,
@@ -116,10 +135,15 @@
    "right flange, wall screw at 104/past the slot's right end": 0.927,
    "right flange root, across the plate top": 0.947,
    "right inner gusset": 1.035,
-   "right plate between flange and bolt": 0.949,
-   "middle of the plate": 0.949
+   "middle of the plate/bottom skin": 0.949,
+   "middle of the plate/top skin": 0.95,
+   "left plate between flange and bolt/bottom skin": 0.949,
+   "left plate between flange and bolt/top skin": 0.95,
+   "right plate between flange and bolt/bottom skin": 0.949,
+   "right plate between flange and bolt/top skin": 0.95
   },
-  "plastic_per_volume_min": 0.911,
+  "plastic_per_volume_min": 0.912,
+  "plastic_per_volume_max": 1.035,
   "window_layers": {
    "left speaker bolt/front of the slot": 28,
    "left speaker bolt/wall side of the slot": 28,
@@ -135,7 +159,6 @@
    "left flange, wall screw at 104/past the slot's right end": 21,
    "left flange root, across the plate top": 37,
    "left inner gusset": 45,
-   "left plate between flange and bolt": 33,
    "right speaker bolt/front of the slot": 28,
    "right speaker bolt/wall side of the slot": 28,
    "right speaker bolt/past the slot's left end": 28,
@@ -150,8 +173,22 @@
    "right flange, wall screw at 104/past the slot's right end": 21,
    "right flange root, across the plate top": 37,
    "right inner gusset": 45,
-   "right plate between flange and bolt": 33,
-   "middle of the plate": 33
+   "middle of the plate/bottom skin": 5,
+   "middle of the plate/top skin": 5,
+   "left plate between flange and bolt/bottom skin": 5,
+   "left plate between flange and bolt/top skin": 5,
+   "right plate between flange and bolt/bottom skin": 5,
+   "right plate between flange and bolt/top skin": 5
+  },
+  "core_plastic_per_volume": {
+   "middle of the plate": 0.38,
+   "left plate between flange and bolt": 0.38,
+   "right plate between flange and bolt": 0.38
+  },
+  "core_layers": {
+   "middle of the plate": 28,
+   "left plate between flange and bolt": 28,
+   "right plate between flange and bolt": 28
   },
   "bridge_mm_by_z": {
    "47.0": 18.32
@@ -163,38 +200,39 @@
    "inside_a_bolt_slot": 44
   },
   "toolpath_xy_mm": [
-   7.03,
-   54.03,
-   248.97,
-   204.85
+   2.4,
+   49.4,
+   253.6,
+   209.48
   ],
   "skirt_xy_mm": [
-   7.03,
-   54.03,
-   248.97,
-   204.85
+   2.4,
+   49.4,
+   253.6,
+   209.48
   ],
   "skirt_margin_mm": {
-   "left": 7.03,
-   "front": 54.03,
-   "right": 7.03,
-   "back": 51.15
+   "left": 2.4,
+   "front": 49.4,
+   "right": 2.4,
+   "back": 46.52
   },
   "feature_mm": {
-   "Sparse infill": 83344.9,
+   "Sparse infill": 50788.5,
    "Inner wall": 19037.8,
-   "Internal solid infill": 11480.6,
+   "Internal solid infill": 11418.4,
    "Outer wall": 6584.3,
-   "Top surface": 2282.7,
+   "Top surface": 2280.4,
    "Bottom surface": 2164.4,
    "Gap infill": 582.1,
-   "Floating vertical shell": 179.6,
-   "Skirt": 84.3,
+   "Brim": 390.0,
+   "Floating vertical shell": 204.0,
+   "Skirt": 87.5,
    "Bridge": 18.3,
    "Overhang wall": 11.7
   },
   "slicer_warnings": [],
-  "slice_log": "/tmp/claude-1000/s/253594996727/scratchpad/release/3mf/sliced-slice.log"
+  "slice_log": "/tmp/claude-1000/s/253594996727/scratchpad/rebuild/sliced-slice.log"
  },
- "sha256": "4ce584253490dadc4abe4379f980dd29cc09e42de537a177be323bb839bd649e"
+ "sha256": "d739e8e14e1d3d826d7ae34f2c0767f36a4628d40746f83948d0aed1ddef5254"
 }

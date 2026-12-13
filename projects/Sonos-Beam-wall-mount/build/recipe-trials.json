@@ -1,0 +1,115 @@
+{
+ "note": "Trial slices for the options page, not print files. See pipeline/trial_recipes.py.",
+ "source": "beam-mount.3mf",
+ "source_sha256": "4ce584253490dadc4abe4379f980dd29cc09e42de537a177be323bb839bd649e",
+ "trials": {
+  "first": {
+   "changes": {},
+   "seconds": 22956,
+   "time": "6:23",
+   "grams": 378.14,
+   "layers": 240,
+   "toolpath_xy_mm": [
+    7.03,
+    54.03,
+    248.97,
+    204.85
+   ],
+   "slicer_warnings": [],
+   "feature_mm": {
+    "Sparse infill": 83344.9,
+    "Inner wall": 19037.8,
+    "Internal solid infill": 11480.6,
+    "Outer wall": 6584.3,
+    "Top surface": 2282.7,
+    "Bottom surface": 2164.4,
+    "Gap infill": 582.1,
+    "Floating vertical shell": 179.6,
+    "Skirt": 84.3,
+    "Bridge": 18.3,
+    "Overhang wall": 11.7
+   }
+  },
+  "core": {
+   "changes": {
+    "sparse_infill_density": "40%",
+    "top_shell_layers": "6",
+    "bottom_shell_layers": "6",
+    "top_shell_thickness": "1.5",
+    "bottom_shell_thickness": "1.5",
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "seconds": 16946,
+   "time": "4:42",
+   "grams": 258.99,
+   "layers": 240,
+   "toolpath_xy_mm": [
+    2.4,
+    49.4,
+    253.6,
+    209.48
+   ],
+   "slicer_warnings": [],
+   "feature_mm": {
+    "Sparse infill": 29656.4,
+    "Internal solid infill": 20975.5,
+    "Inner wall": 19037.8,
+    "Outer wall": 6584.3,
+    "Bridge": 4101.4,
+    "Top surface": 2290.3,
+    "Bottom surface": 2164.4,
+    "Gap infill": 582.1,
+    "Brim": 390.0,
+    "Floating vertical shell": 260.5,
+    "Skirt": 87.5,
+    "Overhang wall": 11.7
+   }
+  },
+  "dense": {
+   "changes": {
+    "sparse_infill_density": "90%",
+    "brim_type": "outer_only",
+    "brim_width": "5"
+   },
+   "seconds": 22654,
+   "time": "6:18",
+   "grams": 360.38,
+   "layers": 240,
+   "toolpath_xy_mm": [
+    2.4,
+    49.4,
+    253.6,
+    209.48
+   ],
+   "slicer_warnings": [],
+   "feature_mm": {
+    "Sparse infill": 75229.0,
+    "Inner wall": 19037.8,
+    "Internal solid infill": 9243.9,
+    "Outer wall": 6584.3,
+    "Bridge": 4069.7,
+    "Top surface": 2282.7,
+    "Bottom surface": 2164.4,
+    "Gap infill": 582.1,
+    "Brim": 390.0,
+    "Floating vertical shell": 180.4,
+    "Skirt": 87.5,
+    "Overhang wall": 11.7
+   }
+  }
+ },
+ "recipe_a": {
+  "from": "the 40% trial slice plus the solid zones' plastic, by volume",
+  "solid_zone_area_in_plate_mm2": 2828,
+  "extra_g": 25.6,
+  "seconds_per_gram": 50.4,
+  "seconds": 18237,
+  "time": "5:04",
+  "grams": 284.6,
+  "skin_mm": 1.5,
+  "core": 0.4,
+  "pad_radius_mm": 12.5,
+  "zone_margin_mm": 3.0
+ }
+}

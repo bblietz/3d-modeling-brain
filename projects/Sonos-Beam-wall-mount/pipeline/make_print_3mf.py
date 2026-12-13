@@ -86,7 +86,8 @@ SCALARS = {   # process scope, different_settings_to_system[0]
     "skirt_loops": "2",          # memory/feedback-keep-skirt.md, never 0
     "skirt_distance": "3",
     "skirt_height": "1",
-    "brim_type": "no_brim",
+    "brim_type": "outer_only",   # 5 mm: the first print (2026-12-13) had nothing holding the plate's ends down
+    "brim_width": "5",
     "enable_support": "0",
     "seam_position": "back",     # +y of the bed is the wall face: against the wall, never seen
     "wall_loops": "4",
@@ -97,6 +98,21 @@ SCALARS = {   # process scope, different_settings_to_system[0]
     "top_one_wall_type": "not apply",
 }
 SCOPE_MARK = "BEAM_MOUNT_3MF_IN_SCOPE"
+
+# The plate's core (Brian 2026-12-13, "Fix this", recipe A on the page): the first print packed the whole plate solid
+# and the nozzle ploughed one end rough. The object stays at 100%; ONE modifier part, wholly inside the body, sets
+# the plate's core to CORE_DENSITY between solid skins, leaving solid plastic along every edge, round both speaker
+# bolts and under the flanges and gussets (memory/feedback-no-large-solid-plates.md).
+CORE_NAME = "MOD plate core: lighter fill"
+CORE_FILE = "beam-plate-core.stl"
+CORE_DENSITY = 0.40
+CORE_KEYS = {"sparse_infill_density": f"{CORE_DENSITY:.0%}"}
+CORE_SKIN = 1.5                  # mm of solid plate under and over the core: 6 layers
+CORE_EDGE = 3.0                  # mm the core stays inside the plate's outline (the underside chamfer is 3)
+CORE_CLEAR = 3.0                 # mm the core stays clear of the footprint of everything standing on the plate
+CORE_FILL = (0.30, 0.48)         # plastic per volume a core window must read: 40% of the filament's 0.95
+FILL_MAX = 1.05                  # a solid window over this is over-packed (the first build's check had no upper limit)
+CORE_WINDOWS = ("middle of the plate", "left plate between flange and bolt", "right plate between flange and bolt")
 
 FILL_MIN = 0.85                  # plastic per volume every window must reach: solid PETG reads about 0.95 (its flow ratio)
 SOLID_MIN = 0.90                 # filament the part takes, over its volume at the filament's density
@@ -172,6 +188,65 @@ def check_stl(mesh, win, cad):
         assert mesh.contains(grid).all(), f"window {name} {w} is not wholly in plastic in {bp.STL}"
 
 
+# ---------------------------------------------------------------------------------------------------------- the core
+def core_mesh(mesh):
+    """The core modifier in the STL's frame, from the STL itself: the plate's outline at mid height, CORE_EDGE inside
+    it, less everything that stands on the plate grown by CORE_CLEAR; from CORE_SKIN above the bed to CORE_SKIN under
+    the plate top. Proven inside the body by sampling."""
+    from fillcore_mod import extrude, geoms, section_polys
+    from shapely.ops import unary_union
+    plate = unary_union(section_polys(mesh, pc.A_T / 2))
+    above = unary_union(section_polys(mesh, pc.A_T + 0.75))
+    core = plate.buffer(-CORE_EDGE).difference(above.buffer(CORE_CLEAR)).buffer(-0.5).buffer(0.5).simplify(0.05)
+    z0, z1 = CORE_SKIN, pc.A_T - CORE_SKIN
+    assert abs(z0 / LAYER - round(z0 / LAYER)) < 1e-9 and abs(z1 / LAYER - round(z1 / LAYER)) < 1e-9, "the core's faces are not on layer tops"
+    m = extrude(core, z0, z1)
+    pts = []
+    for g in geoms(core.buffer(-0.02)):
+        ring = [g.exterior] + list(g.interiors)
+        xy = [r.interpolate(d).coords[0] for r in ring for d in np.arange(0, r.length, 0.5)]
+        x0, y0, x1, y1 = g.bounds
+        import shapely
+        gx, gy = np.meshgrid(np.arange(x0, x1, 2.0), np.arange(y0, y1, 2.0))
+        inside = shapely.contains_xy(g, gx.ravel(), gy.ravel())
+        xy += list(zip(gx.ravel()[inside], gy.ravel()[inside]))
+        pts += [(x, y, z) for x, y in xy for z in (z0 + 0.01, pc.A_CH_UNDER, pc.A_T / 2, z1 - 0.01)]
+    pts = np.array(pts)
+    outside = int((~mesh.contains(pts)).sum())
+    assert outside == 0, f"the core modifier leaves the body at {outside} of {len(pts)} sample points"
+    return m, {"area_mm2": round(core.area, 1), "plate_area_mm2": round(plate.area, 1), "z_mm": [z0, z1], "volume_cm3": round(core.area * (z1 - z0) / 1000, 1),
+               "pieces": len(geoms(core)), "inside_body_samples": len(pts), "samples_outside": outside}
+
+
+def add_core(path, mesh, d):
+    """One modifier part on the object, stored centred the way the CLI stores parts (the rod holder's add_screw_pads)."""
+    from fillcore_mod import centered, inject_modifier, next_object_id, object_pos
+    core, info = core_mesh(mesh)
+    core.export(f"{d}/{CORE_FILE}")
+    entries = R.read_all(path)
+    files = {i.filename: data for i, data in entries}
+    model3d = files["3D/3dmodel.model"].decode()
+    objfiles = {n: files[n].decode() for n in files if n.startswith("3D/Objects/")}
+    settings = files["Metadata/model_settings.config"].decode()
+    oid = R.object_names(settings)[OBJECT]
+    block = re.search(rf'<object id="{oid}">.*?</object>', settings, re.S).group(0)
+    comp = re.search(rf'<object id="{oid}" [^>]*>\s*<components>\s*<component p:path="([^"]+)" objectid="(\d+)"', model3d, re.S)
+    body = re.search(rf'<object id="{comp.group(2)}"[^>]*>(.*?)</object>', objfiles[comp.group(1).lstrip("/")], re.S).group(1)
+    vtx = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', body), dtype=float)
+    stored_c = (vtx.min(axis=0) + vtx.max(axis=0)) / 2
+    stl_c = (mesh.bounds[0] + mesh.bounds[1]) / 2
+    pos = object_pos(model3d, oid, stl_c - stored_c)
+    mesh_c, mc = centered(core)
+    pid = next_object_id(model3d, objfiles)
+    new_block, model3d = inject_modifier(block, model3d, objfiles, oid, pid, CORE_NAME, CORE_FILE, mesh_c, mc, pos, CORE_KEYS)
+    settings = settings.replace(block, new_block)
+    replace = {n: val.encode() for n, val in objfiles.items()}
+    replace["3D/3dmodel.model"] = model3d.encode()
+    replace["Metadata/model_settings.config"] = settings.encode()
+    R.write_all(path, entries, replace)
+    return info
+
+
 # ---------------------------------------------------------------------------------------------------------- the build
 def write_presets(d):
     process = R.flatten("process", PROCESS)
@@ -243,8 +318,14 @@ def check(path, mesh):
     (tr, parts), = R.components(files).values()
     t = R.matrix(tr)
     assert np.allclose(t[:3, :3], np.eye(3)), f"the object is rotated in the 3MF: {tr}"
-    (_, lo, hi), = R.world_components(files)[names[OBJECT]]
-    assert len(parts) == 1, f"{len(parts)} components"
+    (_, lo, hi), (_, clo, chi) = R.world_components(files)[names[OBJECT]]
+    assert len(parts) == 2, f"{len(parts)} components"
+    mods = re.findall(r'<part [^>]*subtype="modifier_part".*?</part>', msc, re.S)
+    assert len(mods) == 1 and f'value="{CORE_NAME}"' in mods[0], f"{len(mods)} modifier parts"
+    for k, v in CORE_KEYS.items():
+        assert f'<metadata key="{k}" value="{v}"/>' in mods[0].split("<mesh_stat")[0], f"the core modifier lost {k}"
+    assert (clo >= lo + [CORE_EDGE - 0.01, CORE_EDGE - 0.01, CORE_SKIN - 0.01]).all() and (chi[:2] <= hi[:2] - CORE_EDGE + 0.01).all() \
+        and abs(clo[2] - CORE_SKIN) < 0.01 and abs(chi[2] - (pc.A_T - CORE_SKIN)) < 0.01, f"the core modifier sits at {clo} {chi}, the body at {lo} {hi}"
     slo, shi = mesh.bounds
     assert np.allclose(t[:3, 3] + slo, lo, atol=2e-3) and np.allclose(t[:3, 3] + shi, hi, atol=2e-3), \
         f"the item transform does not carry {bp.STL} onto the mesh in the file: {t[:3, 3] + slo} {lo}"
@@ -342,7 +423,7 @@ def slice_check(path, tmp, mesh, origin, win, density):
     for k, v in SCALARS.items():
         assert re.search(rf"^; {k} = {re.escape(v)}$", gcode, re.M), f"{k} = {v} is not in the sliced G-code"
     feature_mm, xy, z_top, first = R.gcode_stats(gcode)
-    assert "Brim" not in feature_mm and "Skirt" in feature_mm and not any("upport" in f for f in feature_mm), f"expected a skirt, no brim, no support: {feature_mm}"
+    assert "Brim" in feature_mm and "Skirt" in feature_mm and not any("upport" in f for f in feature_mm), f"expected a skirt, a brim, no support: {feature_mm}"
     sk = np.array([s[:4] for s in first if s[4] == "Skirt"]).reshape(-1, 2)
     skirt = [round(float(v), 2) for v in (*sk.min(axis=0), *sk.max(axis=0))]
     assert min(skirt[0], skirt[1]) >= 0 and max(skirt[2], skirt[3]) <= BED, f"the skirt leaves the bed: {skirt}"
@@ -372,11 +453,24 @@ def slice_check(path, tmp, mesh, origin, win, density):
     # solid everywhere it is asked for
     assert re.search(r"^; use_relative_e_distances = 1$", gcode, re.M), "E is not relative, the per-move E sums are meaningless"
     bed_win = {k: (w[0] + origin[0], w[1] + origin[1], w[2] + origin[0], w[3] + origin[1], w[4], w[5]) for k, w in win.items()}
+    # solid where it is asked for and not over-packed; the core windows light in the core and solid in both skins
+    core_win, skin_win = {}, {}
+    for k in CORE_WINDOWS:
+        w = bed_win.pop(k)
+        core_win[k] = (*w[:4], CORE_SKIN + LAYER, pc.A_T - CORE_SKIN)
+        skin_win[f"{k}/bottom skin"] = (*w[:4], 2 * LAYER, CORE_SKIN)
+        skin_win[f"{k}/top skin"] = (*w[:4], pc.A_T - CORE_SKIN + LAYER, pc.A_T - LAYER)
+    bed_win.update(skin_win)
     fill, n_layers = plastic_density(rows, bed_win)
     thin = {k: v for k, v in fill.items() if v < FILL_MIN}
     assert not thin, f"not solid (under {FILL_MIN} plastic per volume): {thin}"
+    packed = {k: v for k, v in fill.items() if v > FILL_MAX}
+    assert not packed, f"over-packed (over {FILL_MAX} plastic per volume): {packed}"
+    core_fill, core_layers = plastic_density(rows, core_win)
+    off = {k: v for k, v in core_fill.items() if not CORE_FILL[0] <= v <= CORE_FILL[1]}
+    assert not off and set(core_layers.values()) == {round((pc.A_T - 2 * CORE_SKIN) / LAYER)}, f"the core is not at {CORE_DENSITY:.0%}: {core_fill} over {core_layers} layers"
     solid = grams / (mesh.volume / 1000 * density)
-    assert solid >= SOLID_MIN, f"the part takes {grams} g, {solid:.2f} of its volume at {density} g/cm3"
+    assert 0.6 <= solid <= SOLID_MIN, f"the part takes {grams} g, {solid:.2f} of its volume at {density} g/cm3: the core is not lighter"
 
     # bridging only over the four wall-screw slots
     slot_top = pc.A_T + pc.A_SLOT_UP + pc.SLOT_H / 2
@@ -403,7 +497,8 @@ def slice_check(path, tmp, mesh, origin, win, density):
 
     return {"rc": res["rc"], "time": R.hhmm(seconds), "seconds": seconds, "gcode_estimate": res["time"], "grams": round(grams, 1),
             "filament_density_g_cm3": density, "solid_fraction_by_weight": round(solid, 3), "layers": res["layers"], "top_z": z_top,
-            "levels": levels, "plastic_per_volume": fill, "plastic_per_volume_min": min(fill.values()), "window_layers": n_layers,
+            "levels": levels, "plastic_per_volume": fill, "plastic_per_volume_min": min(fill.values()), "plastic_per_volume_max": max(fill.values()),
+            "window_layers": n_layers, "core_plastic_per_volume": core_fill, "core_layers": core_layers,
             "bridge_mm_by_z": bridge_z, "longest_bridge_line_mm": round(long_, 1),
             "plate_outline_seams": {"loops": len(starts), "on_the_wall_edge": int(on_wall.sum()), "inside_a_bolt_slot": int((in_slot & ~on_wall).sum())},
             "toolpath_xy_mm": xy, "skirt_xy_mm": skirt,
@@ -445,11 +540,13 @@ def main():
     assert os.path.exists(f"{scratch}/raw.3mf"), f"CLI export failed rc={r.returncode}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}"
     built = f"{scratch}/{OUT}"
     author(f"{scratch}/raw.3mf", built)
+    core = add_core(built, mesh, scratch)
     origin, placement = check(built, mesh)
 
     result = {"file": OUT, "source_stl": bp.STL, "source_stl_sha256": sha256(stl), "speaker_numbers": cad["speaker_numbers"],
               "presets": {"machine": MACHINE, "process": PROCESS, "filament": FILAMENT}, "overrides": SCALARS,
-              "filament_colour": FILAMENT_COLOUR, "printer": PRINTER_NOTE, "objects": 1, "plates": 1, "placement": placement}
+              "filament_colour": FILAMENT_COLOUR, "printer": PRINTER_NOTE, "objects": 1, "plates": 1, "placement": placement,
+              "core_modifier": {"name": CORE_NAME, "keys": CORE_KEYS, "skin_mm": CORE_SKIN, "edge_mm": CORE_EDGE, "clear_of_what_stands_on_the_plate_mm": CORE_CLEAR, **core}}
     result["slice"] = slice_check(built, scratch, mesh, origin, win, density)
     shutil.copy(built, f"{PROJECT}/{OUT}")          # only now: every check passed
     result["sha256"] = sha256(f"{PROJECT}/{OUT}")

@@ -13,6 +13,7 @@ its constants as one JSON object (K) and retypes none.
 Run from the vault root after plate_concepts.py and plate_scenes.py:
   .venv/bin/python projects/Sonos-Beam-wall-mount/pipeline/options_page2.py
 """
+import base64
 import json
 import math
 import sys
@@ -26,6 +27,7 @@ import options_page as r1  # noqa: E402
 import plate_concepts as pc  # noqa: E402
 import scenes as sc  # noqa: E402
 from options_page import field, figure, grams, img, mm_in, n, option, slider  # noqa: E402
+from PIL import Image  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 OUT = PROJECT / "options.html"
@@ -34,6 +36,9 @@ A, A30, B = J["A"], J["A30"], J["B"]
 REPORT = PROJECT / "beam-mount-3mf-report.json"                 # written by make_print_3mf.py once Brian has picked
 BUILT = json.loads(REPORT.read_text()) if REPORT.exists() else None
 PICKED = "2026-12-11"                                           # Brian: "Yes, recommended"
+TRIALS = PROJECT / "build" / "recipe-trials.json"               # written by trial_recipes.py after the first print was stopped
+FIRST_PRINT = "2026-12-13"                                      # Brian sent a photo of the stopped print
+PHOTO = PROJECT / "images" / "first-print-2026-12-13.jpg"
 
 ROUND = "round 2 (2026-12-11)"
 SPARE = r1.SPARE
@@ -72,6 +77,39 @@ def bars(rows):
         out += (f'<div class="bar-row"><div class="bar-label">{label}<span>{n(round(v))} mm ({sc.inches(v)})</span></div>'
                 f'<div class="bar-track"><div class="bar {cls}" style="width:{100 * v / full:.2f}%"></div></div></div>')
     return f'<div class="bars">{out}</div>'
+
+
+def photo(path, alt, caption):
+    w, h = Image.open(path).size
+    data = base64.b64encode(path.read_bytes()).decode()
+    return (f'<figure><img class="tall" src="data:image/jpeg;base64,{data}" alt="{alt}" width="{w}" height="{h}">'
+            f"<figcaption>{caption}</figcaption></figure>")
+
+
+def fill_svg(gap, zones):
+    """Looking down on the plate: where the lighter recipe stays solid (dark) and where the core is lighter (pale)."""
+    front, hole, half = gap + bm.BEAM_D - FRONT_SETBACK, gap + bm.HOLE_FROM_REAR, LEN_A / 2
+    ny, nn = gap + NOTCH_STRAIGHT, NOTCH_HALF - (bm.RECESS_DEPTH - NOTCH_STRAIGHT)
+    plate = (f"M{-half} 0H{-NOTCH_HALF}V{ny}L{-nn} {gap + bm.RECESS_DEPTH}H{nn}L{NOTCH_HALF} {ny}V0H{half}V{front - 30}"
+             f"A30 30 0 0 1 {half - 30} {front}H{-(half - 30)}A30 30 0 0 1 {-half} {front - 30}Z")
+    g = f'<rect x="-140" y="-16" width="280" height="16" fill="#d8d3c8"/><line x1="-140" y1="0" x2="140" y2="0" stroke="#5d584e" stroke-width="1"/>'
+    g += f'<text x="-136" y="-5" class="f">wall</text>'
+    g += f'<clipPath id="plate-clip"><path d="{plate}"/></clipPath><path d="{plate}" fill="#dbe6f7"/>'
+    g += '<g clip-path="url(#plate-clip)" fill="#1f4fa8">'
+    for z in zones:
+        if z["kind"] == "disc":
+            g += f'<circle cx="{z["x"]}" cy="{z["y"]}" r="{z["r"]}"/>'
+        else:
+            g += f'<rect x="{z["x0"]}" y="{z["y0"]}" width="{z["x1"] - z["x0"]}" height="{z["y1"] - z["y0"]}"/>'
+    g += "</g>"
+    g += f'<path d="{plate}" fill="none" stroke="#12356f" stroke-width="2.6"/>'
+    for sx in (-1, 1):
+        g += f'<rect x="{sx * bm.HOLE_SPACING / 2 - 5.25}" y="{hole - 2.75}" width="10.5" height="5.5" rx="2.75" fill="#f6f5f1"/>'
+    g += f'<text x="0" y="{front - 8}" text-anchor="middle" class="f">lighter core between solid skins</text>'
+    g += f'<text x="0" y="{hole - 17}" text-anchor="middle" class="f">solid round each speaker bolt</text>'
+    g += f'<text x="0" y="{front + 13}" text-anchor="middle" class="f">dark: solid all the way through, under the flanges and gussets too</text>'
+    return (f'<svg viewBox="-140 -16 280 {front + 36}" role="img" preserveAspectRatio="xMidYMid meet"><title>Top view of the plate: solid at the edges, '
+            f'round both speaker bolts and under the flanges and gussets, with a lighter core everywhere else</title>{g}</svg>')
 
 
 def plan_svg(gap, three=False):
@@ -240,23 +278,82 @@ def build():
         speaker = ("<b>Still assumed:</b> the four numbers on your speaker are still the researched ones. Send them before you print. The file rebuilds from them in a few minutes."
                    if assumed else "<b>Your speaker:</b> built from the numbers you measured.")
         status = (f"Picked {PICKED}: one piece printed flat, {n(gap)} mm behind the speaker, PETG Basic black. The print file is built from that pick: "
-                  f"{took} of printing, {built_g} g of filament. It has not been printed.{check}")
+                  f"{took} of printing, {built_g} g of filament.{check}")
         drawn = "The pictures are renders drawn to scale. The flat version in them is the model that was built."
         sliced = f"The flat version's real slice in PETG Basic, printed solid: {built_g} g and {took}."
         foot = f"Built {PICKED} from your pick: the print file is beam-mount.3mf in the project folder. It has not been printed."
+        tried = ""
+        how = "printed solid"
+        filament = (f"<b>Filament:</b> on {PICKED} the printer held only black PLA Basic. Load black PETG Basic with {int(math.ceil(built_g / 50.0) * 50)} g or more on the spool.")
+        unchecked = "<li><b>Not checked yet:</b> the file has not been opened in Bambu Studio. Open beam-mount.3mf and look over the plate before you print.</li>"
+        if TRIALS.exists():
+            T = json.loads(TRIALS.read_text())
+            ra, rb, ctl, cm = T["recipe_a"], T["trials"]["dense"], T["trials"]["first"], BUILT["core_modifier"]   # the trials were sliced from the first file
+            assert cm["keys"]["sparse_infill_density"] == f"{ra['core']:.0%}" and cm["skin_mm"] == ra["skin_mm"] and cm["samples_outside"] == 0
+            assert BUILT["overrides"]["brim_width"] == rb["changes"]["brim_width"]
+            hm = lambda sec: "%d h %d min" % divmod(round(sec / 60), 60)
+            first_took, first_g = hm(ctl["seconds"]), round(ctl["grams"])
+            thin = 1 - ((PLATE_T - 2 * ra["skin_mm"]) / PLATE_T) ** 3          # bending stiffness left when the core counts for nothing
+            a_light, droop_light = a_plate / thin, droop_new / thin
+            assert a_light <= 0.65 * ALONG, "the lighter plate is closer to the limit than the page says"
+            tip = gap - GUSSET_BACK
+            m = ra["zone_margin_mm"]
+            zones = [{"kind": "disc", "x": sx * bm.HOLE_SPACING / 2, "y": gap + bm.HOLE_FROM_REAR, "r": ra["pad_radius_mm"]} for sx in (-1, 1)]
+            for sx in (-1, 1):
+                x0, x1 = sorted((sx * NOTCH_HALF, sx * LEN_A / 2))
+                zones.append({"kind": "strip", "x0": x0, "x1": x1, "y0": 0, "y1": FLANGE_T + m})
+                for a, b in GUSSET_X:
+                    x0, x1 = sorted((sx * (a - m), sx * min(b + m, LEN_A / 2)))
+                    zones.append({"kind": "strip", "x0": x0, "x1": x1, "y0": 0, "y1": tip + m})
+            recipe_cards = option("recipe", "light", "lighter core with solid zones", "Solid skins, lighter core, solid where it is loaded", [
+                f"Built: {took} and {built_g} g, from the real slice. The first file was {first_took} and {first_g} g.",
+                f"Top and bottom {n(ra['skin_mm'])} mm solid, four walls, and a {round(ra['core'] * 100)}% core between them. Surplus plastic has somewhere to go, so the nozzle cannot plough.",
+                "Still solid all the way through round both speaker bolts, under the flanges and gussets, and in the flanges themselves. The wall-side corner is as strong as before.",
+                f"Plate stress about {a_light:.1f} MPa, counting the core as carrying nothing. It was {a_plate:.1f}. The limit is {n(ALONG)} MPa.",
+                f"The front edge settles about {droop_light:.1f} mm when loaded, instead of {droop_new:.1f} mm.",
+                f"Proven in the slice: the core reads {round(100 * min(sl['core_plastic_per_volume'].values()) / 0.95)}% full, both skins and every screw hole read solid, and no spot is over-packed.",
+            ], f'<div class="panel">{fill_svg(gap, zones)}</div>', recommended=True)
+            recipe_cards += option("recipe", "dense", "90% fill everywhere", "Nearly solid: 90% fill everywhere", [
+                f"{hm(rb['seconds'])} and {round(rb['grams'])} g, from a trial slice.",
+                "Strength is all but unchanged.",
+                "A small gap between the lines takes up surplus plastic. It is a smaller change, and a smaller margin: if that end lifted off the plate, this can go rough again.",
+            ])
+            status = (f"First print stopped {FIRST_PRINT}: one end of the plate came out rough. The cause was how I had the plate filled, not the shape. "
+                      f"You said to fix it, so the print file is rebuilt the same day with a lighter plate core and a brim: {took}, {built_g} g. The new file has not been printed.")
+            foot = f"Built {PICKED} from your pick. The first print was stopped on {FIRST_PRINT} and the print file was rebuilt that day with a lighter plate core. The new file has not been printed."
+            filament = (f"<b>Filament:</b> the first print ran in white PETG Basic. For black, load black PETG Basic with {int(math.ceil(built_g / 50.0) * 50)} g or more on the spool.")
+            unchecked = f"<li><b>First print:</b> stopped by hand on {FIRST_PRINT}, inside the plate. The file is rebuilt. See the next section.</li>"
+            how = f"solid skins and a {round(ra['core'] * 100)}% core in the plate, solid everywhere else"
+            sliced = f"The flat version's real slice in PETG Basic, with a lighter plate core: {built_g} g and {took}."
+            tried = f"""
+<h2 id="first-print">The first print was stopped</h2>
+{photo(PHOTO, "One end of the printed plate in white plastic: smooth round the bolt slot, rough and lumpy along the end and the wall-side tab",
+       "Your photo. The end of the plate, from above, stopped inside the plate's first 10 mm. The wall-side tab is at the top.")}
+<ul class="facts">
+  <li><b>What the printer says:</b> the job was this file, in white PETG Basic, and it was cancelled by hand. No printer error. The filament box reads 19% humidity, so the filament was dry.</li>
+  <li><b>What the photo shows:</b> one solid layer. On the left it is clean, with the lines lying side by side. Along the end the nozzle was ploughing through plastic that already stood too high. That leaves ridges, and crumbs pushed over the edge.</li>
+  <li><b>The cause I can stand behind:</b> I had the whole plate packed solid, 240 x 146 mm for 40 layers. In a solid block any surplus plastic has nowhere to go, so it builds up layer after layer. That was my setting, not your pick.</li>
+  <li><b>What I cannot tell from one photo:</b> why that end went first. Either the end lifted off the plate a little as the solid slab shrank, or the bed sits slightly high there.</li>
+</ul>
+<h3 class="choice" id="c4">Choice 4: how the plate is filled (the first card is built)</h3>
+<div class="cards" role="radiogroup" aria-labelledby="c4">
+{recipe_cards}
+</div>
+<p class="note">The rebuilt file also has a {n(float(rb["changes"]["brim_width"]))} mm brim round the plate to hold the ends down. It peels off by hand. With it the print reaches to {n(sl["skirt_margin_mm"]["left"])} mm from the bed's left and right edges. Before printing, wash the plate with dish soap and leave bed levelling ticked.</p>
+"""
         built = f"""
 <h2 id="built">Built from your pick</h2>
 <p>You picked the recommended set: one piece printed flat, a {n(gap)} mm gap, PETG Basic black. The print file is made and sliced.</p>
 {figure("plate-print-views.png", "The print model seen from the front, from the wall side, from above and from below",
         "The print model itself, lying as it prints: from the front, from the wall side, from above, and from below.")}
 <ul>
-  <li><b>The print:</b> {took} and {built_g} g of filament, from a real slice. {n(float(BUILT["overrides"]["layer_height"]))} mm layers on the 0.6 mm nozzle, printed solid, no supports.</li>
+  <li><b>The print:</b> {took} and {built_g} g of filament, from a real slice. {n(float(BUILT["overrides"]["layer_height"]))} mm layers on the 0.6 mm nozzle, {how}, no supports.</li>
   <li><b>Proven in the sliced file:</b> solid plastic beside all six screw holes, across both flange corners and in the gussets. The bosses print {n(boss)} mm tall, as modelled. The seam runs up the wall edge, out of sight.</li>
   <li>{speaker}</li>
-  <li><b>Filament:</b> on {PICKED} the printer held only black PLA Basic. Load black PETG Basic with {int(math.ceil(built_g / 50.0) * 50)} g or more on the spool.</li>
-  <li><b>Not checked yet:</b> the file has not been opened in Bambu Studio. Open beam-mount.3mf and look over the plate before you print.</li>
+  <li>{filament}</li>
+  {unchecked}
 </ul>
-"""
+{tried}"""
 
     search = ("Design options, round 2, for a 3D printed wall mount for a Sonos Beam soundbar: one piece modelled on Sonos's own "
               "mount and sized for plastic. The page shows to scale why the full-length plate does not fit the printer, renders "
@@ -418,7 +515,7 @@ def build():
 <div class="picks">
   <p class="nojs">Scripts are off, so this box cannot follow the cards. Tell me your picks in your own words: how it prints, the gap, the material, the four measurements and the thread.</p>
   <div class="jsonly">
-    <p>The three choices above are already in the sentence below. Add what you measured, if you have it. Empty boxes read as not measured yet.</p>
+    <p>The choices above are already in the sentence below. Add what you measured, if you have it. Empty boxes read as not measured yet.</p>
     <div class="fields">
       {field("spacing", "1. Socket spacing, mm", bm.HOLE_SPACING)}
       {field("rear", "2. Socket to the rear face, mm", bm.HOLE_FROM_REAR)}
@@ -486,6 +583,8 @@ CSS2 = r"""
 figure.panel figcaption { color: #4a4539; }
 .opt .panel { border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
 .opt .pair { display: grid; gap: 8px; }
+.panel text.f { font-size: 8.5px; fill: #12356f; }
+figure img.tall { max-height: 640px; width: auto; max-width: 100%; display: block; margin: 0 auto; }
 """
 
 JS = r"""
@@ -584,7 +683,7 @@ JS = r"""
     Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (card) {
       card.classList.toggle("on", card.querySelector("input").checked);
     });
-    out.value = "Sonos Beam mount picks: " + said("print") + ", gap " + fmt(s.gap) + " mm" + (custom ? " (custom)" : "") + ", " + said("material") +
+    out.value = "Sonos Beam mount picks: " + said("print") + ", gap " + fmt(s.gap) + " mm" + (custom ? " (custom)" : "") + ", " + said("material") + (said("recipe") ? ", plate fill: " + said("recipe") : "") +
       ". My speaker: " + [measured("m-spacing", "socket spacing"), measured("m-rear", "socket to rear face"), measured("m-step", "foot step"),
       measured("m-plug", "HDMI plug")].join(", ") + ", thread " + $("m-thread").value + ".";
     $("copied").textContent = "";
@@ -593,7 +692,7 @@ JS = r"""
   function size() { out.style.height = "auto"; out.style.height = (out.scrollHeight + 2) + "px"; }   // the whole sentence in sight
 
   radios("gap").forEach(function (r) { r.addEventListener("change", function () { gapIn.value = r.value; update(); }); });
-  radios("print").concat(radios("material")).forEach(function (r) { r.addEventListener("change", update); });
+  radios("print").concat(radios("material"), radios("recipe")).forEach(function (r) { r.addEventListener("change", update); });
   [gapIn, plugIn, cableIn, $("m-spacing"), $("m-rear"), $("m-step"), $("m-plug")].forEach(function (el) { el.addEventListener("input", update); });
   $("m-thread").addEventListener("change", update);
   $("copy").addEventListener("click", function () {
