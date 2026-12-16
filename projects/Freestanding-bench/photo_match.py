@@ -97,14 +97,14 @@ def report_camera():
 
 # ---------------------------------------------------------------- what to draw
 PAINT = (246, 244, 238)
-PANEL_PAINT = (234, 231, 223)   # the painted panel a shade below the frame so its recess reads in the overlay
+PANEL_PAINT = (244, 242, 236)   # the white panel inside the maple frame
 MAPLE = (224, 198, 152)
 LINEN = (206, 194, 172)
 BRASS = (198, 152, 82)
 SHADOW = (58, 52, 46)        # case bottom, boxes: only seen in the reveals, read as shadow lines
 LAMP = (255, 250, 228)
 COLOR = {
-    "stile_": PAINT, "rail_": PAINT, "end_": PAINT,          # fronts and the show-face ends painted white
+    "stile_": MAPLE, "rail_": MAPLE, "end_": PAINT,          # front frames bare maple (Brian 2026-12-16), the show-face ends painted white
     "panel_": PANEL_PAINT, "top": MAPLE, "cushion": LINEN, "pull_": BRASS, "shelf_": MAPLE,
     "post_": MAPLE,                                           # the corner posts are bare maple like the top
     "soffit": PAINT, "light_": LAMP,

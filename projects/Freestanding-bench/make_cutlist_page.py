@@ -166,16 +166,15 @@ def group_section(label, rows):
 
 HERO = "images/hero.png"
 NOOK = "images/bench-in-nook-dogs-web.jpg"    # photo_match.py overlay made photoreal by Gemini (render_in_room.py guided -> styled -> dogs)
-NOOK_ALT = ("the freestanding bench in the alcove: four proud maple corner posts floor to top, all-white drawer fronts with brass "
+NOOK_ALT = ("the freestanding bench in the alcove: four proud maple corner posts floor to top, maple-framed drawer fronts with white panels and brass "
             "pulls between them, maple top, cushion with Maizy and Franco on it, pillows and a throw, clear floor under the case, "
             "three styled maple shelves above, a dropped soffit with two downlights, a jute rug in front")
 NOOK_CAPTION = ("the freestanding bench in the alcove at true size: the CAD model projected into the photo of the alcove through a "
-                "camera matched to it, then given its materials by AI (maple posts, white ends, frames and panels, maple top, "
+                "camera matched to it, then given its materials by AI (maple posts, white ends, maple frames around white panels, maple top, "
                 f"cushion), then the client's dogs Maizy and Franco, the pillows, throw, shelf objects and rug from the reference "
                 f"picture. {fi(M.CLEAR)} in of clear floor under the case between the posts, the alcove's baseboard left in place. "
-                f"Wood top {fi(M.SEAT_Z)} in, seat {fi(M.SEAT_Z + M.CUSHION_H)} in with the cushion. This picture is from 2026-10-26 "
-                f"and shows the earlier version: a 64 in top with 1 in of air at each end and the rear posts notched over the "
-                f"baseboard; the current top reaches to {fi(M.SIDE_AIR)} in of each wall and the posts are plain (not yet re-rendered). "
+                f"Wood top {fi(M.SEAT_Z)} in, seat {fi(M.SEAT_Z + M.CUSHION_H)} in with the cushion. Re-rendered 2026-12-16 "
+                f"from the current model: plain square posts, the top to {fi(M.SIDE_AIR)} in of each wall, maple frames on the drawer fronts. "
                 "The three maple shelves and the 12 in dropped soffit with two 4 in recessed lights are picture-only ideas "
                 "from the client's reference picture; none of that is in this cut list. Tap to zoom")
 

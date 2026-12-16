@@ -42,24 +42,26 @@ or narrower; do not move its posts; do not move or resize the shelves or the sof
 the floor, the pilasters and their baseboards exactly as in the photo.
 
 The bench is a freestanding piece of furniture, not built in: four square solid maple corner posts run from the floor to
-the underside of the top, standing proud of the white case; the white drawer fronts and the painted end panels sit between
+the underside of the top, standing proud of the case; the maple-framed drawer fronts and the white painted end panels sit between
 the posts a little behind their faces. Under the case, between the posts, the floor is open, so the plank floor runs on
 under the bench in soft shadow and the white baseboard of the back wall continues behind it. The bench stands clear of
 both side walls, with a narrow strip of wall showing at each end. The two front posts show in full from this camera; the
 rear posts are hidden behind the case.
 
 Materials and finish:
-- Each drawer front is a frame painted smooth satin white enamel (the same white as the door and the baseboards, no wood
-  grain) around a flat panel painted the same satin white, recessed a little behind the frame, so a thin shadow runs
-  along the top inside edge of the frame and fainter ones down the sides; the front reads as a white frame around a
-  recessed white panel. One brushed brass bar pull centered on each panel, exactly where the brass bar is in image 1. A
+- Each drawer front is a narrow frame of solid maple (the same pale blond maple and clear satin finish as the posts and
+  the top, fine grain running along each frame piece, exactly as wide as the maple-colored band in image 1) around a flat
+  panel painted smooth satin white enamel (the same white as the door and the baseboards, no wood grain), recessed a
+  little behind the frame, so a thin shadow runs along the top inside edge of the frame and fainter ones down the sides;
+  the front reads as a maple frame around a recessed white panel. Do not paint the frame white and do not make the panel
+  wood. One brushed brass bar pull centered on each panel, exactly where the brass bar is in image 1. A
   thin shadow gap between the two fronts, and a thin dark line under them where the case's underside begins.
 - The case's end panels (the painted face at each end of the bench, between the posts) are the same satin white.
 - The top is solid maple, pale blond with fine grain, clear satin finish, gently eased edges; it overhangs the posts
   a little, so its front edge and its two end edges show under the cushion as a thin pale wood band.
-- The four corner posts are solid maple like the top, square with lightly chamfered corners, straight, pale blond with
+- The four corner posts are solid maple like the top, plain square with crisp corners (no chamfer), straight, pale blond with
   fine vertical grain, clear satin finish, standing on the floor with a soft contact shadow; a thin shadow line where the
-  white fronts and end panels step back behind the post faces.
+  fronts and end panels step back behind the post faces.
 - The cushion is one long boxed cushion in oatmeal linen with piped edges, slightly soft, covering the whole top.
 - The three shelves are solid maple like the top, thick slabs floating on the back wall with no visible brackets.
   Lightly styled: a few books, a small plant, a basket, a small framed picture, all standing on the shelves without
@@ -71,7 +73,7 @@ Materials and finish:
 - Soft contact shadows under the top's overhang, under the cushion, under the shelves and under the bench on the floor.
   Same lighting, white balance, grain and lens as the photo. Photorealistic, no CAD look."""
 
-STYLED_PROMPT = """Image 1 is a photograph of a finished freestanding bench in an alcove: all-white frame-and-panel drawer fronts with brass
+STYLED_PROMPT = """Image 1 is a photograph of a finished freestanding bench in an alcove: drawer fronts with a maple frame around a white panel, with brass
 bar pulls between four square maple corner posts, a maple top, open floor under the case, one long oatmeal linen cushion,
 three maple floating shelves above and a dropped soffit with two downlights. Its geometry has been verified against the
 design and is final. Image 2 is the client's reference picture of a similar alcove bench with a golden retriever and
@@ -98,6 +100,12 @@ Add, placed naturally and at real-world scale:
 - A natural jute rug on the floor in the foreground at the bottom of the frame, ending well in front of the bench so the
   posts and the open floor under the bench stay fully visible.
 - No dog bowls, no tray, no other new objects.
+
+One surface in image 1 is still flat CAD: the dropped soffit across the top of the picture (a flat off-white band with a
+flat grey underside and two grey discs). Keep every edge of it exactly where it is, including its run to the right over
+the hallway opening, and only make it photoreal: its front face painted drywall in the same cream as the walls and
+pilasters, its underside the same matte white as the room ceiling (not grey, not blue), the two discs as round recessed
+downlights switched on with slim white trim rings and a warm glow.
 
 Keep the lighting exactly as it is in image 1; the new items cast soft natural shadows consistent with it. No other
 changes. Photorealistic, matching image 1's grain, lens and white balance."""
