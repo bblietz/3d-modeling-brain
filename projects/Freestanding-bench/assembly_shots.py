@@ -87,8 +87,8 @@ STEPS = [
      "locking devices under the bottom at the front corners with #6 x 1/2 screws and set the boxes on the runners."),
     ("step-08", "Fronts and pulls",
      ("stile_", "rail_", "panel_", "pull_"),
-     f"Glue up each 1/2 plywood panel in its poplar frame, the panel's face {inch(GROOVE_WALL)} below "
-     f"the frame's (the groove is centered in the 3/4 poplar; groove every piece first, then cut the tongues and tenons to fit). Prime and paint the fronts and "
+     f"Paint each 1/2 plywood panel's face white first, tongues left bare. Glue up each panel in its maple frame, the panel's face {inch(GROOVE_WALL)} below "
+     f"the frame's (the groove is centered in the 3/4 maple; groove every piece first, then cut the tongues and tenons to fit). Tape off the panels and oil the frames (Osmo Natural); prime and paint "
      f"the ends white. Hang the fronts between the front posts: {inch(GAP)} to each post, {inch(GAP_MID)} between them, "
      f"{inch(GAP)} under the top, bottoms flush with the case underside, faces {inch(FRONT_SETBACK)} behind the post "
      f"faces. With the box on its runners, set each front with {inch(GAP)} spacers at the post and under the top, clamp, then glue it to the box front "
@@ -119,7 +119,7 @@ COLORS = {
     "1/2 paint-grade ply": "#d9cbb0", "1/2 Baltic birch": "#efe2bd",
 }
 HW_COLORS = {"slide": "#8c8f94", "pull": "#b8903f", "cushion": "#c9bda8"}
-PAINTED = {"front_stile", "front_rail", "front_panel", "end", "back"}   # painted white; the ends are show faces
+PAINTED = {"front_panel", "end", "back"}   # painted white; the ends are show faces; the front frames are bare maple (2026-12-16)
 PAINT_WHITE = "#fbfbf8"
 DONE = "#dedad2"      # already in place
 STEM = {   # instance name (exact, or <stem>_...) -> registry part

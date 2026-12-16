@@ -866,8 +866,8 @@ def front_stile():
     s.dim_v(0, FACE_T, STILE_W + 8, dt(FACE_T))
     s.edge("bottom", "FRONT face")
 
-    sheet(name, head(name, f"poplar, {dt(STILE_W)} x {dt(FRONT_H)}, {dt(FACE_T)} thick as bought (no planing)"),
-          [f, e, s], "All four the same. The groove is centered in the 3/4 stock: 1/4 wall, 1/4 groove, 1/4 wall, so the bit set runs at one height for every stile and rail and either face can be the front. Test-cut on scrap. The rail tenon shows on the top end; Brian is fine with that. Painted white.")
+    sheet(name, head(name, f"soft maple, {dt(STILE_W)} x {dt(FRONT_H)}, {dt(FACE_T)} thick as bought (no planing)"),
+          [f, e, s], "All four the same. The groove is centered in the 3/4 stock: 1/4 wall, 1/4 groove, 1/4 wall, so the bit set runs at one height for every stile and rail and either face can be the front. Test-cut on scrap. The rail tenon shows on the top end; Brian is fine with that. Bare maple, Osmo Natural.")
     pr = cut_probes(*g, "-x")
     pr += [wood(*g, "-y"), wood(*g, "+y"), runout(*g, "-z"), runout(*g, "+z")]
     return check(name, solid, pr)
@@ -924,7 +924,7 @@ def front_rail():
     c.dim_v(H - TONGUE_L, H, -8, dt(TONGUE_L))
     c.dim_v(0, H, 60 + 8)
 
-    sheet(name, head(name, f"poplar, {dt(H)} x {dt(L)} including tenons, {dt(FACE_T)} thick as bought; all four the same"),
+    sheet(name, head(name, f"soft maple, {dt(H)} x {dt(L)} including tenons, {dt(FACE_T)} thick as bought; all four the same"),
           [v, e, c], "Hatched: cut back to the tenon. Groove and tenon are centered in the thickness. The rail's tenon fills the stile groove; its own groove takes the panel tongue.")
     pr = cut_probes(*g, "-z")
     mid = (xr0 + TONGUE_L, GY0, g[2], RL - 2 * TONGUE_L, TONGUE_T, TONGUE_L)
@@ -966,7 +966,7 @@ def front_panel():
     s.dim_h(0, PANEL_T, 30 + 8, PW12)
     s.edge("left", "SHOW face")
 
-    sheet(name, head(name, f"1/2 paint-grade birch ply, {dt(PH)} x {dt(PW)} including tongues, painted white with the frame"), [v, s],
+    sheet(name, head(name, f"1/2 paint-grade birch ply, {dt(PH)} x {dt(PW)} including tongues, painted white before the glue-up"), [v, s],
           "Rabbet the back edges with a straight bit or the bit set's tongue cutter so the tongue stays flush with the show face. "
           "The show face sits 1/4 below the frame's face; the back lands a hair shy of the frame's back. Glue in all round (plywood does not move).")
     pr = []

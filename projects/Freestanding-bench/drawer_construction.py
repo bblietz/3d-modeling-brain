@@ -103,9 +103,9 @@ def elevation():
         for p in section_polys(D[n], pt, to2d):
             ax.add_patch(MPoly(list(p.exterior.coords), closed=True, fill=False, ec=INK, lw=1.0, ls=(0, (4, 3)), zorder=4))
     W, H = FRONT_W, FRONT_H
-    label(ax, (W * 0.90, H - STILE_W / 2), "TOP RAIL (poplar)", (W * 0.88, H + 40))
-    label(ax, (W * 0.70, STILE_W / 2), "BOTTOM RAIL (poplar), the same part as the top rail", (W * 0.60, -100))
-    label(ax, (STILE_W / 2, H * 0.6), "STILE (poplar)", (-150, H * 0.6), ha="right")
+    label(ax, (W * 0.90, H - STILE_W / 2), "TOP RAIL (maple)", (W * 0.88, H + 40))
+    label(ax, (W * 0.70, STILE_W / 2), "BOTTOM RAIL (maple), the same part as the top rail", (W * 0.60, -100))
+    label(ax, (STILE_W / 2, H * 0.6), "STILE (maple)", (-150, H * 0.6), ha="right")
     label(ax, (W - STILE_W / 2, H * 0.6), "STILE", (W + 120, H * 0.6))
     label(ax, (W * 0.45, H * 0.5), "PANEL (1/2 plywood), its face 1/4 in below the frame", (W * 0.25, H * 0.5))
     label(ax, (W * 0.30, H - STILE_W + TONGUE_L / 2), "dashed: the panel's TOP tongue, hidden inside the top rail's groove",
@@ -122,7 +122,7 @@ def elevation():
     dim(ax, (-60, H - STILE_W), (-60, H), f"{f(STILE_W)}", vertical=True)
     ax.set_xlim(-330, W + 260)
     ax.set_ylim(-125, H + 120)
-    ax.set_title("1  The drawer front from the room: a frame of four poplar pieces around a plywood panel",
+    ax.set_title("1  The drawer front from the room: a frame of four maple pieces around a white plywood panel",
                  loc="left", fontsize=12, color=INK)
     finish(fig, ax, "elevation")
 

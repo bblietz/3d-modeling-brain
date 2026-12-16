@@ -34,7 +34,7 @@ COLORS = {
     "1/2 Baltic birch": "#efe2bd",
 }
 HW_COLORS = {"slide": "#8c8f94", "pull": "#b8903f", "cushion": "#c9bda8"}
-PAINTED = {"front_stile", "front_rail", "front_panel", "end", "back"}   # painted white; the ends are show faces now
+PAINTED = {"front_panel", "end", "back"}   # painted white; the ends are show faces; the front frames are bare maple (2026-12-16)
 PAINT_WHITE = "#fbfbf8"
 
 # instance name -> registry part (names are built as <part stem>_<l|r|...>, the posts by exact name)

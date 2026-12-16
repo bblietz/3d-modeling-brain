@@ -36,8 +36,8 @@ LAM_EXTRA = 0.125 * IN           # extra width on each post layer, planed off af
 # material -> (kind, stock name, note); kind "board" packs onto 1x6 boards, "sheet" onto 4 x 8 sheets;
 # a material may point at another's stock to share it
 STOCK = {
-    "soft maple": ("board", "Soft maple 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the top glue-up, the posts as three glued layers each, the two runner spacer strips and the four 1/2 filler strips"),
-    "poplar": ("board", "Poplar 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the drawer-front frames, painted white, and the rear cleat"),
+    "soft maple": ("board", "Soft maple 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the top glue-up, the posts as three glued layers each, the drawer-front frames, the two runner spacer strips and the four 1/2 filler strips"),
+    "poplar": ("board", "Poplar 1x6 x 8 ft (3/4 x 5-1/2 actual)", "the rear cleat (hidden)"),
     "3/4 birch ply": ("sheet", "3/4 birch plywood, paint grade, 4 x 8", "ends, back, bottom, partition"),
     "1/2 paint-grade ply": "1/2 Baltic birch",
     "1/2 Baltic birch": ("sheet", "1/2 Baltic birch, 4 x 8", "the four drawer boxes and the two drawer-front panels (a 5 x 5 sheet holds them too)"),

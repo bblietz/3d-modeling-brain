@@ -30,15 +30,15 @@ BUILT_IN_URL = "https://claude.ai/artifact/YQFcx4g5x64K83yhDHvGMf"   # the built
 OPTIONS_URL = "https://claude.ai/artifact/QLCHadrNJZDeDjqka9yond"   # the base options page; records Brian's pick A (posts, 2026-10-26)
 
 CASE_ORDER = ["soft maple", "poplar", "3/4 birch ply"]
-DRAWER_ORDER = ["poplar", "1/2 paint-grade ply", "1/2 Baltic birch"]
+DRAWER_ORDER = ["soft maple", "1/2 paint-grade ply", "1/2 Baltic birch"]
 CASE_LABEL = {
     "soft maple": "Soft maple: posts and the top (bare, Osmo Natural), and the hidden runner spacer and filler strips",
     "poplar": "Poplar: the rear cleat (hidden)",
     "3/4 birch ply": "3/4 in birch plywood, paint grade (measure the sheet): ends (show faces, painted white, bottom edges banded), back, bottom, partition",
 }
 DRAWER_LABEL = {
-    "poplar": "Drawer front frames, poplar, painted white: stiles and rails",
-    "1/2 paint-grade ply": "Drawer front panels, 1/2 in plywood cut from the Baltic birch sheet (measure it), painted white with the frames",
+    "soft maple": "Drawer front frames, soft maple, bare (Osmo Natural) like the posts and top: stiles and rails",
+    "1/2 paint-grade ply": "Drawer front panels, 1/2 in plywood cut from the Baltic birch sheet (measure it), painted white before the frame glue-up",
     "1/2 Baltic birch": "Drawer boxes: sides, fronts, backs and bottoms, 1/2 in 9-ply Baltic birch (measure the sheet)",
 }
 TEMPLATE_TAG = "not a plain rectangular blank"
@@ -92,7 +92,7 @@ EXPLODED = f"{ASSEMBLY_DIR}/exploded.png"
 SUBS = {
     "step-02": ("end-exploded.png", "one end, pulled apart: the front and rear posts and the plain end panel that butts them, pocket-screwed from inside, and the runner spacer strip that glues to its inside face"),
     "step-07": ("drawer-exploded.png", "one drawer box, pulled apart: sides, front, back and bottom, all 1/2 Baltic birch"),
-    "step-08": ("front-exploded.png", "one drawer front, pulled apart: poplar stiles and rails around the inset panel, all painted white"),
+    "step-08": ("front-exploded.png", "one drawer front, pulled apart: maple stiles and rails around the white inset panel"),
 }
 
 

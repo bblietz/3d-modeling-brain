@@ -81,7 +81,7 @@ ROUND = 0.125 * IN          # eased arrises of the top: front and both ends
 T18 = 18.0                  # 3/4 birch ply: ends, back, bottom, partition
 T12 = 12.0                  # 1/2 Baltic birch (drawer boxes), 1/2 paint-grade ply panels
 TS = 0.75 * IN              # solid maple: top, cleat
-FACE_T = 0.75 * IN          # the front frames are 3/4 poplar as bought, no planing to the ply thickness (2026-11-29)
+FACE_T = 0.75 * IN          # the front frames are 3/4 soft maple (poplar until 2026-12-16) as bought, no planing to the ply thickness (2026-11-29)
 
 # ---------------------------------------------------------------- posts (the drawer bench's construction)
 POST = 2.125 * IN           # square; three 3/4 layers of 1x6 glued (2-1/4), planed square to 2-1/8 (Brian 2026-12-03: "I already cut the sides, back, and
@@ -203,8 +203,8 @@ def add(name, solid, qty, material, notes="", inst=None):
 MAPLE = "soft maple"           # Brian 2026-11-20: "no hard maple, all soft"; top and front frames too
 SOFT_MAPLE = "soft maple"
 PLY18 = "3/4 birch ply"     # paint grade: painted or hidden, so no maple face (Brian 2026-11-20)
-PAINT_PANEL = "1/2 paint-grade ply"   # painted white with the frames (Brian 2026-10-24); plywood, not MDF (Brian 2026-11-20)
-POPLAR = "poplar"           # drawer-front frames, painted white (Brian 2026-11-20: "poplar frame and plywood face")
+PAINT_PANEL = "1/2 paint-grade ply"   # painted white (Brian 2026-10-24); plywood, not MDF (Brian 2026-11-20); the frames around them are bare maple since 2026-12-16
+POPLAR = "poplar"           # the hidden rear cleat only; the drawer-front frames were poplar, painted, until Brian 2026-12-16: "switch the frames to maple"
 BB12 = "1/2 Baltic birch"
 
 # ================================================================ posts
@@ -347,7 +347,7 @@ add("top", top, 1, MAPLE,
     f"each end, {inch(OVERHANG)} at the front and {inch(REAR_OVERHANG)} at the back; pocket screws up through the ends "
     "and partition near the front, figure-8s on the cleat at the back")
 
-# ================================================================ drawer fronts: maple frame, inset panel, T&G, all painted white
+# ================================================================ drawer fronts: bare maple frame, white inset panel, T&G
 RL = FRONT_W - 2 * STILE_W + 2 * TONGUE_L     # rail length with stub tenons
 PW, PH = RL, FRONT_H - 2 * STILE_W + 2 * TONGUE_L
 GROOVE_WALL = 0.25 * IN                       # groove centered in the 3/4 frame: 1/4 wall, 1/4 groove, 1/4 wall
@@ -374,17 +374,17 @@ def front_parts(x0):
 
 _fl = front_parts(FRONT_X0[0])
 _fr = front_parts(FRONT_X0[1])
-add("front_stile", _fl[0], 4, POPLAR,
-    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove centered on the inner edge, through ({inch(GROOVE_WALL)} wall each side); the rail tenons show on both ends (the top one is the visible one); painted white",
+add("front_stile", _fl[0], 4, SOFT_MAPLE,
+    f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove centered on the inner edge, through ({inch(GROOVE_WALL)} wall each side); the rail tenons show on both ends (the top one is the visible one); bare maple, Osmo Natural like the posts and top",
     inst=[("stile_ll", _fl[0]), ("stile_lr", _fl[1]), ("stile_rl", _fr[0]), ("stile_rr", _fr[1])])
-add("front_rail", _fl[2], 4, POPLAR,
+add("front_rail", _fl[2], 4, SOFT_MAPLE,
     f"{inch(TONGUE_T)} x {inch(TONGUE_L)} groove centered on the inner edge, through; {inch(TONGUE_T)} x {inch(TONGUE_L)} "
-    f"centered stub tenon on both ends (same bit); length includes both tenons; painted white",
+    f"centered stub tenon on both ends (same bit); length includes both tenons; bare maple, Osmo Natural like the posts and top",
     inst=[("rail_lb", _fl[2]), ("rail_lt", _fl[3]), ("rail_rb", _fr[2]), ("rail_rt", _fr[3])])
 add("front_panel", _fl[4], 2, PAINT_PANEL,
     f"{inch(TONGUE_T)} x {inch(TONGUE_L)} tongue on all four edges, flush with the show face (rabbet the BACK edges until "
     f"a {inch(TONGUE_T)} tongue is left, fitted to the groove); grain horizontal; size includes the tongues; "
-    f"face {inch(GROOVE_WALL)} below the frame's face; glue in (plywood, no movement)",
+    f"face {inch(GROOVE_WALL)} below the frame's face; glue in (plywood, no movement); paint the face white BEFORE the glue-up, tongues left bare",
     inst=[("panel_l", _fl[4]), ("panel_r", _fr[4])])
 
 front_l = _fl[0] + _fl[1] + _fl[2] + _fl[3] + _fl[4]
@@ -416,7 +416,7 @@ BACK_SCREW_UP = UM_RECESS + T12 / 2                                  # above the
 BITE_TOP = (BOX_Z0 + BOX_H) - (FRONT_Z0 + FRONT_H - STILE_W)   # box front overlap on the top rail
 BITE_BOT = (FRONT_Z0 + STILE_W) - BOX_Z0                       # and on the bottom rail
 BITE_SIDE = (FRONT_X0[0] + STILE_W) - (POST_IN_L + FILL_T + OPEN_W / 2 - BOX_W / 2 + T12 - RABBET_D)   # box front over each stile: about 5/8 since the 26-1/2 box
-BRAD_L = 1.0 * IN           # 18 ga brads from inside the box: through the 1/2 box front into the poplar frame only
+BRAD_L = 1.0 * IN           # 18 ga brads from inside the box: through the 1/2 box front into the maple frame only
 BRAD_N = 4                  # per drawer, into the top rail only
 
 
@@ -457,7 +457,7 @@ add("drawer_side", _dl[0], 4, BB12,
 add("drawer_front", _dl[2], 2, BB12,
     f"box front, sits in the side rabbets; {inch(RABBET_D)} deep bottom groove to match the sides; "
     f"the drawer front glues to its outside face (full contact) and is brad-nailed from inside the box, {BRAD_N} x 18 ga "
-    f"{inch(BRAD_L)} in brads into the poplar frame only: the box front overlaps the top rail "
+    f"{inch(BRAD_L)} in brads into the maple frame only: the box front overlaps the top rail "
     f"by a good 1 in, so nail along the top, 1/2 in in from its top edge; it laps the stiles by only about 5/8, so no brads there; never into the panel field, where a {inch(BRAD_L)} in brad would come through the painted face",
     inst=[("dfront_l", _dl[2]), ("dfront_r", _dr[2])])
 add("drawer_back", _dl[3], 2, BB12,
